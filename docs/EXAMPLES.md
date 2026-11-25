@@ -95,7 +95,7 @@ print(Counter(r['type'] for r in recs))
 
 ### v0.4 corpus detail (added 2026-07-12)
 
-**+665 chunks / 16 sources**, reproducible via `scripts/seed_corpus_v0_4.sh`.
+**+665 chunks / 16 sources**; every source is recorded in `sources/registry.jsonl`.
 Registry as of v0.4 (2026-07-12, now stale — see the current totals above):
 **28 arXiv · 6 book chapters · 10 blog/vendor · 60 canonical = 104 sources**
 (the 4 v0.4 canonical pages are registered too).

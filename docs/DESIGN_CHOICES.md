@@ -196,7 +196,7 @@ The resolver:
 3. Returns matched candidates with confidence scores.
 4. Raises on ambiguity rather than guessing.
 
-The `chatqec ingest --arxiv <id>` path *also* works but prints a warning. It's correct for human-curated lists (like your `scripts/seed_corpus_v0_2.sh`) where you verified the ID; wrong for LLM-suggested ones.
+The `chatqec ingest --arxiv <id>` path *also* works but prints a warning. It's correct for human-curated lists (such as the seed lists the corpus was first built from) where you verified the ID; wrong for LLM-suggested ones.
 
 ### Why `--github` ingestion pins to an exact commit, never a branch
 
