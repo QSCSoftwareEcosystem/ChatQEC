@@ -7,35 +7,12 @@ grouped by source and the card lists every footnote marker that points to it.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-
 import streamlit as st
 
 from chatqec.api import Citation
+from chatqec.conversation.citations import SourceGroup, group_by_source
 
-
-@dataclass
-class SourceGroup:
-    source_id: str
-    title: str
-    url: str
-    markers: list[int] = field(default_factory=list)
-    chunk_ids: list[str] = field(default_factory=list)
-
-    @property
-    def label(self) -> str:
-        marks = "".join(f"[^{m}]" for m in self.markers if m)
-        return f"{marks} [{self.source_id}] {self.title}".strip()
-
-
-def group_by_source(citations: list[Citation]) -> list[SourceGroup]:
-    """Group citations by source, in the order each source is first cited."""
-    groups: dict[str, SourceGroup] = {}
-    for c in citations:
-        g = groups.setdefault(c.source_id, SourceGroup(c.source_id, c.title, c.url))
-        g.markers.append(c.marker)
-        g.chunk_ids.append(c.chunk_id)
-    return list(groups.values())
+__all__ = ["SourceGroup", "group_by_source", "render", "render_all"]
 
 
 def render_all(citations: list[Citation]) -> None:

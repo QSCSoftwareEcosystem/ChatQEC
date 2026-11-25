@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass, field
 from typing import Any
 
 from chatqec.api_types import Citation
@@ -63,3 +64,35 @@ def extract_citations(
             )
         )
     return out
+
+
+@dataclass
+class SourceGroup:
+    """Every cited chunk of one source, so a source is listed once."""
+
+    source_id: str
+    title: str
+    url: str
+    markers: list[int] = field(default_factory=list)
+    chunk_ids: list[str] = field(default_factory=list)
+
+    @property
+    def label(self) -> str:
+        marks = "".join(f"[^{m}]" for m in self.markers if m)
+        return f"{marks} [{self.source_id}] {self.title}".strip()
+
+
+def group_by_source(citations: list[Citation]) -> list[SourceGroup]:
+    """Group citations by source, in the order each source is first cited.
+
+    An answer often cites several chunks of the same paper ([^1], [^4], [^9] can all be
+    arXiv:2408.13687); listing each chunk repeats the same title.
+    """
+    groups: dict[str, SourceGroup] = {}
+    for c in citations:
+        g = groups.setdefault(c.source_id, SourceGroup(c.source_id, c.title, c.url))
+        g.markers.append(c.marker)
+        g.chunk_ids.append(c.chunk_id)
+        if not g.url and c.url:
+            g.url = c.url
+    return list(groups.values())

@@ -527,11 +527,13 @@ def ask(
         for t in answer.tool_calls:
             click.echo(f"  - {t.name}({t.input})")
     if answer.citations:
+        from chatqec.conversation.citations import group_by_source
+
         click.echo("\nSources:")
-        for c in answer.citations:
-            click.echo(f"  - [{c.source_id}] {c.title}")
-            if c.url:
-                click.echo(f"    {c.url}")
+        for g in group_by_source(answer.citations):
+            click.echo(f"  - {g.label}")
+            if g.url:
+                click.echo(f"    {g.url}")
         web_urls = [c.url for c in answer.citations if c.source_id.startswith("web:") and c.url]
         for u in dict.fromkeys(web_urls):  # de-dup, preserve order
             click.echo(f"tip: to keep this web source, run: chatqec ingest --url {u}", err=True)
@@ -579,11 +581,13 @@ def chat(mcp_server: str | None, verbose: bool, log_file: str | None) -> None:
         click.echo(f"chatqec> {answer.text}")
         _echo_tool_links(answer.tool_calls)
         if answer.citations:
+            from chatqec.conversation.citations import group_by_source
+
             click.echo("  sources:")
-            for c in answer.citations:
-                click.echo(f"    - [{c.source_id}] {c.title}")
-                if c.url:
-                    click.echo(f"      {c.url}")
+            for g in group_by_source(answer.citations):
+                click.echo(f"    - {g.label}")
+                if g.url:
+                    click.echo(f"      {g.url}")
 
 
 @main.group()
