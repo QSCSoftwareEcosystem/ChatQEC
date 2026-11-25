@@ -27,6 +27,16 @@ uv sync
 echo "==> QEC tools (chatqec-tools)"
 uv tool install --force --python 3.11 "./packages/chatqec-tools[${TOOL_EXTRAS}]"
 
+echo "==> IQM environment"
+# iqm-client pins versions that conflict with the other tool extras, so the
+# iqm_* tools call it in its own Python environment.
+if [ -n "${IQM_TOKEN:-}" ]; then
+  bash packages/chatqec-tools/scripts/setup_iqm_env.sh
+else
+  echo "No IQM_TOKEN set, so the IQM environment was skipped. To add it later:"
+  echo "  bash packages/chatqec-tools/scripts/setup_iqm_env.sh"
+fi
+
 echo "==> corpus index"
 if [ -n "${CHATQEC_INDEX_SNAPSHOT:-}" ]; then
   uv run chatqec bootstrap --snapshot "$CHATQEC_INDEX_SNAPSHOT"

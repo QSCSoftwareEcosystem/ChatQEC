@@ -11,6 +11,21 @@
     },
     "CHATQEC_INDEX_SNAPSHOT": {
       "description": "Optional. URL of a full corpus snapshot. Without it, the Codespace indexes the canonical wiki only."
+    },
+    "QISKIT_IBM_TOKEN": {
+      "description": "Optional. IBM Cloud API key for the IBM Quantum tools; the account needs an IBM Quantum instance (the free Open Plan works)."
+    },
+    "QISKIT_IBM_INSTANCE": {
+      "description": "Optional. CRN or name of the IBM Quantum instance; needed only if the account has more than one."
+    },
+    "IQM_TOKEN": {
+      "description": "Optional. API token for the IQM tools; with it, setup also builds the separate IQM Python environment."
+    },
+    "IQM_SERVER_URL": {
+      "description": "Optional. URL of your IQM server (required with IQM_TOKEN)."
+    },
+    "IQM_QUANTUM_COMPUTER": {
+      "description": "Optional. Which quantum computer on the IQM server to use, if it hosts more than one."
     }
   },
   "containerEnv": {

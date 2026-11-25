@@ -47,11 +47,25 @@ describe. ChatQEC is built for QEC, with:
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/QSCSoftwareEcosystem/ChatQEC?quickstart=1)
 
-Add a `GEMINI_API_KEY` [Codespaces secret](https://github.com/settings/codespaces)
-first (an `ANTHROPIC_API_KEY` is optional). The Codespace installs everything,
-indexes the canonical wiki, and opens the app on port 8501. Setup takes a few
-minutes the first time. Without a key it still installs; add the key and run
-`uv run chatqec bootstrap`, then `bash .devcontainer/start.sh`.
+Add [Codespaces secrets](https://github.com/settings/codespaces) for this
+repository first, then open it. The Codespace installs everything, indexes the
+canonical wiki, and opens the app on port 8501; setup takes a few minutes the
+first time.
+
+| Secret | Needed for |
+|---|---|
+| `GEMINI_API_KEY` | **Required.** Retrieval embeds every question with it; Gemini also answers when there is no Anthropic key |
+| `ANTHROPIC_API_KEY` | Optional. Claude answers instead of Gemini |
+| `QISKIT_IBM_TOKEN` | IBM Quantum tools. An IBM Cloud API key from [quantum.cloud.ibm.com](https://quantum.cloud.ibm.com/); the account needs an IBM Quantum instance (the free Open Plan works) |
+| `QISKIT_IBM_INSTANCE` | Only if that account has more than one instance (its CRN or name) |
+| `IQM_TOKEN`, `IQM_SERVER_URL` | IQM tools. Your IQM server's URL and an API token for it; the server must be reachable from the Codespace. With `IQM_TOKEN` set, setup also builds the separate IQM Python environment |
+| `IQM_QUANTUM_COMPUTER` | Only if the IQM server hosts more than one quantum computer |
+
+Listing backends, calibration, mapping, and preview are free; submitting a job
+uses the account's own allocation. Secrets added after the Codespace exists need
+a rebuild (Command Palette → "Codespaces: Rebuild Container"). Without a Gemini
+key the Codespace still installs; add the key, run `uv run chatqec bootstrap`,
+then `bash .devcontainer/start.sh`.
 
 ### On your machine (Linux x86_64)
 
