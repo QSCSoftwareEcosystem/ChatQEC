@@ -6,6 +6,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from chatqec.conversation.credential_notices import HOW_TO_ADD, credential_notices
 from chatqec.conversation.memory import ConversationMemory
 from chatqec.conversation.tool_links import links_from_tool_calls
 from chatqec.trace import enable_trace
@@ -88,6 +89,9 @@ def _render_tool_links(tool_calls: list) -> None:
     links = links_from_tool_calls(tool_calls)
     if links:
         st.markdown("**Links:**\n" + "\n".join(f"- [{label}]({url})" for label, url in links))
+    notices = credential_notices(tool_calls)
+    if notices:
+        st.warning("\n\n".join([*notices, HOW_TO_ADD]))
 
 
 def _render_figures(paths: list[str]) -> None:

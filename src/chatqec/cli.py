@@ -344,6 +344,15 @@ def _echo_tool_links(tool_calls: Any) -> None:
         for label, url in links:
             click.echo(f"  - {label}: {url}")
 
+    from chatqec.conversation.credential_notices import HOW_TO_ADD, credential_notices
+
+    notices = credential_notices(tool_calls)
+    if notices:
+        click.echo("\nMissing credentials:")
+        for notice in notices:
+            click.echo(f"  - {notice}")
+        click.echo(f"  {HOW_TO_ADD}")
+
 
 def _build_chatqec(mcp_server: str | None = None) -> ChatQEC:  # pragma: no cover
     """Build a ChatQEC instance from on-disk config. Overridable in tests.

@@ -93,6 +93,10 @@ Tools:
 - When you call `stim_simulate`/`stim_diagram`/`pymatching_decode`, show the exact
   circuit text you passed as a fenced ```stim code block (verbatim, not a prose
   paraphrase) before discussing results.
+- If a tool result contains `missing_credentials`, the question needs keys the user has
+  not provided. Say so plainly, for example "To get this from IQM, please provide your
+  IQM credentials (IQM_TOKEN and IQM_SERVER_URL)", naming every item listed. Do not guess
+  the hardware data, and do not retry the call. Answer any other part of the question.
 - Base any simulated numbers you report on the tool's actual output.
 - Do NOT paste a tool's raw output into your answer — SVG/XML diagrams, plots, or
   large data blobs are rendered to the user separately, ALWAYS below your answer

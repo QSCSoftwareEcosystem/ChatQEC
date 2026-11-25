@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 from typing import Any, TextIO
 
+from chatqec_mcp_tools.credentials import annotate
 from chatqec_mcp_tools.result_cache import cache_dir_from_env, cached_call, source_hash
 from chatqec_mcp_tools.server import _TOOLS, _isolate_protocol_stdout
 
@@ -60,7 +61,7 @@ def _call(name: str, raw_args: str, out: TextIO) -> int:
         result = cached_call(name, args, spec.handler, cache_dir=cache_dir, code_hash=code_hash)
     except Exception as exc:  # same contract as an MCP isError result
         result = {"ok": False, "error_message": f"{type(exc).__name__}: {exc}"}
-    json.dump(result, out, default=str)
+    json.dump(annotate(name, result), out, default=str)
     out.write("\n")
     return 0
 

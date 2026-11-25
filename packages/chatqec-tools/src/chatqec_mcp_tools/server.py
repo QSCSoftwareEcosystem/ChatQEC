@@ -626,6 +626,7 @@ def main() -> None:  # pragma: no cover
 
     from pathlib import Path  # noqa: PLC0415
 
+    from chatqec_mcp_tools.credentials import annotate  # noqa: PLC0415
     from chatqec_mcp_tools.result_cache import (  # noqa: PLC0415
         cache_dir_from_env,
         cached_call,
@@ -639,8 +640,11 @@ def main() -> None:  # pragma: no cover
     async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
         for t in _TOOLS:
             if t.name == name:
-                result = cached_call(
-                    name, arguments, t.handler, cache_dir=cache_dir, code_hash=code_hash
+                result = annotate(
+                    name,
+                    cached_call(
+                        name, arguments, t.handler, cache_dir=cache_dir, code_hash=code_hash
+                    ),
                 )
                 return [TextContent(type="text", text=json.dumps(result))]
         raise ValueError(f"unknown tool: {name}")
