@@ -13,6 +13,7 @@ from chatqec.trace import enable_trace
 from chatqec_app.components import citation_card, tool_output
 from chatqec_app.utils import (
     client_ip,
+    daily_question_limit,
     get_captcha,
     get_chatqec,
     get_cost_budget,
@@ -141,7 +142,9 @@ if (submission or queued_question) and (question or uploaded):
     try:
         rl.check_and_record(ip, action="ask", now=now)
     except LimitExceeded:
-        st.error("Daily question limit (20/day) reached. Try again tomorrow.")
+        st.error(
+            f"Daily question limit ({daily_question_limit()}/day) reached. Try again tomorrow."
+        )
         st.stop()
 
     if budget.remaining(now=now) <= 0:

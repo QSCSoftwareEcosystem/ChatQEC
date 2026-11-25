@@ -310,6 +310,7 @@ costs about $0.01–$0.03 with Claude; the daily budget guard defaults to $5.
 | `IQM_TOKEN`, `IQM_SERVER_URL` | Optional. IQM tools |
 | `TAVILY_API_KEY`, `CHATQEC_WEB_FALLBACK` | Optional. Web-search fallback |
 | `CHATQEC_DAILY_BUDGET_USD`, `HCAPTCHA_SECRET` | Optional. Budget guard and captcha for public deploys |
+| `CHATQEC_DAILY_QUESTION_LIMIT` | Optional. Questions per client IP per day in the web app (default 20; everyone on the host machine counts as one client) |
 
 ---
 

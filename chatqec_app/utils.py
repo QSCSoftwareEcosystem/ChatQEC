@@ -80,7 +80,7 @@ def get_rate_limiter() -> RateLimiter:
     return RateLimiter(
         db_path=db,
         limits={
-            "ask": (20, "day"),  # spec §12.1
+            "ask": (daily_question_limit(), "day"),
             "tool": (5, "hour"),
         },
     )
@@ -98,11 +98,33 @@ def get_captcha() -> HCaptchaVerifier:
     return HCaptchaVerifier(secret=os.environ.get("HCAPTCHA_SECRET", ""))
 
 
+DEFAULT_DAILY_QUESTIONS = 20
+
+
+def daily_question_limit() -> int:
+    """Questions each client may ask per day (``CHATQEC_DAILY_QUESTION_LIMIT``, default 20)."""
+    try:
+        return max(1, int(os.environ.get("CHATQEC_DAILY_QUESTION_LIMIT", DEFAULT_DAILY_QUESTIONS)))
+    except ValueError:
+        return DEFAULT_DAILY_QUESTIONS
+
+
+def rate_limit_key(ip_address: str | None) -> str:
+    """The rate-limit key for a client: its IP address, or ``localhost``.
+
+    Keying on the IP (not the Streamlit session) means a reload or a second tab does
+    not reset the count. Streamlit reports no address for localhost connections, so
+    everyone on the host machine shares one key.
+    """
+    return ip_address or "localhost"
+
+
 def client_ip() -> str:
-    # Streamlit doesn't expose remote IP directly; use session id as a coarse
-    # per-user key when no IP header is present.
-    ctx = st.runtime.scriptrunner.get_script_run_ctx()  # type: ignore[attr-defined]
-    return getattr(ctx, "session_id", "local-dev")
+    """Rate-limit key for the current visitor (see :func:`rate_limit_key`)."""
+    ip = st.context.ip_address
+    # Only a real address counts; anything else (e.g. Streamlit's AppTest context) is
+    # treated like localhost.
+    return rate_limit_key(ip if isinstance(ip, str) and ip else None)
 
 
 def utc_now() -> datetime:
