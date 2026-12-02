@@ -37,7 +37,15 @@ def _run(cmd: list[str], cwd: Path | None = None) -> str:
 def git_state(repo: Path) -> dict[str, Any]:
     head = _run(["git", "rev-parse", "HEAD"], cwd=repo)
     status = _run(["git", "status", "--porcelain"], cwd=repo)
-    return {"path": str(repo), "commit": head, "dirty": bool(status) and status != UNAVAILABLE}
+    known = status != UNAVAILABLE
+    # Which files differ from the commit, so a reader can see whether any touch the run.
+    files = sorted(ln.split(None, 1)[1] for ln in status.splitlines()) if known else [UNAVAILABLE]
+    return {
+        "path": str(repo),
+        "commit": head,
+        "dirty": bool(status) and known,
+        "dirty_files": files,
+    }
 
 
 def sha256_file(path: Path) -> str:
