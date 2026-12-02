@@ -7,7 +7,8 @@
 Without --write it checks that:
   1. every file still has the recorded sha256 (nothing edited after the run),
   2. every file finished all items and has no errored rows,
-  3. each header names the model the file claims, temperature 0, and one judge,
+  3. each header names the model the file claims, its provider's pinned temperature
+     (EXPECTED_TEMPERATURE), and one judge,
   4. rescoring the stored answers (replaying the stored judge verdicts) reproduces every
      row's score, so the numbers follow from the saved answers and the current scorer.
 It then prints the pass rate per config and category as mean [min, max] over repeats.
@@ -35,6 +36,8 @@ logger = logging.getLogger(__name__)
 MANIFEST = "manifest.json"
 NAME = re.compile(r"compare_(bare|chatqec)_(.+)_r(\d+)\.jsonl$")
 CATEGORIES = ("computation", "literature", "abstain", "definition")
+# Claude at 0; Gemini 3 at Google's recommended 1.0 (lower values can degrade it).
+EXPECTED_TEMPERATURE = {"anthropic": 0.0, "gemini": 1.0}
 
 
 def _sha256(path: Path) -> str:
@@ -82,8 +85,9 @@ def _problems(path: Path, entry: dict[str, Any], n_items: int) -> list[str]:
     answering = roles.get("answer") or roles.get("synthesizer")
     if answering != entry["model"]:
         out.append(f"header answering model {answering} is not {entry['model']}")
-    if entry["temperature"] != 0:
-        out.append(f"temperature {entry['temperature']}, not 0")
+    expected = EXPECTED_TEMPERATURE.get(entry["provider"])
+    if entry["temperature"] is None or entry["temperature"] != expected:
+        out.append(f"temperature {entry['temperature']}, not {expected} for {entry['provider']}")
     return out
 
 

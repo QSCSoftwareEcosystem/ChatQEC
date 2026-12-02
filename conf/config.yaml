@@ -35,7 +35,7 @@ models:
   gemini:
     classifier: "gemini-2.5-flash"
     rewriter: "gemini-2.5-flash"
-    synthesizer: "gemini-2.5-pro"
+    synthesizer: "gemini-3.1-pro-preview"
 
 retriever:
   top_k: 8

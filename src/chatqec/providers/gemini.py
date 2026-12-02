@@ -236,7 +236,8 @@ def _default_model_factory(
     from google.genai import types
 
     api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-    client = genai.Client(api_key=api_key)
+    # v1beta serves the stable models and the preview ones (gemini-3.1-pro-preview); v1 only the former.
+    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(api_version="v1beta"))
     gem_tools: Any = None  # list[types.Tool]; the SDK stubs want a wider union
     if tools:
         gem_tools = [
