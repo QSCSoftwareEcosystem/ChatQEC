@@ -152,3 +152,47 @@ def test_serialized_tool_result_drops_inline_svg_but_keeps_data():
     assert "<svg" not in out["coupling_map_svg"]
     assert "shown to the user" in out["coupling_map_svg"]
     assert out["note_svg"] == ""  # empty strings pass through untouched
+
+
+def _assistant_tool_turn(client):
+    convo = client.messages.create.call_args_list[1].kwargs["messages"]
+    return next(m for m in convo if m["role"] == "assistant")["content"][0]
+
+
+def test_loop_passes_a_provider_signature_back_with_the_tool_use():
+    from chatqec.providers.base import ToolUseBlock
+
+    block = ToolUseBlock(id="g0", name="stim_simulate", input={}, signature=b"sig")
+    client = MagicMock()
+    client.messages.create.side_effect = [
+        _msg([block], stop_reason="tool_use"),
+        _msg([_text_block("done")], stop_reason="end_turn"),
+    ]
+    run_tool_loop(
+        client=client,
+        model="gemini-2.5-pro",
+        system="sys",
+        messages=[{"role": "user", "content": "q"}],
+        adapter=_adapter_with_stim(),
+        max_iterations=3,
+        max_tokens=500,
+    )
+    assert _assistant_tool_turn(client)["signature"] == b"sig"
+
+
+def test_loop_sends_no_signature_key_for_anthropic_blocks():
+    client = MagicMock()
+    client.messages.create.side_effect = [
+        _msg([_tool_use_block("stim_simulate", {})], stop_reason="tool_use"),
+        _msg([_text_block("done")], stop_reason="end_turn"),
+    ]
+    run_tool_loop(
+        client=client,
+        model="claude-sonnet-4-6",
+        system="sys",
+        messages=[{"role": "user", "content": "q"}],
+        adapter=_adapter_with_stim(),
+        max_iterations=3,
+        max_tokens=500,
+    )
+    assert "signature" not in _assistant_tool_turn(client)

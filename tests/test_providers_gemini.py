@@ -186,3 +186,42 @@ def test_create_calls_model_and_maps_response():
     )
     assert resp.content[0].text == "answer"
     assert captured["contents"] == [{"role": "user", "parts": [{"text": "q"}]}]
+
+
+# --- thought signatures (Gemini 2.5+ thinking models reject tool turns without them) ---
+
+
+def test_response_keeps_thought_signature_on_tool_use_block():
+    part = _part(fn_name="code_params", fn_args={"code_family": "barbell"})
+    part.thought_signature = b"sig-bytes"
+    block = _from_gemini_response(_resp([part])).content[0]
+    assert isinstance(block, ToolUseBlock)
+    assert block.signature == b"sig-bytes"
+
+
+def test_contents_send_thought_signature_back_with_function_call():
+    messages = [
+        {"role": "user", "content": "q"},
+        {
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "tool_use",
+                    "id": "gemini_call_0",
+                    "name": "code_params",
+                    "input": {"code_family": "barbell"},
+                    "signature": b"sig-bytes",
+                }
+            ],
+        },
+    ]
+    part = _to_gemini_contents(system=None, messages=messages)[1]["parts"][0]
+    assert part["thought_signature"] == b"sig-bytes"
+    assert part["function_call"] == {"name": "code_params", "args": {"code_family": "barbell"}}
+
+
+def test_response_reports_token_usage():
+    resp = _resp([_part(text="a")])
+    resp.usage_metadata = SimpleNamespace(prompt_token_count=11, candidates_token_count=7)
+    usage = _from_gemini_response(resp).usage
+    assert (usage.input_tokens, usage.output_tokens) == (11, 7)

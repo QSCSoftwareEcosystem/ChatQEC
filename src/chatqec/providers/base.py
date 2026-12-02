@@ -28,6 +28,8 @@ class ToolUseBlock:
     name: str
     input: dict[str, Any]
     type: Literal["tool_use"] = "tool_use"
+    # Opaque provider token that must be sent back with this call (Gemini thought_signature).
+    signature: bytes | None = None
 
 
 @dataclass(frozen=True)

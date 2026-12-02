@@ -77,6 +77,28 @@ def _bare_ask(provider: str, model: str) -> Any:
     return ask
 
 
+def _checked_role_models(provider: str, model: str, system: str) -> dict[str, str]:
+    """The model behind each role, so a result file says exactly what answered.
+
+    A bare run sends every prompt to ``model``. A chatqec run on an API provider uses the
+    configured roles, and its synthesizer must be ``model``, or the bare-versus-chatqec
+    comparison would silently compare two different models.
+    """
+    if system == "bare":
+        return {"answer": model}
+    from chatqec.cli import _load_config, _role_models
+
+    roles = _role_models(_load_config().get("models", {}), provider)
+    if provider == "local":
+        return dict.fromkeys(roles, model)  # CHATQEC_LOCAL_MODEL pins every role
+    if roles["synthesizer"] != model:
+        raise click.UsageError(
+            f"--model {model} is not the configured {provider} synthesizer "
+            f"{roles['synthesizer']}; bare and chatqec runs must use the same model"
+        )
+    return roles
+
+
 def _model_url(model: str) -> str | None:
     cfg = yaml.safe_load((REPO / "conf/config.yaml").read_text())
     local = (cfg.get("models") or {}).get("local") or {}
@@ -125,6 +147,12 @@ def bench_list(name: str) -> None:
     default=None,
     help="compare only: local model that grades definition/abstain items (not the answering one)",
 )
+@click.option(
+    "--temperature",
+    type=float,
+    default=None,
+    help="Pin sampling temperature on anthropic/gemini calls (recorded in the header)",
+)
 def bench_run(
     name: str,
     model: str,
@@ -137,6 +165,7 @@ def bench_run(
     tool_timeout: float,
     system: str,
     judge_model: str | None,
+    temperature: float | None,
 ) -> None:
     """Ask every item through chatQEC (or the bare model) and score it."""
     from chatqec.cli import _build_chatqec
@@ -158,6 +187,11 @@ def bench_run(
     os.environ["CHATQEC_MCP_TIMEOUT_SECONDS"] = str(tool_timeout)
     if provider == "local":
         os.environ["CHATQEC_LOCAL_MODEL"] = model  # one model, no silent fallback
+    if temperature is not None:
+        if provider not in ("anthropic", "gemini"):
+            raise click.UsageError("--temperature applies to --provider anthropic or gemini")
+        os.environ["CHATQEC_TEMPERATURE"] = str(temperature)
+    role_models = _checked_role_models(provider, model, system)
     settings: dict[str, Any] = {
         "benchmark": name,
         "provider": provider,
@@ -169,6 +203,8 @@ def bench_run(
         "system": system,
         "judge_model": judge_model,
         "bare_system_prompt": BARE_SYSTEM if system == "bare" else None,
+        "temperature": temperature,
+        "role_models": role_models,
     }
     header = provenance.collect(
         chatqec_repo=REPO,

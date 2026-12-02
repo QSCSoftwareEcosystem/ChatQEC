@@ -190,3 +190,16 @@ def test_replay_judge_returns_the_stored_verdicts(bench_factory):
         replay.messages.create(
             model="x", max_tokens=5, system="", messages=[{"role": "user", "content": "unseen"}]
         )
+
+
+def test_code_triples_reads_markdown_tables_with_n_k_d_columns():
+    text = (
+        "### k = 7\n\n| $n$ | $k$ | $d$ |\n|-----|-----|-----|\n| 128 | 7 | 6 |\n| 162 | 7 | 7 |\n\n"
+        "| Code | **n** | k | d | Rate |\n|---|---|---|---|---|\n| BB | 144 | 12 | 12 | 1/12 |\n"
+    )
+    assert code_triples(text) == {(128, 7, 6), (162, 7, 7), (144, 12, 12)}
+
+
+def test_code_triples_ignores_tables_without_n_k_d_header():
+    text = "| p | ler | shots |\n|---|---|---|\n| 1 | 2 | 3 |\n"
+    assert code_triples(text) == set()

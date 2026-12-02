@@ -90,12 +90,7 @@ def run_tool_loop(
                 "content": [
                     {"type": "text", "text": getattr(b, "text", "")}
                     if getattr(b, "type", "") == "text"
-                    else {
-                        "type": "tool_use",
-                        "id": b.id,
-                        "name": b.name,
-                        "input": b.input,
-                    }
+                    else _tool_use_dict(b)
                     for b in msg.content
                 ],
             }
@@ -133,3 +128,12 @@ def run_tool_loop(
     )
     text = "".join(b.text for b in final.content if getattr(b, "type", "") == "text")
     return str(text), invocations
+
+
+def _tool_use_dict(b: Any) -> dict[str, Any]:
+    """Echo a tool_use block back to the model, with any provider signature it carried."""
+    d: dict[str, Any] = {"type": "tool_use", "id": b.id, "name": b.name, "input": b.input}
+    signature = getattr(b, "signature", None)
+    if isinstance(signature, bytes):  # Gemini thought_signature; Anthropic blocks have none
+        d["signature"] = signature
+    return d

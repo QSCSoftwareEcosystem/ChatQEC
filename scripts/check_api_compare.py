@@ -1,0 +1,168 @@
+"""Write or verify the manifest of an API compare run (Table 3, ChatQEC versus the bare model).
+
+    uv run python scripts/check_api_compare.py --write eval/results/api_compare_<stamp>
+    uv run python scripts/check_api_compare.py eval/results/api_compare_<stamp>
+
+--write records, for every result file, its sha256, provenance header essentials and summary.
+Without --write it checks that:
+  1. every file still has the recorded sha256 (nothing edited after the run),
+  2. every file finished all items and has no errored rows,
+  3. each header names the model the file claims, temperature 0, and one judge,
+  4. rescoring the stored answers (replaying the stored judge verdicts) reproduces every
+     row's score, so the numbers follow from the saved answers and the current scorer.
+It then prints the pass rate per config and category as mean [min, max] over repeats.
+No model is called.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import logging
+import re
+import statistics
+import sys
+from collections import defaultdict
+from pathlib import Path
+from typing import Any
+
+from chatqec.eval.benchmarks.cli import _bench
+from chatqec.eval.benchmarks.compare import CompareBench, ReplayJudge
+from chatqec.eval.benchmarks.run import load_rows, rescore_rows, summarize
+
+logger = logging.getLogger(__name__)
+MANIFEST = "manifest.json"
+NAME = re.compile(r"compare_(bare|chatqec)_(.+)_r(\d+)\.jsonl$")
+CATEGORIES = ("computation", "literature", "abstain", "definition")
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _files(run_dir: Path) -> list[Path]:
+    files = sorted(p for p in run_dir.glob("compare_*_r*.jsonl") if NAME.search(p.name))
+    if not files:
+        raise SystemExit(f"no compare_*_r*.jsonl files in {run_dir}")
+    return files
+
+
+def _entry(path: Path) -> dict[str, Any]:
+    header, rows = load_rows(path)
+    system, model, repeat = NAME.search(path.name).groups()  # type: ignore[union-attr]
+    settings = header.get("settings", {})
+    return {
+        "file": path.name,
+        "sha256": _sha256(path),
+        "system": system,
+        "model": model,
+        "repeat": int(repeat),
+        "chatqec_commit": header.get("chatqec", {}).get("commit"),
+        "chatqec_dirty": header.get("chatqec", {}).get("dirty"),
+        "tools_commit": header.get("tools", {}).get("commit"),
+        "gold_sha256": (header.get("gold") or {}).get("sha256"),
+        "provider": settings.get("provider"),
+        "temperature": settings.get("temperature"),
+        "judge_model": settings.get("judge_model"),
+        "role_models": settings.get("role_models"),
+        "summary": summarize(rows),
+    }
+
+
+def _problems(path: Path, entry: dict[str, Any], n_items: int) -> list[str]:
+    _, rows = load_rows(path)
+    out = []
+    if len(rows) != n_items:
+        out.append(f"{len(rows)} of {n_items} items")
+    errored = [r["id"] for r in rows if r.get("error")]
+    if errored:
+        out.append(f"{len(errored)} errored rows: {errored[:3]}")
+    roles = entry["role_models"] or {}
+    answering = roles.get("answer") or roles.get("synthesizer")
+    if answering != entry["model"]:
+        out.append(f"header answering model {answering} is not {entry['model']}")
+    if entry["temperature"] != 0:
+        out.append(f"temperature {entry['temperature']}, not 0")
+    return out
+
+
+def _rescore_mismatches(path: Path) -> list[str]:
+    bench, _ = _bench("compare", None)  # same construction as `chatqec eval bench rescore`
+    assert isinstance(bench, CompareBench)
+    _, stored = load_rows(path)
+    bench._judge = ReplayJudge.from_rows(stored, bench)
+    bench._judge_model = "replay"
+    _, again = rescore_rows(bench, path)
+    return [a["id"] for a, b in zip(stored, again, strict=True) if a["score"] != b["score"]]
+
+
+def _table(entries: list[dict[str, Any]], run_dir: Path) -> None:
+    by_config: dict[tuple[str, str], list[dict[str, float]]] = defaultdict(list)
+    for e in entries:
+        _, rows = load_rows(run_dir / e["file"])
+        rates = {"all": e["summary"]["passed"]}
+        for cat in CATEGORIES:
+            cat_rows = [r for r in rows if r["score"].get("category") == cat]
+            if cat_rows:
+                rates[cat] = sum(bool(r["score"].get("passed")) for r in cat_rows) / len(cat_rows)
+        by_config[(e["model"], e["system"])].append(rates)
+    cols = ("all", *CATEGORIES)
+    print("model / system".ljust(30) + "".join(c.rjust(22) for c in cols))
+    for (model, system), reps in sorted(by_config.items()):
+        cells = []
+        for c in cols:
+            vals = [r[c] for r in reps if c in r]
+            cells.append(
+                f"{100 * statistics.mean(vals):.0f}% [{100 * min(vals):.0f},{100 * max(vals):.0f}]"
+                if vals
+                else "-"
+            )
+        print(f"{model} / {system} (n={len(reps)})".ljust(30) + "".join(x.rjust(22) for x in cells))
+
+
+def main() -> int:
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("run_dir", type=Path)
+    ap.add_argument("--write", action="store_true", help="write the manifest instead of checking")
+    args = ap.parse_args()
+    files = _files(args.run_dir)
+    manifest_path = args.run_dir / MANIFEST
+
+    if args.write:
+        entries = [_entry(p) for p in files]
+        manifest_path.write_text(json.dumps({"files": entries}, indent=2) + "\n")
+        logger.info("wrote %s (%d files)", manifest_path, len(entries))
+    entries = json.loads(manifest_path.read_text())["files"]
+    recorded = {e["file"] for e in entries}
+    present = {p.name for p in files}
+    failures = [f"{f}: listed in the manifest but missing" for f in recorded - present]
+    failures += [f"{f}: present but not in the manifest" for f in present - recorded]
+
+    n_items = max(e["summary"]["n"] for e in entries)
+    judges = {e["judge_model"] for e in entries}
+    if len(judges) != 1:
+        failures.append(f"more than one judge: {sorted(judges)}")
+    intact = []
+    for e in entries:
+        path = args.run_dir / e["file"]
+        if not path.exists():
+            continue
+        if _sha256(path) != e["sha256"]:  # edited after the run: nothing else in it counts
+            failures.append(f"{e['file']}: sha256 differs from the manifest")
+            continue
+        intact.append(e)
+        failures += [f"{e['file']}: {p}" for p in _problems(path, e, n_items)]
+        failures += [f"{e['file']}: rescoring changes {i}" for i in _rescore_mismatches(path)]
+
+    _table(intact, args.run_dir)
+    if failures:
+        logger.error("FAILED %d checks:\n  %s", len(failures), "\n  ".join(failures))
+        return 1
+    logger.info("OK: %d files verified (hashes, completeness, headers, rescoring)", len(entries))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

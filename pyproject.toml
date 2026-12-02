@@ -43,6 +43,7 @@ dependencies = [
   "arxiv",
   "rich",
   "einops>=0.8",  # the local embedder (nomic-embed-text-v1.5) imports it in its remote code
+  "google-genai>=1.30",
 ]
 
 [project.optional-dependencies]

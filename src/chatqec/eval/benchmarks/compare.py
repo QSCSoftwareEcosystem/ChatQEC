@@ -52,8 +52,35 @@ _JUDGE = {
 }
 
 
+def _cells(line: str) -> list[str]:
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def _table_triples(text: str) -> set[tuple[int, int, int]]:
+    """[[n,k,d]] rows of markdown tables whose header has n, k and d columns."""
+    found: set[tuple[int, int, int]] = set()
+    cols: dict[str, int] | None = None
+    for line in text.splitlines():
+        if not line.lstrip().startswith("|"):
+            cols = None
+            continue
+        cells = _cells(line)
+        names = [re.sub(r"[\s$*`\\]", "", c).lower() for c in cells]
+        if {"n", "k", "d"} <= set(names):
+            cols = {name: names.index(name) for name in ("n", "k", "d")}
+            continue
+        if cols is None:
+            continue
+        values = [cells[cols[name]] if cols[name] < len(cells) else "" for name in ("n", "k", "d")]
+        ints = [re.sub(r"[\s$*`]", "", v) for v in values]
+        if all(v.isdigit() for v in ints):
+            found.add((int(ints[0]), int(ints[1]), int(ints[2])))
+    return found
+
+
 def code_triples(text: str) -> set[tuple[int, int, int]]:
-    return {(int(a), int(b), int(c)) for a, b, c in _TRIPLE.findall(text)}
+    inline = {(int(a), int(b), int(c)) for a, b, c in _TRIPLE.findall(text)}
+    return inline | _table_triples(text)
 
 
 def arxiv_ids(text: str) -> list[str]:

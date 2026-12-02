@@ -78,9 +78,12 @@ def _to_gemini_contents(
                 elif btype == "text":
                     parts.append({"text": b.get("text", "")})
                 elif btype == "tool_use":
-                    parts.append(
-                        {"function_call": {"name": b["name"], "args": dict(b.get("input", {}))}}
-                    )
+                    call: dict[str, Any] = {
+                        "function_call": {"name": b["name"], "args": dict(b.get("input", {}))}
+                    }
+                    if b.get("signature"):
+                        call["thought_signature"] = b["signature"]
+                    parts.append(call)
                 elif btype == "tool_result":
                     name = id_to_name.get(b.get("tool_use_id", ""), "")
                     parts.append(
@@ -105,15 +108,28 @@ def _from_gemini_response(resp: Any) -> MessageResponse:
         if fc and getattr(fc, "name", None):
             saw_tool = True
             args = dict(getattr(fc, "args", {}) or {})
-            blocks.append(ToolUseBlock(id=f"gemini_call_{i}", name=fc.name, input=args))
+            signature = getattr(part, "thought_signature", None)
+            blocks.append(
+                ToolUseBlock(
+                    id=f"gemini_call_{i}",
+                    name=fc.name,
+                    input=args,
+                    signature=signature if isinstance(signature, bytes) else None,
+                )
+            )
             continue
         text = getattr(part, "text", None)
         if text:
             blocks.append(TextBlock(text=text))
+    meta = getattr(resp, "usage_metadata", None)
+    usage = Usage(
+        input_tokens=int(getattr(meta, "prompt_token_count", 0) or 0),
+        output_tokens=int(getattr(meta, "candidates_token_count", 0) or 0),
+    )
     return MessageResponse(
         content=blocks,
         stop_reason="tool_use" if saw_tool else "end_turn",
-        usage=Usage(),
+        usage=usage,
     )
 
 
@@ -208,25 +224,47 @@ def _sanitize_schema(schema: Any, *, root: dict[str, Any] | None = None) -> Any:
 def _default_model_factory(
     *, model: str, tools: Any, system: str | None
 ) -> Any:  # pragma: no cover
-    import google.generativeai as genai
+    """A ``generate_content(contents)`` callable on the google-genai SDK.
+
+    google-genai (not the retired google-generativeai) carries ``thought_signature``,
+    which Gemini 2.5+ thinking models require back on every function-call turn.
+    ``CHATQEC_TEMPERATURE``, when set, pins sampling temperature (evaluation runs).
+    """
+    from types import SimpleNamespace
+
+    from google import genai
+    from google.genai import types
 
     api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-    genai.configure(api_key=api_key)
-    gem_tools = None
+    client = genai.Client(api_key=api_key)
+    gem_tools: Any = None  # list[types.Tool]; the SDK stubs want a wider union
     if tools:
         gem_tools = [
-            {
-                "function_declarations": [
-                    {
-                        "name": t["name"],
-                        "description": t.get("description", ""),
-                        "parameters": _sanitize_schema(t.get("input_schema", {})),
-                    }
+            types.Tool(
+                function_declarations=[
+                    types.FunctionDeclaration(
+                        name=t["name"],
+                        description=t.get("description", ""),
+                        parameters_json_schema=_sanitize_schema(t.get("input_schema", {})),
+                    )
                     for t in tools
                 ]
-            }
+            )
         ]
-    return genai.GenerativeModel(model_name=model, tools=gem_tools, system_instruction=system)
+    temperature = os.environ.get("CHATQEC_TEMPERATURE")
+    config = types.GenerateContentConfig(
+        system_instruction=system or None,
+        tools=gem_tools,
+        temperature=float(temperature) if temperature else None,
+        automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+    )
+
+    def generate_content(contents: list[dict[str, Any]]) -> Any:
+        # Plain dicts are valid ContentDicts at runtime; the SDK's stubs type them narrowly.
+        sdk_contents: Any = contents
+        return client.models.generate_content(model=model, contents=sdk_contents, config=config)
+
+    return SimpleNamespace(generate_content=generate_content)
 
 
 class _MessagesProxy:

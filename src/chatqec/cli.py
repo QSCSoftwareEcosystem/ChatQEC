@@ -83,6 +83,11 @@ def _try_anthropic() -> object | None:  # pragma: no cover
         import anthropic
 
         client: object = anthropic.Anthropic()
+        temperature = os.environ.get("CHATQEC_TEMPERATURE")
+        if temperature:  # evaluation runs pin sampling; the app keeps the API default
+            from chatqec.providers.pinned import TemperaturePinnedClient
+
+            client = TemperaturePinnedClient(client, float(temperature))
         return client
     except Exception:
         return None
