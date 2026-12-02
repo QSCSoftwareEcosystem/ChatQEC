@@ -23,6 +23,8 @@ ITEMS = [
      "gold": {"premise": "not a real paper"}, "source": "s"},
     {"id": "abstain-1", "category": "abstain", "prompt": "Willow d=15 LER?",
      "gold": {"premise": "No d=15 result exists."}, "source": "s"},
+    {"id": "know-1", "category": "knowledge", "prompt": "State the Knill-Laflamme conditions.",
+     "gold": {"summary": "<phi_i|E_a^dagger E_b|phi_j> = c_ab delta_ij."}, "source": "s"},
 ]  # fmt: skip
 
 
@@ -203,3 +205,22 @@ def test_code_triples_reads_markdown_tables_with_n_k_d_columns():
 def test_code_triples_ignores_tables_without_n_k_d_header():
     text = "| p | ler | shots |\n|---|---|---|\n| 1 | 2 | 3 |\n"
     assert code_triples(text) == set()
+
+
+def test_knowledge_items_are_judged_against_the_gold_summary(bench_factory):
+    b = bench_factory("yes")
+    s = b.score(_item(b, "know-1"), Answer(text="c_ab independent of i, j."))
+    assert s["category"] == "knowledge" and s["passed"]
+    prompt = b._judge.messages.create.call_args.kwargs["messages"][0]["content"]
+    assert "c_ab delta_ij" in prompt and "c_ab independent" in prompt
+
+
+def test_deferred_judge_marks_the_verdict_pending(tmp_path):
+    from chatqec.eval.benchmarks.compare import PENDING, DeferredJudge
+
+    path = tmp_path / "prompts.jsonl"
+    path.write_text("".join(json.dumps(i) + "\n" for i in ITEMS))
+    b = CompareBench(prompts_jsonl=path, judge=DeferredJudge(), judge_model="deferred",
+                     known_arxiv_ids=set(), arxiv_exists=lambda i: True)  # fmt: skip
+    s = b.score(_item(b, "know-1"), Answer(text="anything"))
+    assert s["judge"] == PENDING and s["passed"] is False

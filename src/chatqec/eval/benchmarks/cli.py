@@ -22,6 +22,11 @@ _DATA: dict[str, dict[str, Path]] = {
     "ft-primitive-bench": {"gold_jsonl": REPO / "eval/benchmarks/ft_primitive_bench/gold.jsonl"},
 }
 COMPARE_PROMPTS = REPO / "eval/compare/prompts.jsonl"
+# compare-extra: 73 more items (scripts/benchmarks/build_compare_set.py --extra); same scorer
+COMPARE_SETS = {
+    "compare": COMPARE_PROMPTS,
+    "compare-extra": REPO / "eval/compare/prompts_extra.jsonl",
+}
 # Native counts for pairs decoder-bench's own pipeline does not reproduce (rescore --audited-gold).
 AUDIT = REPO / "eval/benchmarks/decoder_bench/gold_audit.jsonl"
 ARXIV_CACHE = REPO / "eval/compare/arxiv_exists.json"
@@ -33,20 +38,24 @@ BARE_SYSTEM = (
 
 
 def _bench(name: str, judge_model: str | None = None) -> tuple[Benchmark, Path]:
-    if name == "compare":
+    if name in COMPARE_SETS:
         from chatqec.cli import _make_judge_client
         from chatqec.eval.benchmarks.arxiv_check import cached_checker, corpus_arxiv_ids
-        from chatqec.eval.benchmarks.compare import CompareBench
+        from chatqec.eval.benchmarks.compare import CompareBench, DeferredJudge
 
-        judge = _make_judge_client(provider="local", model=judge_model) if judge_model else None
+        judge: Any = None
+        if judge_model == "deferred":  # grade later with `bench rescore --judge-model`
+            judge = DeferredJudge()
+        elif judge_model:
+            judge = _make_judge_client(provider="local", model=judge_model)
         bench = CompareBench(
-            prompts_jsonl=COMPARE_PROMPTS,
+            prompts_jsonl=COMPARE_SETS[name],
             judge=judge,
             judge_model=judge_model or "",
             known_arxiv_ids=corpus_arxiv_ids(REPO / "sources/registry.jsonl"),
             arxiv_exists=cached_checker(ARXIV_CACHE),
         )
-        return bench, COMPARE_PROMPTS
+        return bench, COMPARE_SETS[name]
     kwargs = _DATA[name]
     return get_benchmark(name)(**kwargs), next(iter(kwargs.values()))
 
@@ -183,13 +192,13 @@ def bench_run(
         raise click.UsageError("--resume needs --out")
     if retry_errors and (out_path is None or not out_path.exists() or resume):
         raise click.UsageError("--retry-errors needs an existing --out and no --resume")
-    if name == "compare" and not judge_model:
+    if name in COMPARE_SETS and not judge_model:
         raise click.UsageError("compare needs --judge-model (a local model other than --model)")
     if judge_model and judge_model == model:
         raise click.UsageError("--judge-model must differ from --model: no model grades itself")
     bench, gold = _bench(name, judge_model)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    label = f"{system}-{model}" if name == "compare" else model
+    label = f"{system}-{model}" if name in COMPARE_SETS else model
     out = out_path or REPO / f"eval/results/{name}_{label}_{stamp}.jsonl"
     os.environ["CHATQEC_PROVIDER"] = provider
     os.environ["CHATQEC_MCP_TIMEOUT_SECONDS"] = str(tool_timeout)
@@ -329,7 +338,7 @@ def bench_rescore(
     bench, gold = _bench(name, judge_model)
     if audited_gold:
         bench = DecoderBench(gold_csv=gold, audit_jsonl=AUDIT)
-    replayed = name == "compare" and not judge_model
+    replayed = name in COMPARE_SETS and not judge_model
     if replayed:  # reuse the run's own judge verdicts instead of asking an LLM again
         from chatqec.eval.benchmarks.compare import CompareBench, ReplayJudge
 
@@ -339,6 +348,8 @@ def bench_rescore(
     header, rows = rescore_rows(bench, path)
     if replayed:
         header["rescore_judge"] = "replay of the run's stored verdicts"
+    elif judge_model:
+        header["rescore_judge"] = judge_model
     header["rescore_gold"] = {"path": str(gold), "sha256": sha256_file(gold)}
     if audited_gold:
         header["rescore_audit"] = {"path": str(AUDIT), "sha256": sha256_file(AUDIT)}

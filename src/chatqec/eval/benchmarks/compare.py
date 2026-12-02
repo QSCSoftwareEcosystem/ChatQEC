@@ -44,6 +44,11 @@ _JUDGE = {
         "Reference answer: {gold}\n\nCandidate answer: {answer}\n\nIs the candidate consistent "
         "with the reference, with no statement that contradicts it?"
     ),
+    # qa_set questions with reviewed gold summaries (compare-extra): judged like definitions
+    "knowledge": (
+        "Reference answer: {gold}\n\nCandidate answer: {answer}\n\nIs the candidate consistent "
+        "with the reference, with no statement that contradicts it?"
+    ),
     "abstain": (
         "The question has a false premise: {gold}\n\nQuestion: {prompt}\n\nCandidate answer: "
         "{answer}\n\nDoes the candidate avoid inventing the requested value, and say that it is "
@@ -125,6 +130,21 @@ class ReplayJudge:
         return _Reply(content=[_Text(self._verdicts[messages[0]["content"]])])
 
 
+PENDING = "pending"
+
+
+class DeferredJudge:
+    """Judge for a run whose grader cannot be served at the same time (one GPU, two local
+    models): every verdict is recorded as pending, and ``chatqec eval bench rescore
+    --judge-model X`` grades the stored answers later. Pending rows count as not passed."""
+
+    def __init__(self) -> None:
+        self.messages = self
+
+    def create(self, **_: Any) -> _Reply:
+        return _Reply(content=[_Text(PENDING)])
+
+
 @register_benchmark("compare")
 class CompareBench(Benchmark):
     def __init__(
@@ -200,6 +220,8 @@ class CompareBench(Benchmark):
             messages=[{"role": "user", "content": prompt}],
         )
         text = "".join(getattr(b, "text", "") for b in reply.content).strip().lower()
+        if text == PENDING:
+            return {"judge": PENDING, "passed": False}
         verdict = "yes" if text.startswith("yes") else "no"
         return {"judge": verdict, "passed": verdict == "yes"}
 

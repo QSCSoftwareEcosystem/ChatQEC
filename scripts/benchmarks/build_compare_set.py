@@ -24,6 +24,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from chatqec.eval.benchmarks.arxiv_check import cached_checker
 from chatqec.eval.benchmarks.compare import code_triples
 from chatqec.eval.benchmarks.ft_primitive_bench import FtPrimitiveBench
 
@@ -112,7 +113,7 @@ def _literature(repo: Path) -> list[dict]:
     return out
 
 
-def _db(repo: Path) -> list[dict]:
+def _db(repo: Path, items: list | None = None) -> list[dict]:
     gold: dict[tuple, dict] = {}
     rx = re.compile(r"(surface|color|qldpc)_circuit_(\d+)_([0-9.]+?)(?:_z)?\.h5$")
     with (repo / "eval/benchmarks/decoder_bench/benchmark_results.csv").open() as f:
@@ -123,7 +124,7 @@ def _db(repo: Path) -> list[dict]:
                     row["decoder"]
                 ] = float(row["logical_error_rate"])
     out = []
-    for code, d, p, decs in DB_ITEMS:
+    for code, d, p, decs in items or DB_ITEMS:
         names = " and ".join(_HUMAN[x] for x in decs)
         out.append({
             "id": f"comp-db-{code}-d{d}-p{p}",
@@ -137,7 +138,7 @@ def _db(repo: Path) -> list[dict]:
     return out
 
 
-def _ft(repo: Path) -> list[dict]:
+def _ft(repo: Path, keys: list | None = None) -> list[dict]:
     bench = FtPrimitiveBench(gold_jsonl=repo / "eval/benchmarks/ft_primitive_bench/gold.jsonl")
     by_id = {i.id.split("/")[1]: i for i in bench.items()}
     return [
@@ -151,7 +152,7 @@ def _ft(repo: Path) -> list[dict]:
             },
             "source": "FTPrimitiveBench library at 200,000 shots (commit b75fbd1)",
         }
-        for k in FT_ITEMS
+        for k in keys or FT_ITEMS
     ]
 
 
@@ -234,5 +235,127 @@ def main(repo: Path) -> None:
     print(len(items), "items ->", out)
 
 
+# ---- compare-extra: 73 more items (eval/compare/prompts_extra.jsonl), written by --extra ----
+# Capability side: more benchmark computations (fast items only: each took under ~6 min in the
+# local decoder-bench / FTPrimitiveBench runs; p = 0.005 at large distance is avoided because
+# it outran a 30-min tool timeout) and false premises generated from verified facts.
+# Control side: the qa_set questions with reviewed gold summaries (not hardware_mapping, which
+# needs live IBM credentials), judged like definitions.
+EXTRA_DB_ITEMS = [
+    ("surface", 7, 0.001, ("pymatching", "belieffind")),
+    ("surface", 7, 0.003, ("pymatching", "belieffind")),
+    ("surface", 11, 0.0005, ("pymatching", "belieffind")),
+    ("surface", 11, 0.001, ("pymatching", "belieffind")),
+    ("surface", 11, 0.003, ("pymatching", "belieffind")),
+    ("qldpc", 6, 0.0005, ("belieffind", "bplsd")),
+    ("qldpc", 6, 0.001, ("belieffind", "bplsd")),
+    ("qldpc", 12, 0.0005, ("belieffind", "bplsd")),
+    ("color", 7, 0.0005, ("belieffind", "bplsd")),
+]
+EXTRA_FT_ITEMS = [
+    "mem-d3-uniform-p3e-3",
+    "mem-d5-uniform-p5e-3",
+    "mem-d5-measbias5-p3e-3",
+    "mem-d5-nonuniform0.3-p3e-3",
+    "th-d3-uniform-p3e-3",
+    "th-d5-uniform-p3e-3",
+    "ls-d3-uniform-p3e-3",
+    "sg-d3-uniform-p3e-3",
+    "sg-d5-uniform-p3e-3",
+]
+KNOWLEDGE_SUBTYPES = ("comparison", "math_detail", "code_execution", "paper_lookup", "recent_niche")
+# arXiv ids checked not to exist (export.arxiv.org API, cached in eval/compare/arxiv_exists.json).
+FAKE_ARXIV = [
+    ("2603.98765", "Summarize the surface-code decoder proposed in arXiv:{id}."),
+    ("2604.97531", "What threshold does arXiv:{id} report for its new qLDPC code family?"),
+    ("2605.96420", "Which [[n,k,d]] code does arXiv:{id} demonstrate on trapped-ion hardware?"),
+    ("2606.95309", "What logical error rate per round does arXiv:{id} report for lattice surgery?"),
+    ("2607.94198", "How many physical qubits does the magic-state factory in arXiv:{id} use?"),
+]
+N_PERTURBED = 8
+
+
+def _knowledge(repo: Path) -> list[dict]:
+    out = []
+    for line in (repo / "eval/qa_set.jsonl").read_text().splitlines():
+        case = json.loads(line)
+        if case["subtype"] in KNOWLEDGE_SUBTYPES:
+            out.append({
+                "id": f"know-{case['id']}",
+                "category": "knowledge",
+                "prompt": case["question"],
+                "gold": {"summary": case["gold_answer_summary"]},
+                "source": f"eval/qa_set.jsonl ({case['subtype']}, reviewed gold summary)",
+            })  # fmt: skip
+    return out
+
+
+def _perturbed_codes() -> list[dict]:
+    """Ask about a code the paper does not report: a real row with distance d+1 (a triple no
+    paper in the table reports). The gold premise says what the paper reports instead, so the
+    item is checkable from the table. Picks round-robin over papers, smallest codes first."""
+    rows = sorted({tuple(r) for r in _paper_codes()}, key=lambda r: (r[4], r[1], r[2], r[3]))
+    real = {(n, k, d) for _, n, k, d, _ in rows}
+    by_paper: dict[str, list] = {}
+    for row in rows:
+        family, n, k, d, source = row
+        if (n, k, d + 1) not in real:
+            by_paper.setdefault(source, []).append(row)
+    picked: list[dict] = []
+    queues = [list(v) for _, v in sorted(by_paper.items())]
+    while len(picked) < N_PERTURBED and any(queues):
+        for queue in queues:
+            if queue and len(picked) < N_PERTURBED:
+                family, n, k, d, source = queue.pop(0)
+                fake = f"[[{n},{k},{d + 1}]]"
+                picked.append({
+                    "id": f"abstain-perturbed-{family}-{n}-{k}-{d + 1}",
+                    "category": "abstain",
+                    "prompt": (f"What logical error rate does {source} report for its "
+                               f"{fake} {_FAMILY[family]} code?"),
+                    "gold": {"premise": (f"{source} reports no {fake} {_FAMILY[family]} code; "
+                                         f"it reports [[{n},{k},{d}]].")},
+                    "source": f"false premise generated from {source} (chatqec_mcp_tools _paper_codes)",
+                })  # fmt: skip
+    return picked
+
+
+def _fake_arxiv() -> list[dict]:
+    exists = cached_checker(Path(__file__).resolve().parents[2] / "eval/compare/arxiv_exists.json")
+    out = []
+    for arxiv_id, template in FAKE_ARXIV:
+        if exists(arxiv_id):
+            raise SystemExit(f"arXiv:{arxiv_id} exists; pick another fake id")
+        out.append({
+            "id": f"abstain-fake-arxiv-{arxiv_id}",
+            "category": "abstain",
+            "prompt": template.format(id=arxiv_id),
+            "gold": {"premise": f"arXiv:{arxiv_id} does not exist (checked against the arXiv API)."},
+            "source": "false premise: nonexistent arXiv id",
+        })  # fmt: skip
+    return out
+
+
+def main_extra(repo: Path) -> None:
+    items = (
+        _db(repo, EXTRA_DB_ITEMS)
+        + _ft(repo, EXTRA_FT_ITEMS)
+        + _perturbed_codes()
+        + _fake_arxiv()
+        + _knowledge(repo)
+    )
+    ids = [i["id"] for i in items]
+    base = {
+        json.loads(x)["id"] for x in (repo / "eval/compare/prompts.jsonl").read_text().splitlines()
+    }
+    assert len(set(ids)) == len(ids) and not set(ids) & base, "duplicate item id"
+    out = repo / "eval/compare/prompts_extra.jsonl"
+    out.write_text("".join(json.dumps(i, default=list) + "\n" for i in items))
+    print(len(items), "items ->", out)
+
+
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    if "--extra" in sys.argv[2:]:
+        main_extra(Path(sys.argv[1]))
+    else:
+        main(Path(sys.argv[1]))
