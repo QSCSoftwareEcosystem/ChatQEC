@@ -134,6 +134,11 @@ def bench_list(name: str) -> None:
 @click.option("--ids", default=None, help="Comma-separated item ids to run")
 @click.option("--out", "out_path", type=click.Path(path_type=Path), default=None)
 @click.option("--resume", is_flag=True, help="Append to --out, skipping items already in it")
+@click.option(
+    "--retry-errors",
+    is_flag=True,
+    help="Ask the errored items of --out again and replace their rows (recorded in the header)",
+)
 @click.option("--tool-timeout", type=float, default=1800.0, show_default=True)
 @click.option(
     "--system",
@@ -162,6 +167,7 @@ def bench_run(
     ids: str | None,
     out_path: Path | None,
     resume: bool,
+    retry_errors: bool,
     tool_timeout: float,
     system: str,
     judge_model: str | None,
@@ -175,6 +181,8 @@ def bench_run(
 
     if resume and out_path is None:
         raise click.UsageError("--resume needs --out")
+    if retry_errors and (out_path is None or not out_path.exists() or resume):
+        raise click.UsageError("--retry-errors needs an existing --out and no --resume")
     if name == "compare" and not judge_model:
         raise click.UsageError("compare needs --judge-model (a local model other than --model)")
     if judge_model and judge_model == model:
@@ -228,6 +236,9 @@ def bench_run(
         s = row["score"]
         click.echo(f"{row['id']}\tpassed={s.get('passed')}\t{row['seconds']}s\t{row['error']}")
 
+    if retry_errors:
+        _retry(bench, ask, out, header, progress)
+        return
     rows = run_benchmark(
         bench,
         ask,
@@ -240,6 +251,30 @@ def bench_run(
     )
     click.echo(f"{len(rows)} items -> {out}")
     click.echo(summarize(rows))
+
+
+# Settings a retry must share with the run it repairs; tool_timeout_s may differ (recorded).
+_RETRY_SAME = ("benchmark", "provider", "system", "judge_model", "temperature", "role_models")
+
+
+def _retry(bench: Any, ask: Any, out: Path, header: dict[str, Any], progress: Any) -> None:
+    from chatqec.eval.benchmarks.run import load_rows, retry_errors, summarize
+
+    stored = load_rows(out)[0]
+    before, now = stored.get("settings", {}), header["settings"]
+    differs = [k for k in _RETRY_SAME if before.get(k) != now.get(k)]
+    if stored.get("model") != header.get("model"):
+        differs.append("model")
+    if differs:
+        raise click.UsageError(f"--retry-errors: {out} was run with different {differs}")
+    retry = {
+        "tool_timeout_s": now["tool_timeout_s"],
+        "chatqec": header["chatqec"],
+        "tools": header["tools"],
+    }
+    rows = retry_errors(bench, ask, out, retry=retry, on_row=progress)
+    click.echo(f"{len(rows)} errored items retried -> {out}")
+    click.echo(summarize(load_rows(out)[1]))
 
 
 @bench_group.command("report")

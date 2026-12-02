@@ -11,6 +11,8 @@ Without --write it checks that:
      (EXPECTED_TEMPERATURE), and one judge,
   4. rescoring the stored answers (replaying the stored judge verdicts) reproduces every
      row's score, so the numbers follow from the saved answers and the current scorer.
+     arXiv existence verdicts come from the committed eval/compare/arxiv_exists.json; an id
+     missing from it fails the check unless --online is given (which then caches it).
 It then prints the pass rate per config and category as mean [min, max] over repeats.
 No model is called.
 """
@@ -28,7 +30,8 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from chatqec.eval.benchmarks.cli import _bench
+from chatqec.eval.benchmarks.arxiv_check import MissingFromCache, cached_checker, offline_fetch
+from chatqec.eval.benchmarks.cli import ARXIV_CACHE, _bench
 from chatqec.eval.benchmarks.compare import CompareBench, ReplayJudge
 from chatqec.eval.benchmarks.run import load_rows, rescore_rows, summarize
 
@@ -69,6 +72,12 @@ def _entry(path: Path) -> dict[str, Any]:
         "temperature": settings.get("temperature"),
         "judge_model": settings.get("judge_model"),
         "role_models": settings.get("role_models"),
+        "tool_timeout_s": settings.get("tool_timeout_s"),
+        # Errored rows asked again (bench run --retry-errors); the replaced rows stay in the header.
+        "retries": [
+            {"utc": r["utc"], "ids": r["ids"], "tool_timeout_s": r.get("tool_timeout_s")}
+            for r in header.get("retries", [])
+        ],
         "summary": summarize(rows),
     }
 
@@ -91,9 +100,11 @@ def _problems(path: Path, entry: dict[str, Any], n_items: int) -> list[str]:
     return out
 
 
-def _rescore_mismatches(path: Path) -> list[str]:
+def _rescore_mismatches(path: Path, online: bool) -> list[str]:
     bench, _ = _bench("compare", None)  # same construction as `chatqec eval bench rescore`
     assert isinstance(bench, CompareBench)
+    if not online:  # verdicts come from the committed cache only; no network
+        bench._exists = cached_checker(ARXIV_CACHE, fetch=offline_fetch)
     _, stored = load_rows(path)
     bench._judge = ReplayJudge.from_rows(stored, bench)
     bench._judge_model = "replay"
@@ -130,6 +141,11 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("run_dir", type=Path)
     ap.add_argument("--write", action="store_true", help="write the manifest instead of checking")
+    ap.add_argument(
+        "--online",
+        action="store_true",
+        help=f"look up arXiv ids missing from {ARXIV_CACHE.name} (default: fail on them)",
+    )
     args = ap.parse_args()
     files = _files(args.run_dir)
     manifest_path = args.run_dir / MANIFEST
@@ -158,7 +174,12 @@ def main() -> int:
             continue
         intact.append(e)
         failures += [f"{e['file']}: {p}" for p in _problems(path, e, n_items)]
-        failures += [f"{e['file']}: rescoring changes {i}" for i in _rescore_mismatches(path)]
+        try:
+            changed = _rescore_mismatches(path, args.online)
+        except MissingFromCache as exc:
+            failures.append(f"{e['file']}: {exc} (rerun once with --online, commit the cache)")
+            continue
+        failures += [f"{e['file']}: rescoring changes {i}" for i in changed]
 
     _table(intact, args.run_dir)
     if failures:

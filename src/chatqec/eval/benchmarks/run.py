@@ -56,33 +56,7 @@ def run_benchmark(
         if not (resume and done):
             f.write(json.dumps({"_header": provenance}) + "\n")
         for item in items:
-            start = time.perf_counter()
-            try:
-                answer = ask(item.prompt)
-                error = ""
-                score = bench.score(item, answer)
-            except Exception as exc:  # one bad item must not end a long run
-                answer = Answer(text="")
-                error = f"{type(exc).__name__}: {exc}"
-                score = {"passed": False}
-            row = {
-                "id": item.id,
-                "prompt": item.prompt,
-                "expected_tool": item.expected_tool,
-                "expected_args": item.expected_args,
-                "gold": item.gold,
-                "meta": item.meta,
-                "answer_text": answer.text,
-                "tool_calls": [
-                    {"name": c.name, "input": c.input, "output": c.output}
-                    for c in answer.tool_calls
-                ],
-                "score": score,
-                "seconds": round(time.perf_counter() - start, 2),
-                "input_tokens": answer.input_tokens,
-                "output_tokens": answer.output_tokens,
-                "error": error,
-            }
+            row = _ask_row(bench, ask, item)
             f.write(json.dumps(row, default=str) + "\n")
             f.flush()
             rows.append(row)
@@ -114,6 +88,79 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         out[key] = sum(vals) / len(vals) if vals else None
         out[f"{key}_n"] = len(vals)
     return out
+
+
+def _ask_row(bench: Benchmark, ask: Ask, item: Any) -> dict[str, Any]:
+    """Ask one item and build its row; an exception becomes an errored row, not a crash."""
+    start = time.perf_counter()
+    try:
+        answer = ask(item.prompt)
+        error = ""
+        score = bench.score(item, answer)
+    except Exception as exc:  # one bad item must not end a long run
+        answer = Answer(text="")
+        error = f"{type(exc).__name__}: {exc}"
+        score = {"passed": False}
+    return {
+        "id": item.id,
+        "prompt": item.prompt,
+        "expected_tool": item.expected_tool,
+        "expected_args": item.expected_args,
+        "gold": item.gold,
+        "meta": item.meta,
+        "answer_text": answer.text,
+        "tool_calls": [
+            {"name": c.name, "input": c.input, "output": c.output} for c in answer.tool_calls
+        ],
+        "score": score,
+        "seconds": round(time.perf_counter() - start, 2),
+        "input_tokens": answer.input_tokens,
+        "output_tokens": answer.output_tokens,
+        "error": error,
+    }
+
+
+def retry_errors(
+    bench: Benchmark,
+    ask: Ask,
+    path: Path,
+    *,
+    retry: dict[str, Any],
+    on_row: Callable[[dict[str, Any]], None] | None = None,
+) -> list[dict[str, Any]]:
+    """Ask the errored items of a stored run again and replace their rows in place.
+
+    Nothing is hidden: the header gains a ``retries`` entry with the time, the settings
+    that changed (``retry``, e.g. a longer tool timeout), the retried ids, and the rows
+    that were replaced. The file is rewritten after every retried item, so an interrupted
+    retry keeps what it finished.
+    """
+    header, rows = load_rows(path)
+    items = {i.id: i for i in bench.items()}
+    errored = [k for k, r in enumerate(rows) if r.get("error") and r["id"] in items]
+    if not errored:
+        return []
+    entry: dict[str, Any] = {
+        "utc": datetime.now(UTC).isoformat(timespec="seconds"),
+        **retry,
+        "ids": [],
+        "replaced_rows": [],
+    }
+    header.setdefault("retries", []).append(entry)
+    new_rows = []
+    for k in errored:
+        old = rows[k]
+        row = _ask_row(bench, ask, items[old["id"]])
+        rows[k] = row
+        entry["ids"].append(old["id"])
+        entry["replaced_rows"].append(old)
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        write_rows(tmp, header, rows)
+        tmp.replace(path)  # atomic: a crash leaves the old or the new file, never half of one
+        new_rows.append(row)
+        if on_row is not None:
+            on_row(row)
+    return new_rows
 
 
 def rescore_rows(bench: Benchmark, path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:

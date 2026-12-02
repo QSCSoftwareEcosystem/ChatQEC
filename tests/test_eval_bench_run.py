@@ -87,3 +87,66 @@ def test_rescore_recomputes_scores_from_stored_rows_without_asking(tmp_path):
     assert header["model"] == "m" and "rescored_utc" in header
     assert [r["score"]["passed"] for r in rows] == [False, False, False]
     assert rows[0]["answer_text"] == "answer to q0"  # stored answer reused, not re-asked
+
+
+def _flaky(prompt: str) -> Answer:
+    if prompt == "q1":
+        raise TimeoutError("MCP call exceeded 1800.0s")
+    return _ask(prompt)
+
+
+def test_retry_errors_replaces_only_the_errored_row_in_place(tmp_path):
+    from chatqec.eval.benchmarks.run import load_rows, retry_errors
+
+    out = tmp_path / "run.jsonl"
+    run_benchmark(_Toy(), _flaky, out, provenance={"model": "m"})
+    asked: list[str] = []
+
+    def counting(prompt: str) -> Answer:
+        asked.append(prompt)
+        return _ask(prompt)
+
+    retried = retry_errors(_Toy(), counting, out, retry={"tool_timeout_s": 7200.0})
+    assert asked == ["q1"]  # only the errored item is asked again
+    assert [r["id"] for r in retried] == ["toy/1"]
+    header, rows = load_rows(out)
+    assert [r["id"] for r in rows] == ["toy/0", "toy/1", "toy/2"]  # order kept
+    assert all(not r["error"] for r in rows)
+    assert header["model"] == "m"  # original provenance kept
+
+
+def test_retry_errors_keeps_the_replaced_row_and_settings_in_the_header(tmp_path):
+    from chatqec.eval.benchmarks.run import load_rows, retry_errors
+
+    out = tmp_path / "run.jsonl"
+    run_benchmark(_Toy(), _flaky, out, provenance={})
+    retry_errors(_Toy(), _ask, out, retry={"tool_timeout_s": 7200.0})
+    (entry,) = load_rows(out)[0]["retries"]
+    assert entry["ids"] == ["toy/1"]
+    assert entry["tool_timeout_s"] == 7200.0
+    assert "utc" in entry
+    assert entry["replaced_rows"][0]["error"] == "TimeoutError: MCP call exceeded 1800.0s"
+
+
+def test_retry_errors_with_nothing_errored_leaves_the_file_unchanged(tmp_path):
+    from chatqec.eval.benchmarks.run import retry_errors
+
+    out = tmp_path / "run.jsonl"
+    run_benchmark(_Toy(), _ask, out, provenance={})
+    before = out.read_bytes()
+    assert retry_errors(_Toy(), _ask, out, retry={}) == []
+    assert out.read_bytes() == before
+
+
+def test_retry_refuses_a_file_run_with_other_settings(tmp_path):
+    import click
+    import pytest
+
+    from chatqec.eval.benchmarks.cli import _retry
+
+    out = tmp_path / "run.jsonl"
+    settings = {"benchmark": "toy", "provider": "gemini", "system": "chatqec", "temperature": 1.0}
+    run_benchmark(_Toy(), _flaky, out, provenance={"model": "m", "settings": settings})
+    header = {"model": "m", "settings": {**settings, "temperature": 0.0, "tool_timeout_s": 7200}}
+    with pytest.raises(click.UsageError, match="temperature"):
+        _retry(_Toy(), _ask, out, header, print)
