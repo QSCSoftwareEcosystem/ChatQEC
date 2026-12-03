@@ -346,9 +346,9 @@ def bench_rescore(
         bench._judge = ReplayJudge.from_rows(load_rows(path)[1], bench)
         bench._judge_model = "replay"
     header, rows = rescore_rows(bench, path)
-    if replayed:
-        header["rescore_judge"] = "replay of the run's stored verdicts"
-    elif judge_model:
+    # A replay keeps the stored verdicts, so their grader (settings.judge_model, or the
+    # rescore_judge of an earlier regrade) stays the one the header names.
+    if judge_model:
         header["rescore_judge"] = judge_model
     header["rescore_gold"] = {"path": str(gold), "sha256": sha256_file(gold)}
     if audited_gold:

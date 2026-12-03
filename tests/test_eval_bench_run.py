@@ -89,6 +89,21 @@ def test_rescore_recomputes_scores_from_stored_rows_without_asking(tmp_path):
     assert rows[0]["answer_text"] == "answer to q0"  # stored answer reused, not re-asked
 
 
+def test_rescore_drops_rows_whose_item_was_removed(tmp_path):
+    from chatqec.eval.benchmarks.run import rescore_rows
+
+    out = tmp_path / "run.jsonl"
+    run_benchmark(_Toy(), _ask, out, provenance={"model": "m"})
+
+    class _Fewer(_Toy):
+        def items(self):
+            return super().items()[:2]
+
+    header, rows = rescore_rows(_Fewer(), out)
+    assert len(rows) == 2
+    assert header["dropped_ids"] == [_Toy().items()[2].id]
+
+
 def _flaky(prompt: str) -> Answer:
     if prompt == "q1":
         raise TimeoutError("MCP call exceeded 1800.0s")

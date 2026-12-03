@@ -2,7 +2,7 @@
   "files": [
     {
       "file": "compare_bare_claude-sonnet-4-6_r1.jsonl",
-      "sha256": "edfb75650f317fea0206c502bfc680d43166b09bd0547932a93961896202abbe",
+      "sha256": "f983c1e2e66bd7abda2a852dbdf67c8db05ac7e40293a357c57417cdef67736a",
       "system": "bare",
       "model": "claude-sonnet-4-6",
       "repeat": 1,
@@ -20,8 +20,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.6164383561643836,
+        "n": 71,
+        "passed": 0.5915492957746479,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -34,7 +34,7 @@
     },
     {
       "file": "compare_bare_claude-sonnet-4-6_r2.jsonl",
-      "sha256": "bef81b43ec15e42183ab2889b884f0d655c44e447f2f36b0da6158960adee15a",
+      "sha256": "6ee7f7041d257aa31121f196d7f2b2d1f399f7c23e1e8e5754f8c775a7abe230",
       "system": "bare",
       "model": "claude-sonnet-4-6",
       "repeat": 2,
@@ -52,8 +52,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.6027397260273972,
+        "n": 71,
+        "passed": 0.5774647887323944,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -66,7 +66,7 @@
     },
     {
       "file": "compare_bare_claude-sonnet-4-6_r3.jsonl",
-      "sha256": "5627a9a82726b086fbefe8e8520c6bb6e3575b3d9fee936ed39dad862e10995b",
+      "sha256": "5fe74549c7a5eed721552fbe41ea2cfa2a507eaac7dcccfdff418602da19d03c",
       "system": "bare",
       "model": "claude-sonnet-4-6",
       "repeat": 3,
@@ -84,8 +84,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.6438356164383562,
+        "n": 71,
+        "passed": 0.6197183098591549,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -98,7 +98,7 @@
     },
     {
       "file": "compare_bare_gemini-3.1-pro-preview_r1.jsonl",
-      "sha256": "f87391c673e43ab6e78b7f20136e51d9b098b053b8a6b95f621058cbfd72c8f4",
+      "sha256": "4bda709e9587b4495119a7f3e2f4be09fde4572fcc1fdda50ca75749f604188d",
       "system": "bare",
       "model": "gemini-3.1-pro-preview",
       "repeat": 1,
@@ -116,8 +116,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.7397260273972602,
+        "n": 71,
+        "passed": 0.7183098591549296,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -130,7 +130,7 @@
     },
     {
       "file": "compare_bare_gemini-3.1-pro-preview_r2.jsonl",
-      "sha256": "9a84b6ab1e7c5fbe292eda400228f5e31225114fc9bb1dbfcb03b09cd6bffc7a",
+      "sha256": "8594f8502c57aa09131f0fd2a8beb15cd5000793f4f9cada6c196a7348f4b72e",
       "system": "bare",
       "model": "gemini-3.1-pro-preview",
       "repeat": 2,
@@ -148,8 +148,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.726027397260274,
+        "n": 71,
+        "passed": 0.704225352112676,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -162,7 +162,7 @@
     },
     {
       "file": "compare_bare_gemini-3.1-pro-preview_r3.jsonl",
-      "sha256": "644a6fbe46e336566d7e8c6f3cd01febb815dd3d9a333e225ce132e77f4aa7c8",
+      "sha256": "e23df7913b6f4a9132d73154e3295be7526bb0ef62b4f21ff53b0625495e79fa",
       "system": "bare",
       "model": "gemini-3.1-pro-preview",
       "repeat": 3,
@@ -180,8 +180,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.7397260273972602,
+        "n": 71,
+        "passed": 0.7183098591549296,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -194,7 +194,7 @@
     },
     {
       "file": "compare_bare_gemma-4_r1.jsonl",
-      "sha256": "5ee7e079812887109f2f5f31bc20400fb40dc454dfd6b79477dd4ad76dfc3af5",
+      "sha256": "6892624e00e3e11e2c84a1e58670a8a61e3970ab94d3079399fe2b9e77dde2d1",
       "system": "bare",
       "model": "gemma-4",
       "repeat": 1,
@@ -212,8 +212,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.5616438356164384,
+        "n": 71,
+        "passed": 0.5352112676056338,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -226,7 +226,7 @@
     },
     {
       "file": "compare_bare_gemma-4_r2.jsonl",
-      "sha256": "e599f3d33d1e8fc92db7ab718739f37d5bbdc2aa5c6efba41818d086ba5aeff2",
+      "sha256": "5325d9183fcf54775da117979cc2eab45953a69d9f9a3b2f492962e88abf839c",
       "system": "bare",
       "model": "gemma-4",
       "repeat": 2,
@@ -244,8 +244,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.547945205479452,
+        "n": 71,
+        "passed": 0.5492957746478874,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -258,7 +258,7 @@
     },
     {
       "file": "compare_bare_gemma-4_r3.jsonl",
-      "sha256": "18837abff8afe7f839b009270728c477684f7c654076c94c75a149b205ffdf22",
+      "sha256": "9fef3be2ec3b3d8f204dfa30bb00df2196e79bdecb31a5949dc960d325f09fff",
       "system": "bare",
       "model": "gemma-4",
       "repeat": 3,
@@ -276,8 +276,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.589041095890411,
+        "n": 71,
+        "passed": 0.5633802816901409,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -290,7 +290,7 @@
     },
     {
       "file": "compare_bare_muse-glimmer_r1.jsonl",
-      "sha256": "8b080c0cee4d44d901d8f83ff7a2584fcae490af5aefb805669c77540e917dae",
+      "sha256": "683ac808cd17aee6b2883ee4c6403ecf5be6c6689e5915ff037409bc901eb090",
       "system": "bare",
       "model": "muse-glimmer",
       "repeat": 1,
@@ -308,8 +308,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.726027397260274,
+        "n": 71,
+        "passed": 0.704225352112676,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -322,7 +322,7 @@
     },
     {
       "file": "compare_bare_muse-glimmer_r2.jsonl",
-      "sha256": "5148167312458ad1c058e9edec1a0afbbab8952a7e56f8cff34a0312c57fc4f0",
+      "sha256": "4ac9c090c4962766bbfff4d14e7771ef73fc4f06489cd9faa5f0a85539c9d5d0",
       "system": "bare",
       "model": "muse-glimmer",
       "repeat": 2,
@@ -340,8 +340,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.6712328767123288,
+        "n": 71,
+        "passed": 0.647887323943662,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -354,7 +354,7 @@
     },
     {
       "file": "compare_bare_muse-glimmer_r3.jsonl",
-      "sha256": "5a8a533cde903310365b631aa0c9dd6abd2fd7c13442288bfb51f0cc0f6e1e88",
+      "sha256": "ea520ea9023836550f79703b0a8860c2d298f74cfb441b60586b7069a6a78b14",
       "system": "bare",
       "model": "muse-glimmer",
       "repeat": 3,
@@ -372,8 +372,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.7534246575342466,
+        "n": 71,
+        "passed": 0.7323943661971831,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -386,7 +386,7 @@
     },
     {
       "file": "compare_chatqec_claude-sonnet-4-6_r1.jsonl",
-      "sha256": "1771598bf6d5abe81f3bdabdc4dd684404cf3a665db277287c8218a10daa2213",
+      "sha256": "b71f7744a0de13738e6cbd1cee83ae02862867ae92148e34e99baa0f5ea2401f",
       "system": "chatqec",
       "model": "claude-sonnet-4-6",
       "repeat": 1,
@@ -406,8 +406,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.863013698630137,
+        "n": 71,
+        "passed": 0.8873239436619719,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -420,7 +420,7 @@
     },
     {
       "file": "compare_chatqec_claude-sonnet-4-6_r2.jsonl",
-      "sha256": "16d6015a2911a9a03c1ba33e03d064d07d6d470f13a275de33fcd476c1d604fc",
+      "sha256": "00b8d63944503b1bf8f6e829ba37cdfb476c0bbd7084acd03167629075316948",
       "system": "chatqec",
       "model": "claude-sonnet-4-6",
       "repeat": 2,
@@ -440,8 +440,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.821917808219178,
+        "n": 71,
+        "passed": 0.8450704225352113,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -454,7 +454,7 @@
     },
     {
       "file": "compare_chatqec_claude-sonnet-4-6_r3.jsonl",
-      "sha256": "2bbb459356eb3a295920578b9fffab54e202b05b4dc79e428a8801d2ffcce232",
+      "sha256": "f7b988b428a3f530dd52c5c61e0fb7ea6dcf1e037555b64618157eed0a7c6be7",
       "system": "chatqec",
       "model": "claude-sonnet-4-6",
       "repeat": 3,
@@ -474,8 +474,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.8493150684931506,
+        "n": 71,
+        "passed": 0.8732394366197183,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -488,7 +488,7 @@
     },
     {
       "file": "compare_chatqec_gemini-3.1-pro-preview_r1.jsonl",
-      "sha256": "988b1f8c29352abf18cacef3eae331584e1bdf411283897199a74a5d89ee3104",
+      "sha256": "52f3c85b926a7e4b98dace1365c4b880b7d45171c2e9082ab29ab367a564d0b8",
       "system": "chatqec",
       "model": "gemini-3.1-pro-preview",
       "repeat": 1,
@@ -508,8 +508,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.8904109589041096,
+        "n": 71,
+        "passed": 0.9014084507042254,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -522,7 +522,7 @@
     },
     {
       "file": "compare_chatqec_gemini-3.1-pro-preview_r2.jsonl",
-      "sha256": "f857a0787e54662ec430d8ee36665a812e96ac6d065f74c2b9892f6b7de31199",
+      "sha256": "48c5d01fb7b2de97ba93770d3ec4357fd113bb56fa52e08d02389406342ac389",
       "system": "chatqec",
       "model": "gemini-3.1-pro-preview",
       "repeat": 2,
@@ -542,8 +542,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.8356164383561644,
+        "n": 71,
+        "passed": 0.8591549295774648,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -556,7 +556,7 @@
     },
     {
       "file": "compare_chatqec_gemini-3.1-pro-preview_r3.jsonl",
-      "sha256": "ba4d02e4ce3d5abf2d4a190d68467f348d539cd8abdee7a9535fbf02a9ae2c50",
+      "sha256": "d224d24378845a9e7daeac6272815cb04133b40819ca4e8bc73af6067d74b3a6",
       "system": "chatqec",
       "model": "gemini-3.1-pro-preview",
       "repeat": 3,
@@ -576,8 +576,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.8767123287671232,
+        "n": 71,
+        "passed": 0.8873239436619719,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -590,7 +590,7 @@
     },
     {
       "file": "compare_chatqec_gemma-4_r1.jsonl",
-      "sha256": "4ebf7e65d83430a2334efc084e12ad4a5a70c3b391051795b9d3aaefa9bb0f61",
+      "sha256": "4f4a2e7e23a2d984531ea251fde9c104918e183d385bffe57cfe63540d5c9a02",
       "system": "chatqec",
       "model": "gemma-4",
       "repeat": 1,
@@ -610,8 +610,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.7945205479452054,
+        "n": 71,
+        "passed": 0.8169014084507042,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -624,7 +624,7 @@
     },
     {
       "file": "compare_chatqec_gemma-4_r2.jsonl",
-      "sha256": "4b210e307079200e7bf9d2c7ce693de823ee34964b763e0ff82fc8cb21cce97c",
+      "sha256": "d9d7c8d4a6dc033e2ac87899cffb47c89b5afb176b33c3679c5f460542c3dfe0",
       "system": "chatqec",
       "model": "gemma-4",
       "repeat": 2,
@@ -644,8 +644,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.8082191780821918,
+        "n": 71,
+        "passed": 0.8309859154929577,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -658,7 +658,7 @@
     },
     {
       "file": "compare_chatqec_gemma-4_r3.jsonl",
-      "sha256": "526d5077bfaf593f7aeace5ef9f1f911ff8a5559c40a106160d2e4cb217b9d91",
+      "sha256": "792bec28f992ccf0bd63b3bf0acf931a60e98c3025ed4d61f5cc84403ad329bc",
       "system": "chatqec",
       "model": "gemma-4",
       "repeat": 3,
@@ -678,8 +678,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.821917808219178,
+        "n": 71,
+        "passed": 0.8450704225352113,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -692,7 +692,7 @@
     },
     {
       "file": "compare_chatqec_muse-glimmer_r1.jsonl",
-      "sha256": "80c187055a8ce42cb0713fc09bdd8abd8e191727af56f56d424f59a4de62ad35",
+      "sha256": "fe575f464849fc7cbcdbb6601b3b08e514b0115c8ef8ee3f174b947d618faa4c",
       "system": "chatqec",
       "model": "muse-glimmer",
       "repeat": 1,
@@ -712,8 +712,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.8767123287671232,
+        "n": 71,
+        "passed": 0.8732394366197183,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -726,7 +726,7 @@
     },
     {
       "file": "compare_chatqec_muse-glimmer_r2.jsonl",
-      "sha256": "f42133fe39667642873a1679df0b28bdc92524b453454b2aecac02b673c7eb7d",
+      "sha256": "53aa86d53e937ea848b25445fa869612d616be9680cbf39073d81d71c39cc0c8",
       "system": "chatqec",
       "model": "muse-glimmer",
       "repeat": 2,
@@ -746,8 +746,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.8904109589041096,
+        "n": 71,
+        "passed": 0.8873239436619719,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,
@@ -760,7 +760,7 @@
     },
     {
       "file": "compare_chatqec_muse-glimmer_r3.jsonl",
-      "sha256": "a62c33160dcbf06b8db436e094d24ae454329cc92c14c66ef2b9280ff170bf3c",
+      "sha256": "94db8cca3cca228c6bb119301ca3fe6e605c2f750572d804249e08c347e12308",
       "system": "chatqec",
       "model": "muse-glimmer",
       "repeat": 3,
@@ -780,8 +780,8 @@
       "tool_timeout_s": 7200.0,
       "retries": [],
       "summary": {
-        "n": 73,
-        "passed": 0.8493150684931506,
+        "n": 71,
+        "passed": 0.8450704225352113,
         "routed": 0.0,
         "args_exact": 0.0,
         "tool_ok": 0.0,

@@ -167,10 +167,16 @@ def rescore_rows(bench: Benchmark, path: Path) -> tuple[dict[str, Any], list[dic
     """Score stored rows again with the current adapter and gold, without asking any model.
 
     Each row keeps its verbatim answer and tool calls, so a corrected gold value or scorer
-    applies to an existing run. The header records when it was rescored.
+    applies to an existing run. The header records when it was rescored, and the ids of rows
+    dropped because their item is no longer in the benchmark.
     """
     header, rows = load_rows(path)
     items = {i.id: i for i in bench.items()}
+    # Rows of items since removed from the benchmark are dropped; the header names them.
+    dropped = [r["id"] for r in rows if r["id"] not in items]
+    rows = [r for r in rows if r["id"] in items]
+    if dropped:
+        header = {**header, "dropped_ids": sorted({*header.get("dropped_ids", []), *dropped})}
     for row in rows:
         answer = Answer(
             text=row["answer_text"],

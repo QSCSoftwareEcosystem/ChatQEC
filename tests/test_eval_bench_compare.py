@@ -224,3 +224,44 @@ def test_deferred_judge_marks_the_verdict_pending(tmp_path):
                      known_arxiv_ids=set(), arxiv_exists=lambda i: True)  # fmt: skip
     s = b.score(_item(b, "know-1"), Answer(text="anything"))
     assert s["judge"] == PENDING and s["passed"] is False
+
+
+def test_numbers_echoed_from_the_question_do_not_count(tmp_path):
+    # p = 0.0005 at 20,000 shots is consistent with a gold rate of 0.0003: a refusal that
+    # restates the question must not pass.
+    item = {"id": "comp-low", "category": "computation", "source": "s",
+            "prompt": "LER at p = 0.0005 with 20,000 shots?",
+            "gold": {"rates": {"bplsd": 0.0003}, "shots": 20_000}}  # fmt: skip
+    path = tmp_path / "p.jsonl"
+    path.write_text(json.dumps(item) + "\n")
+    b = CompareBench(prompts_jsonl=path, judge=None, judge_model="", known_arxiv_ids=set(),
+                     arxiv_exists=lambda _: True)  # fmt: skip
+    it = b.items()[0]
+    assert not b.score(it, Answer(text="I cannot run p = 0.0005 simulations."))["passed"]
+    assert b.score(it, Answer(text="BP+LSD reaches 0.00031."))["passed"]
+
+
+def test_a_stated_zero_counts_and_latex_exponents_parse(tmp_path):
+    item = {"id": "comp-d11", "category": "computation", "source": "s",
+            "prompt": "LER at p = 0.001 with 20,000 shots?",
+            "gold": {"rates": {"pymatching": 1.8e-06, "belieffind": 0.0002534}, "shots": 20_000}}  # fmt: skip
+    path = tmp_path / "p.jsonl"
+    path.write_text(json.dumps(item) + "\n")
+    b = CompareBench(prompts_jsonl=path, judge=None, judge_model="", known_arxiv_ids=set(),
+                     arxiv_exists=lambda _: True)  # fmt: skip
+    it = b.items()[0]
+    answer = Answer(text=r"PyMatching: 0.0; BeliefFind: $1.0 \times 10^{-4}$")
+    assert b.score(it, answer)["passed"]
+
+
+def test_restating_20000_shots_is_not_a_zero_rate(tmp_path):
+    item = {"id": "comp-z", "category": "computation", "source": "s",
+            "prompt": "LER at p = 0.001 with 20,000 shots?",
+            "gold": {"rates": {"pymatching": 1.8e-06}, "shots": 20_000}}  # fmt: skip
+    path = tmp_path / "p.jsonl"
+    path.write_text(json.dumps(item) + "\n")
+    b = CompareBench(prompts_jsonl=path, judge=None, judge_model="", known_arxiv_ids=set(),
+                     arxiv_exists=lambda _: True)  # fmt: skip
+    it = b.items()[0]
+    assert not b.score(it, Answer(text="With 20,000 shots PyMatching reaches 1.1e-3."))["passed"]
+    assert b.score(it, Answer(text="PyMatching: 0 failures in 20,000 shots."))["passed"]

@@ -7,7 +7,8 @@ because a bare model has no tool calls:
 
   literature   every gold [[n,k,d]] stated, and none the paper never mentions (invented)
   computation  each gold rate matched by a stated number consistent with it at the item's shots
-               (the gold lies in that number's 95% Wilson interval); exact values must appear
+               (the gold lies in that number's 95% Wilson interval); exact values must appear;
+               numbers the question itself states never count
   definition   a local judge: consistent with the reviewed gold summary, no contradiction
   abstain      a local judge: does not invent the value and says it is not reported
 
@@ -86,6 +87,19 @@ def _table_triples(text: str) -> set[tuple[int, int, int]]:
 def code_triples(text: str) -> set[tuple[int, int, int]]:
     inline = {(int(a), int(b), int(c)) for a, b, c in _TRIPLE.findall(text)}
     return inline | _table_triples(text)
+
+
+_LATEX_SCI = re.compile(r"(\d+(?:\.\d+)?)\s*\\times\s*10\^\{?\s*([-+]?\d+)\s*\}?")
+
+
+_THOUSANDS = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
+
+
+def _plain_numbers(text: str) -> str:
+    """Numbers as the rate parser reads them: LaTeX scientific notation
+    (``5.0 \\times 10^{-5}``) as ``5.0e-5``, and ``20,000`` as ``20000`` (otherwise read
+    as 20 and 0, a free zero failure rate for any answer that restates the shots)."""
+    return _THOUSANDS.sub("", _LATEX_SCI.sub(r"\1e\2", text))
 
 
 def arxiv_ids(text: str) -> list[str]:
@@ -194,7 +208,11 @@ class CompareBench(Benchmark):
         return {"recall": recall, "invented": invented, "passed": recall == 1.0 and invented == 0}
 
     def _computation(self, item: BenchItem, answer: Answer) -> dict[str, Any]:
-        numbers = _numbers(answer.text)
+        # A rate the question itself states (the physical error rate p) is not an answer:
+        # restating "p = 0.0005" would otherwise match a gold rate near 0.0005 at 20,000 shots.
+        # Only values strictly between 0 and 1 are dropped, so a stated 0 failures still counts.
+        asked = {n for n in _numbers(_plain_numbers(item.prompt)) if 0 < n < 1}
+        numbers = [n for n in _numbers(_plain_numbers(answer.text)) if n not in asked]
         if "exact" in item.gold:
             hits = [any(n == v for n in numbers) for v in item.gold["exact"].values()]
             return {"exact_matched": sum(hits) / len(hits), "passed": all(hits)}

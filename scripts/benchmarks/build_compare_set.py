@@ -235,21 +235,22 @@ def main(repo: Path) -> None:
     print(len(items), "items ->", out)
 
 
-# ---- compare-extra: 73 more items (eval/compare/prompts_extra.jsonl), written by --extra ----
+# ---- compare-extra: 71 more items (eval/compare/prompts_extra.jsonl), written by --extra ----
 # Capability side: more benchmark computations (fast items only: each took under ~6 min in the
 # local decoder-bench / FTPrimitiveBench runs; p = 0.005 at large distance is avoided because
 # it outran a 30-min tool timeout) and false premises generated from verified facts.
 # Control side: the qa_set questions with reviewed gold summaries (not hardware_mapping, which
 # needs live IBM credentials), judged like definitions.
+# No item whose gold rates all lie in the 95% Wilson interval of 0 failures at its shots: an
+# answer of "0" (or a refusal) would pass it. That ruled out surface d11 and qLDPC d12 at
+# p = 0.0005 (gold rates of order 1e-6).
 EXTRA_DB_ITEMS = [
     ("surface", 7, 0.001, ("pymatching", "belieffind")),
     ("surface", 7, 0.003, ("pymatching", "belieffind")),
-    ("surface", 11, 0.0005, ("pymatching", "belieffind")),
     ("surface", 11, 0.001, ("pymatching", "belieffind")),
     ("surface", 11, 0.003, ("pymatching", "belieffind")),
     ("qldpc", 6, 0.0005, ("belieffind", "bplsd")),
     ("qldpc", 6, 0.001, ("belieffind", "bplsd")),
-    ("qldpc", 12, 0.0005, ("belieffind", "bplsd")),
     ("color", 7, 0.0005, ("belieffind", "bplsd")),
 ]
 EXTRA_FT_ITEMS = [
