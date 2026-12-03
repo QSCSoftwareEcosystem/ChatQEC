@@ -179,6 +179,15 @@ def numbers_tex() -> str:
     for cat, _ in CATEGORIES:
         n = sum(r["meta"]["category"] == cat for r in first)
         lines.append(rf"\newcommand{{\cmpItems{cat.capitalize()}}}{{{n}}}")
+    # Percent of all items passed, lowest and highest model mean, per system (abstract, conclusion).
+    for system in ("chatqec", "bare"):
+        pcts = [
+            100 * sum(_counts(rows)["total"] for rows in runs) / len(runs) / len(first)
+            for (sys_, _m), runs in runs_by_key.items()
+            if sys_ == system
+        ]
+        for edge, value in (("Min", min(pcts)), ("Max", max(pcts))):
+            lines.append(rf"\newcommand{{\cmp{system.capitalize()}Pct{edge}}}{{{value:.0f}}}")
     for (system, m), runs in runs_by_key.items():
         counts = [_counts(rows) for rows in runs]
         for col in ("total", "invented", "fabricated", "computation", "abstain", "knowledge"):
