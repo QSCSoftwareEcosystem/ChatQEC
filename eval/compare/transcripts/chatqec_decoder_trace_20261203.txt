@@ -1,232 +1,244 @@
-[001] 15:21:20.458  tools_cli.tools_loaded
+
+===== ChatQEC trace @ 2026-12-03T15:38:57 =====
+
+[001] 15:38:58.598  tools_cli.tools_loaded
     command = chatqec-tools
     tools = ['stim_simulate', 'stim_diagram', 'pymatching_decode', 'threshold_sweep', 'code_params', 'qec_circuit_build', 'tsim_simulate', 'decoder_compare', 'ft_primitive_simulate', 'deltakit_memory', 'guppy_run', 'glcb_visualize_url', 'qec_studio_examples', 'qec_studio_compile', 'qec_studio_link', 'ibm_add_pauli_checks', 'ibm_ft_compile', 'ibm_list_backends', 'ibm_backend_calibration', 'ibm_map_circuit', 'ibm_preview_execution', 'ibm_submit_execution', 'iqm_list_backends', 'iqm_backend_calibration', 'iqm_map_circuit', 'iqm_preview_execution', 'iqm_submit_execution', 'iqm_job_result']
 
-[002] 15:21:20.459  ask.question
+[002] 15:38:58.599  ask.question
     question = Compare PyMatching, Tesseract and CUDA-Q RelayBP on a distance-5 color code at p=0.002 with 2000 shots and seed 42, and rank them.
     top_k = 8
     candidate_k = 50
 
-[003] 15:21:20.459  image.caption
+[003] 15:38:58.599  image.caption
     n_images = 0
-    caption = 
+    caption =
 
-[004] 15:21:20.459  classifier.call
+[004] 15:38:58.599  classifier.call
     model = muse-glimmer
     query = Compare PyMatching, Tesseract and CUDA-Q RelayBP on a distance-5 color code at p=0.002 with 2000 shots and seed 42, and rank them.
     history_turns = 0
 
-[005] 15:21:23.396  provider.backend_selected
+[005] 15:39:01.916  provider.backend_selected
     backend = muse-glimmer
     requested_model = muse-glimmer
     model = muse-glimmer
 
-[006] 15:21:23.396  classifier.response
+[006] 15:39:01.916  classifier.response
     model = muse-glimmer
     raw = on_topic
 
-[007] 15:21:23.396  classify.verdict
+[007] 15:39:01.916  classify.verdict
     on_topic = True
-    refusal = 
+    refusal =
 
-[008] 15:21:23.396  rewriter.call
+[008] 15:39:01.916  rewriter.call
     model = muse-glimmer
     query = Compare PyMatching, Tesseract and CUDA-Q RelayBP on a distance-5 color code at p=0.002 with 2000 shots and seed 42, and rank them.
     history_turns = 0
 
-[009] 15:21:33.696  provider.backend_selected
+[009] 15:39:11.130  provider.backend_selected
     backend = muse-glimmer
     requested_model = muse-glimmer
     model = muse-glimmer
 
-[010] 15:21:33.697  rewriter.response
+[010] 15:39:11.130  rewriter.response
     model = muse-glimmer
-    raw = {"rewritten": "Compare the logical error rate performance of PyMatching decoder, Tesseract decoder, and NVIDIA CUDA Quantum Relay Belief Propagation decoder on a distance-5 color code quantum error correction code with physical error rate p=0.002, 2000 shots, and random seed 42, and rank the three decoders by performance", "variants": ["How do PyMatching, Tesseract, and CUDA-Q Relay BP perform on a [[?]] distance-5 color code at physical error probability 0.002 with 2000 trials seed 42?", "Rank PyMatching vs Tesseract vs CUDA Quantum Relay Belief Propagation for distance-5 color code decoding at p=0.002, 2000 shots, seed 42"], "is_followup": false}
+    raw = {"rewritten": "Compare the logical error rates of PyMatching, Tesseract, and CUDA-Q Relay Belief Propagation (RelayBP) decoders on a distance-5 color code with physical error rate p=0.002 using 2000 shots with random seed 42, and rank the three decoders by performance", "variants": ["Rank PyMatching vs Tesseract vs CUDA-Q Relay Belief Propagation decoder for a distance 5 color code at physical error probability 0.002 with 2000 shots seed 42", "Logical error rate comparison of PyMatching, Tesseract and CUDA-Q RelayBP on distance-5 color code p=0.002 2000 shots seed 42"], "is_followup": false}
 
-[011] 15:21:33.697  rewrite.result
-    rewritten = Compare the logical error rate performance of PyMatching decoder, Tesseract decoder, and NVIDIA CUDA Quantum Relay Belief Propagation decoder on a distance-5 color code quantum error correction code with physical error rate p=0.002, 2000 shots, and random seed 42, and rank the three decoders by performance
-    variants = ['How do PyMatching, Tesseract, and CUDA-Q Relay BP perform on a [[?]] distance-5 color code at physical error probability 0.002 with 2000 trials seed 42?', 'Rank PyMatching vs Tesseract vs CUDA Quantum Relay Belief Propagation for distance-5 color code decoding at p=0.002, 2000 shots, seed 42']
+[011] 15:39:11.130  rewrite.result
+    rewritten = Compare the logical error rates of PyMatching, Tesseract, and CUDA-Q Relay Belief Propagation (RelayBP) decoders on a distance-5 color code with physical error rate p=0.002 using 2000 shots with random seed 42, and rank the three decoders by performance
+    variants = ['Rank PyMatching vs Tesseract vs CUDA-Q Relay Belief Propagation decoder for a distance 5 color code at physical error probability 0.002 with 2000 shots seed 42', 'Logical error rate comparison of PyMatching, Tesseract and CUDA-Q RelayBP on distance-5 color code p=0.002 2000 shots seed 42']
     is_followup = False
-    queries = ['Compare the logical error rate performance of PyMatching decoder, Tesseract decoder, and NVIDIA CUDA Quantum Relay Belief Propagation decoder on a distance-5 color code quantum error correction code with physical error rate p=0.002, 2000 shots, and random seed 42, and rank the three decoders by performance', 'How do PyMatching, Tesseract, and CUDA-Q Relay BP perform on a [[?]] distance-5 color code at physical error probability 0.002 with 2000 trials seed 42?', 'Rank PyMatching vs Tesseract vs CUDA Quantum Relay Belief Propagation for distance-5 color code decoding at p=0.002, 2000 shots, seed 42']
+    queries = ['Compare the logical error rates of PyMatching, Tesseract, and CUDA-Q Relay Belief Propagation (RelayBP) decoders on a distance-5 color code with physical error rate p=0.002 using 2000 shots with random seed 42, and rank the three decoders by performance', 'Rank PyMatching vs Tesseract vs CUDA-Q Relay Belief Propagation decoder for a distance 5 color code at physical error probability 0.002 with 2000 shots seed 42', 'Logical error rate comparison of PyMatching, Tesseract and CUDA-Q RelayBP on distance-5 color code p=0.002 2000 shots seed 42']
 
-[012] 15:21:33.697  retriever.retrieve
-    queries = ['Compare the logical error rate performance of PyMatching decoder, Tesseract decoder, and NVIDIA CUDA Quantum Relay Belief Propagation decoder on a distance-5 color code quantum error correction code with physical error rate p=0.002, 2000 shots, and random seed 42, and rank the three decoders by performance', 'How do PyMatching, Tesseract, and CUDA-Q Relay BP perform on a [[?]] distance-5 color code at physical error probability 0.002 with 2000 trials seed 42?', 'Rank PyMatching vs Tesseract vs CUDA Quantum Relay Belief Propagation for distance-5 color code decoding at p=0.002, 2000 shots, seed 42']
+[012] 15:39:11.130  retriever.retrieve
+    queries = ['Compare the logical error rates of PyMatching, Tesseract, and CUDA-Q Relay Belief Propagation (RelayBP) decoders on a distance-5 color code with physical error rate p=0.002 using 2000 shots with random seed 42, and rank the three decoders by performance', 'Rank PyMatching vs Tesseract vs CUDA-Q Relay Belief Propagation decoder for a distance 5 color code at physical error probability 0.002 with 2000 shots seed 42', 'Logical error rate comparison of PyMatching, Tesseract and CUDA-Q RelayBP on distance-5 color code p=0.002 2000 shots seed 42']
     top_k = 8
     candidate_k = 50
     per_query_k = 30
 
-[013] 15:21:34.011  retriever.embedded
+[013] 15:39:11.682  retriever.embedded
     n_dense = 3
     n_sparse = 3
 
-[014] 15:21:34.088  retriever.searched
-    dense_hits = 50
-    bm25_hits = 64
-    unique_chunks = 102
+[014] 15:39:11.748  retriever.searched
+    dense_hits = 55
+    bm25_hits = 58
+    unique_chunks = 99
 
-[015] 15:21:34.089  retriever.scored
-    n_candidates = 102
+[015] 15:39:11.748  retriever.scored
+    n_candidates = 99
     n_after_topk = 50
-    top_scored = [('arxiv:2605.04049#9', 0.8851), ('arxiv:2605.04049#29', 0.8796), ('arxiv:2207.06431#9', 0.8703), ('arxiv:2308.07915#10', 0.8679), ('arxiv:2207.06431#64', 0.8571), ('arxiv:1907.11157#26', 0.8232), ('arxiv:2606.06062#18', 0.784), ('canonical:color-code-decoders#3', 0.7743)]
+    top_scored = [('arxiv:2605.04049#29', 0.9116), ('arxiv:2605.04049#9', 0.9004), ('arxiv:2207.06431#9', 0.8998), ('arxiv:2308.07915#10', 0.8931), ('arxiv:2606.06062#18', 0.8889), ('arxiv:2607.25865#12', 0.8886), ('arxiv:2207.06431#28', 0.8772), ('arxiv:2207.06431#64', 0.8556)]
 
-[016] 15:21:36.882  retriever.reranked
-    rerank_query = Compare the logical error rate performance of PyMatching decoder, Tesseract decoder, and NVIDIA CUDA Quantum Relay Belief Propagation decoder on a distance-5 color code quantum error correction code with physical error rate p=0.002, 2000 shots, and random seed 42, and rank the three decoders by performance
+[016] 15:39:14.585  retriever.reranked
+    rerank_query = Compare the logical error rates of PyMatching, Tesseract, and CUDA-Q Relay Belief Propagation (RelayBP) decoders on a distance-5 color code with physical error rate p=0.002 using 2000 shots with random seed 42, and rank the three decoders by performance
     pool = 50
 
-[017] 15:21:36.891  retrieval.result
-    matched_topics = ['color-code', 'mwpm-decoder', 'decoding']
+[017] 15:39:14.590  retrieval.result
+    matched_topics = ['color-code', 'mwpm-decoder']
     n_chunks = 8
-    debug = {'candidates_considered': 102, 'after_scoring': 50, 'after_rerank': 8, 'top_rerank_score': 0.3963017463684082, 'extra_chunks': 0}
+    debug = {'candidates_considered': 99, 'after_scoring': 50, 'after_rerank': 8, 'top_rerank_score': 0.4408002197742462, 'extra_chunks': 0}
 
-[018] 15:21:36.891  retrieval.chunk[0]
+[018] 15:39:14.590  retrieval.chunk[0]
     chunk_id = arxiv:2408.13687#21
     source_id = arxiv:2408.13687
     title = Quantum error correction below the surface code threshold
     authority_tier = preprint
-    score = 0.6152
-    text = 
+    score = 0.6197
+    text =
         Figure (auto-described): **Figure Description**
-        
+
         The figure presents a line plot illustrating the relationship between code distance and logical error probability per cycle, showcasing the performance of various error correction techniques. The x-axis represents the code distance, ranging from 3 to 13, while the y-axis represents the logical error probability per cycle, spanning from 10^-6 to 10^-2.
-        
+
         **Key Components and Trends**
-        
+
         *   **Black Line (without DQLR):** The black line represents the performance without the application of DQLR (DQLR is likely an acronym for a quantum error correction technique). This line exhibits a gradual decrease in logical error probability as the code distance increases, indicating improved performance with longer codes.
         *   **Green Line (current component errors with DQLR):** The green line represents the performance with current component errors and the application of DQLR. This line shows a more pronounced decrease in logical error probability compared to the black line, suggesting that DQLR provides better error correction capabilities.
         *   **Blue Line (2x better component errors with DQLR):** The
 
-[019] 15:21:36.891  retrieval.chunk[1]
+[019] 15:39:14.590  retrieval.chunk[1]
+    chunk_id = arxiv:2107.07505#33
+    source_id = arxiv:2107.07505
+    title = Realization of real-time fault-tolerant quantum error correction
+    authority_tier = preprint
+    score = 0.5908
+    text =
+        Figure (auto-described): The graph depicts a plot of the performance of various quantum error correction (QEC) codes in terms of logical error rate as a function of the number of QEC cycles, with the x-axis representing the number of QEC cycles and the y-axis representing the logical error rate. The legend indicates that the different colors represent different types of experimental QEC codes, with the first letter of the code name indicating the type of code (e.g., exp for experimental). The plot shows that the logical error rate increases with the number of QEC cycles for all codes, but the rate of increase varies depending on the type of code. The plot also includes a dotted line representing a random (50%) error rate, which serves as a reference point for comparison.
+
+        The x-axis is labeled "QEC cycles" and ranges from 0 to 6, while the y-axis is labeled "Logical error rate" and ranges from 10^-3 to 10^-1. The legend includes a key for the different colors used in the plot, with each color corresponding to a specific type of QEC code
+
+[020] 15:39:14.590  retrieval.chunk[2]
+    chunk_id = arxiv:2409.17595#31
+    source_id = arxiv:2409.17595
+    title = Magic state cultivation: growing T states as cheap as CNOT gates
+    authority_tier = preprint
+    score = 0.6214
+    text = Figure (auto-described): The figure is a plot of error rates versus expected retries per kept round for various types of surface code and grafted-matchable code. The x-axis is labeled "Expected Retries per Kept Round," and the y-axis is labeled "Logical Error Rate (per Kept Round)." The plot shows the relationship between the number of expected retries and the logical error rate for different types of codes, including surface code and grafted-matchable code. The plot has a title that reads "Error Rate vs Expected Retry Curves when Idling" and includes a legend that lists the different types of codes and their corresponding colors. The plot shows that the error rate decreases as the number of expected retries increases, but the rate of decrease varies depending on the type of code. The surface code and grafted-matchable code have different error rates and rates of decrease, indicating that they may have different levels of reliability and performance. Overall, the plot provides a visual representation of the trade-off between error rate and expected retries for different types of codes, which can be useful for evaluating the performance of these codes in different
+
+[021] 15:39:14.590  retrieval.chunk[3]
     chunk_id = arxiv:2605.04049#28
     source_id = arxiv:2605.04049
     title = FTPrimitiveBench: A Benchmark Suite For Logical Computation Under Hardware-Motivated and Biased Noise Models
     authority_tier = preprint
-    score = 0.6397
-    text = 
+    score = 0.643
+    text =
         This illustrates that patch geometry becomes a key architectural parameter under biased noise: a geometry that suppresses the dominant fault channel in one logical basis may provide weaker protection for the conjugate logical basis. Decoder Comparison
-        
+
         Figure~\ref{fig:corre-pymatching} fixes the noise family at Pauli $Z$-biased noise and varies the decoder, comparing correlated matching~[fowler2013optimal] against the uncorrelated PyMatching~[higgott2025sparse] default used elsewhere in this section. The bias factor $\eta\in\{1,10,100\}$ is swept on the same square and rectangular memory patches as above, and the relative LER between the two decoders is reported at matched configuration $(d_X,d_Z,p,\eta)$. It's shown that correlated matching consistently yields a lower LER than uncorrelated matching. Uncorrelated matching decodes the $X$- and $Z$-type syndrome graphs independently, so a single physical $Y$ fault, which flips both an $X$-type and a $Z$-type detector, is treated as two unrelated errors and incurs twice the matching weight it deserves. Correlated matching instead couples the two graphs: after producing a tentative correction on one graph, it reweights edges on the other to reflect the conditional probability that a fault already matched as $X$ (or $Z$) was in fact a $Y$. This recovers the $X{\oplus}Z$ correlation structure of the depolarizing channel, lowering the effective weight of $Y$-induced detection events and the resulting logical error rate. The advantage is largest under uniform depolarizing noise ($\eta=1$), where $p_Y=p_X=p_Z$ and the off-diagonal correlations carry their full weight. The relative LER decreases with increasing code distance and decreasing $p$, where logical failures are dominated by rare high-weight error chains. For square patches ($d_X=d_Z$) the relative-LER curves for $X$- and $Z$-basis memory match, consistent with the basis symmetry of the underlying Pauli channel.
 
-[020] 15:21:36.891  retrieval.chunk[2]
-    chunk_id = arxiv:2207.06431#104
-    source_id = arxiv:2207.06431
-    title = Suppressing quantum errors by scaling a surface code logical qubit
-    authority_tier = preprint
-    score = 0.5828
-    text = Figure (auto-described): The image presents a collection of six graphs, each showcasing the relationship between the quantum error correction cycle and the logical error probability and fidelity of the quantum error correction cycle for various quantum error correction codes. The top row of graphs displays the logical error probability, while the bottom row shows the logical fidelity. Each graph features a different code, with the first two graphs representing the Exp, Belief Match code and the next two graphs representing the Exp, Tensor Network code. The final two graphs represent the Pauli+, Belief Match and Pauli+, Tensor Network codes. The x-axis is labeled as "Quantum error correction cycle, t," and the y-axis is labeled as "Logical error probability, p_L" and "Logical fidelity, F = 1 - 2p_L." The legend indicates that the blue line represents the X variable, and the orange line represents the Z variable, with their respective errors denoted by ε. The equations X, ε = (3.03 ± 0.03)% and Z, ε = (3.00 ± 0.04)% are provided
-
-[021] 15:21:36.891  retrieval.chunk[3]
-    chunk_id = arxiv:2207.06431#103
-    source_id = arxiv:2207.06431
-    title = Suppressing quantum errors by scaling a surface code logical qubit
-    authority_tier = preprint
-    score = 0.583
-    text = 
-        Figure (auto-described): **Quantum Error Correction Cycle Plots**
-        
-        The figure consists of six plots, arranged in a 2x3 grid, each displaying a line plot of a quantum error correction cycle. The top row shows plots for the "Exp, Belief Match" and "Exp, Tensor Network" methods, while the bottom row displays plots for the "Pauli+, Belief Match" and "Pauli+, Tensor Network" methods.
-        
-        **Plot Structure**
-        
-        Each plot has a title indicating the method used, with the top-left plot labeled "Exp, Belief Match," the top-right plot labeled "Exp, Tensor Network," the bottom-left plot labeled "Pauli+, Belief Match," and the bottom-right plot labeled "Pauli+, Tensor Network." The x-axis is labeled "Quantum error correction cycle, t," and the y-axis is labeled "Logical error probability, pL." The x-axis ranges from 0 to 25, while the y-axis ranges from 0 to 0.5.
-        
-        **Lines and Legends**
-        
-        The plots feature two lines: a blue line labeled "X
-
-[022] 15:21:36.891  retrieval.chunk[4]
-    chunk_id = arxiv:2408.13687#18
-    source_id = arxiv:2408.13687
-    title = Quantum error correction below the surface code threshold
-    authority_tier = preprint
-    score = 0.635
-    text = 
-        Figure (auto-described): The image presents a comprehensive comparison of the performance of two distinct decoder algorithms, "google_72Q_surface_code_d3_d5_set1" and "google_72Q_surface_code_d3_d5_set2", in terms of their ability to correct errors in a surface code. The x-axis represents the logical error rate, ranging from 3 x 10^-3 to 3 x 10^-2, while the y-axis represents the cumulative distribution function, spanning from 0.0 to 1.0. The graph displays the performance of each algorithm for distances 3 and 5, with the neural network, harmony, correlated matching, uninformative, SI1000, from correlations, and optimized with RL decoders being evaluated.
-        
-        The graph reveals that the performance of the neural network decoder is superior to the other decoders for both distances, with the neural network decoder achieving a cumulative distribution function of approximately 0.8 at a logical error rate of 3 x 10^-3. In contrast, the other decoders exhibit a lower performance, with the uninform
-
-[023] 15:21:36.891  retrieval.chunk[5]
+[022] 15:39:14.590  retrieval.chunk[4]
     chunk_id = arxiv:2207.06431#9
     source_id = arxiv:2207.06431
     title = Suppressing quantum errors by scaling a surface code logical qubit
     authority_tier = preprint
-    score = 0.8703
-    text = 
+    score = 0.8998
+    text =
         We can contract the network approximately, and verify that the approximation converges. This yields a decoder which is nearly optimal given the hypergraph error priors, but is considerably slower. Further improvements could come from a more accurate prior, or incorporating more fine-grained measurement information [suchara2015leakage, pattison2021improved]. Figure~3 compares the logical error performance of the distance-3 and distance-5 codes using the approximate maximum-likelihood decoder. Because the ZXXZ variant of the surface code symmetrises the $X$ and $Z$ bases, differences between the two bases’ logical error per round are small and attributable to spatial variations in physical error rates. Thus, for visual clarity, we report logical error probabilities averaged between the $X$ and $Z$ basis; the full data set may be found in the supplement. Note that we do not post-select on leakage or high-energy events in order to capture the effects of realistic non-idealities on logical performance. Over all 25 cycles of error correction, the distance-5 code realises lower logical error probabilities $p_L$ than the average of the subset distance-3 codes. We fit the logical fidelity $F=1-2p_L$ to an exponential decay, starting at $t=3$ to avoid
         time-boundary effects that are advantageous to the distance-5 code. We obtain a logical error per cycle $\varepsilon_5 = (2.914 \pm 0.016)$\% ($1\sigma$ statistical and fit uncertainty) for the distance-5 code, compared to an average of $\varepsilon_3 = (3.028 \pm 0.023)$\% for the subset distance-3 codes, a relative error reduction of about 4\%. When decoding with the faster belief-matching decoder, we fit a logical error per cycle of $(3.056 \pm 0.015)$\% for the distance-5 code, compared to an average of $(3.118 \pm 0.025)$\% for the distance-3 codes, a relative error reduction of about 2\%.
 
-[024] 15:21:36.891  retrieval.chunk[6]
-    chunk_id = arxiv:1907.11157#26
-    source_id = arxiv:1907.11157
-    title = Quantum Error Correction: An Introductory Guide
-    authority_tier = preprint
-    score = 0.8232
-    text = 
-        However, such a decoding strategy rapidly becomes impractical as the code size is increased. As an example, consider the distance-five surface code which has parameters $[[41,1,5]]$. This code produces syndromes of length $m=40$, and would therefore need a lookup table of size $2^{40}\approx 10^{12}$. In place of lookup tables, large-scale quantum error correction codes use approximate inference techniques to determine the most likely error to have occurred given a certain syndrome $S$. Such methods allow for recovery operations to be chosen and applied in real-time between successive stabilizer code cycles. Unfortunately, there is no known universal decoder that can be efficiently applied to all quantum error correction codes. Instead, bespoke decoding algorithms need to be developed that are designed for specific code constructions. For surface codes, a technique known as minimum weight perfect matching (MWPM) can be used for decoding, which works by identifying error chains between positive syndrome measurements [Edmonds65,Kolmogorov09]. As outlined in section \ref{sec:qec_proc}, the decode stage of an error correction cycle fails when $\mathcal{R}E=L$, where $\mathcal{R}$ is the recovery operation output by the decoder, $E$ is the error and $L$ is a logical operator of the code. The frequency with which the decoder fails in this way gives a logical error rate $p_L$. As decoding algorithms are based on approximate inference techniques, some perform better than others. As such, the logical error rate of a quantum error correction code will depend heavily on the decoder used. The logical error rate can be determined by simulating stabilizer code cycles with errors sampled from a noise model. The specifics of the noise model are motivated by the physical device on which the code is to be run. Code thresholds
-        A code construction provides a method for building a set of codes with a shared underlying structure.
-
-[025] 15:21:36.891  retrieval.chunk[7]
-    chunk_id = arxiv:2207.06431#27
+[023] 15:39:14.590  retrieval.chunk[5]
+    chunk_id = arxiv:2207.06431#28
     source_id = arxiv:2207.06431
     title = Suppressing quantum errors by scaling a surface code logical qubit
     authority_tier = preprint
-    score = 0.6019
-    text = We validate the assumption that the interdependence is negligible by decoding half of a single experiment via this averaging method, and then decoding it again with $p_{ij}$ computed from another quarter of the data independent from the half we decode. This ensures that each $p_{ij}$ is given the same amount of statistics, so that the only additional difference between the two decoding pathways are statistical fluctuations. We perform an abbreviated (due to the computational cost of the tensor network) distance-3 decoding experiment using 5, 9, and 13 rounds with this method. With the tensor network decoder and belief-matching decoder, averaged over round, we observe a relative change of average logical error probability by $0.2\%$ and $0.1\%$, respectively, when using the independently computed $p_{ij}$ compared to averaging. These relatively weak dependencies of performance on the precise edge weights (rather than their general features) provide evidence that any interdependence between the two data sets due to statistical fluctuation is small. For real-time decoding, it is also important that a decoder is robust to imperfections in the prior distribution e.g. caused by device drift. Although the tensor network decoder will likely be too slow to keep up with the throughput of a surface code processor, belief-matching is a promising candidate for building such a real-time decoder. To test belief-matching's sensitivity to an imperfect prior, we additionally use it to decode the experimental data with $p_{ij}$ computed from earlier data generated by the device. We observe a very small increase in logical error per cycle from $3.118\%$ to $3.129\%$ for distance-3 and $3.056\%$ to $3.059\%$ for distance-5. This robustness reinforces belief-matching as a promising candidate for real-time decoding.
+    score = 0.8772
+    text =
+        We observe a very small increase in logical error per cycle from $3.118\%$ to $3.129\%$ for distance-3 and $3.056\%$ to $3.059\%$ for distance-5. This robustness reinforces belief-matching as a promising candidate for real-time decoding. Correlated minimum-weight perfect matching
+        For simulations involving larger scans through parameter space (e.g. for error budgeting), we employ a minimum-weight perfect matching decoder that uses a variant of the two-pass correlation strategy detailed in [fowler2013optimal]. Because the time cost of this decoder is essentially twice the time cost of minimum-weight perfect matching, we can leverage a fast custom matching engine to perform these larger scans quickly. Matching is also used to decode the repetition code, which does not require a two-pass strategy. Belief-matching
 
-[026] 15:21:36.891  canonical.injected
-    matched_topics = ['color-code', 'mwpm-decoder', 'decoding']
-    injected = ['canonical:color-code', 'canonical:mwpm-decoder', 'canonical:decoding']
+        The minimum-weight perfect matching (MWPM) decoder often used for surface codes is efficient, but only considers edge-like fault mechanisms in the error hypergraph, ignoring hyperedge fault mechanisms that include more than two detectors~[dennis2002topological]. Like the correlated MWPM decoder, the belief-matching decoder exploits information about hyperedge fault mechanisms, but in a different way - by combining belief propagation (BP) with MWPM~[higgott2022fragile, criger2018multi]. In terms of efficiency, it has the same average and worst-case asymptotic running time as the conventional MWPM decoder~[fowler2012towards].
 
-[027] 15:21:36.892  synthesizer.call
+        \begin{figure}
+            \centering
+
+            \caption{Comparison of different variants of BP used as a subroutine in the belief-matching decoder for a distance-5 surface code with simulated circuit-level depolarising noise over 5 rounds of syndrome measurement. We compare a parallel and serial schedule using the tanh update rule, as well as a serial schedule using the min-sum approximation of BP with a scaling factor of $
+            0.7$. The $x$-axis shows the maximum number of iterations used for BP. The black and red dashed lines show the performance of an uncorrelated~[dennis2002topological] and correlated~[fowler2013optimal] MWPM decoder, respectively. All decoders were run on the same simulated data set of 50,000 shots.}
+            \label{fig:belief_matching_serial_vs_parallel_schedule}
+        \end{figure}
+
+        In the first stage of belief-matching, BP is used to estimate the posterior marginal probability that each hyperedge fault mechanism has occurred, based on the prior probability of each hyperedge in the error hypergraph, as well as the set of detection events that have occurred in the experiment. In the second stage, the error hypergraph is decomposed into two error graphs, using the BP posterior marginal probabilities to set the edge weights. These two error graphs are then decoded using a MWPM decoder~[dennis2002topological].
+
+[024] 15:39:14.590  retrieval.chunk[6]
+    chunk_id = arxiv:2207.06431#101
+    source_id = arxiv:2207.06431
+    title = Suppressing quantum errors by scaling a surface code logical qubit
+    authority_tier = preprint
+    score = 0.6149
+    text =
+        Figure (auto-described): The figure presents a collection of six plots, each featuring a line graph and a scatter plot, with the title "Distance-5" at the top. The x-axis is labeled "Quantum error correction cycle, t," spanning from 0 to 25, while the y-axis is labeled "Logical error probability, p_L" and ranges from 0.00 to 0.50. The line graphs display the relationship between the logical error probability and the quantum error correction cycle, with the following equations and labels:
+
+        *   Exp, Belief Match: X, ε = (3.16 ± 0.02)%
+        *   Exp, Tensor Network: X, ε = (3.01 ± 0.02)%
+        *   Pauli+, Belief Match: X, ε = (2.77 ± 0.01)%
+        *   Pauli+, Tensor Network: X, ε = (2.59 ± 0.01)%
+
+        The scatter plots, labeled "Logical fidelity, F = 1 - 2p_L," show a downward trend
+
+[025] 15:39:14.590  retrieval.chunk[7]
+    chunk_id = arxiv:2207.06431#104
+    source_id = arxiv:2207.06431
+    title = Suppressing quantum errors by scaling a surface code logical qubit
+    authority_tier = preprint
+    score = 0.6037
+    text = Figure (auto-described): The image presents a collection of six graphs, each showcasing the relationship between the quantum error correction cycle and the logical error probability and fidelity of the quantum error correction cycle for various quantum error correction codes. The top row of graphs displays the logical error probability, while the bottom row shows the logical fidelity. Each graph features a different code, with the first two graphs representing the Exp, Belief Match code and the next two graphs representing the Exp, Tensor Network code. The final two graphs represent the Pauli+, Belief Match and Pauli+, Tensor Network codes. The x-axis is labeled as "Quantum error correction cycle, t," and the y-axis is labeled as "Logical error probability, p_L" and "Logical fidelity, F = 1 - 2p_L." The legend indicates that the blue line represents the X variable, and the orange line represents the Z variable, with their respective errors denoted by ε. The equations X, ε = (3.03 ± 0.03)% and Z, ε = (3.00 ± 0.04)% are provided
+
+[026] 15:39:14.590  canonical.injected
+    matched_topics = ['color-code', 'mwpm-decoder']
+    injected = ['canonical:color-code', 'canonical:mwpm-decoder']
+
+[027] 15:39:14.590  synthesizer.call
     model = muse-glimmer
     mcp_enabled = True
     n_retrieved = 8
-    n_canonical = 3
+    n_canonical = 2
     n_history = 0
 
-[028] 15:21:36.892  tool_loop.start
+[028] 15:39:14.590  tool_loop.start
     model = muse-glimmer
     max_iterations = 5
     tools = ['stim_simulate', 'stim_diagram', 'pymatching_decode', 'threshold_sweep', 'code_params', 'qec_circuit_build', 'tsim_simulate', 'decoder_compare', 'ft_primitive_simulate', 'deltakit_memory', 'guppy_run', 'glcb_visualize_url', 'qec_studio_examples', 'qec_studio_compile', 'qec_studio_link', 'ibm_add_pauli_checks', 'ibm_ft_compile', 'ibm_list_backends', 'ibm_backend_calibration', 'ibm_map_circuit', 'ibm_preview_execution', 'ibm_submit_execution', 'iqm_list_backends', 'iqm_backend_calibration', 'iqm_map_circuit', 'iqm_preview_execution', 'iqm_submit_execution', 'iqm_job_result']
 
-[029] 15:21:58.865  provider.backend_selected
+[029] 15:39:33.185  provider.backend_selected
     backend = muse-glimmer
     requested_model = muse-glimmer
     model = muse-glimmer
 
-[030] 15:21:58.865  tool_loop.iteration
+[030] 15:39:33.185  tool_loop.iteration
     iteration = 0
     stop_reason = tool_use
 
-[031] 15:21:58.865  tool_loop.tool_use
+[031] 15:39:33.186  tool_loop.tool_use
     name = decoder_compare
     input = {'code_family': 'color_code', 'distance': 5, 'p': 0.002, 'shots': 2000, 'seed': 42, 'decoders': ['pymatching', 'tesseract', 'cudaq_relay_bp']}
 
-[032] 15:21:58.866  tools_cli.call
+[032] 15:39:33.186  tools_cli.call
     name = decoder_compare
     args = {'code_family': 'color_code', 'distance': 5, 'p': 0.002, 'shots': 2000, 'seed': 42, 'decoders': ['pymatching', 'tesseract', 'cudaq_relay_bp']}
 
-[033] 15:22:12.064  tools_cli.call_result
+[033] 15:39:45.462  tools_cli.call_result
     name = decoder_compare
-    output = {'ok': True, 'results': [{'decoder': 'pymatching', 'ok': True, 'logical_error_rate': 0.028, 'std_error': 0.0036889022757454555, 'num_errors': 56, 'shots': 2000, 'decode_seconds': 0.2073, 'note': 'error model not graphlike; MWPM approximates hyperedges'}, {'decoder': 'tesseract', 'ok': True, 'logical_error_rate': 0.001, 'std_error': 0.0007067531393633848, 'num_errors': 2, 'shots': 2000, 'decode_seconds': 6.9371, 'note': ''}, {'decoder': 'cudaq_relay_bp', 'ok': True, 'logical_error_rate': 0.0015, 'std_error': 0.0008653756409791069, 'num_errors': 3, 'shots': 2000, 'decode_seconds': 3.3966, 'note': ''}], 'best': 'tesseract', 'num_detectors': 45, 'num_observables': 1, 'circuit_source': 'chatqec', 'noise_model': '', 'circuit_sha256': '', 'source': '', 'error_message': ''}
+    output = {'ok': True, 'results': [{'decoder': 'pymatching', 'ok': True, 'logical_error_rate': 0.028, 'std_error': 0.0036889022757454555, 'num_errors': 56, 'shots': 2000, 'decode_seconds': 0.8187, 'wilson_low': 0.021625209947844046, 'wilson_high': 0.03618448268565872, 'note': 'error model not graphlike; MWPM approximates hyperedges'}, {'decoder': 'tesseract', 'ok': True, 'logical_error_rate': 0.001, 'std_error': 0.0007067531393633848, 'num_errors': 2, 'shots': 2000, 'decode_seconds': 6.9466, 'wilson_low': 0.0002742789176520342, 'wilson_high': 0.003638934269038394, 'note': ''}, {'decoder': 'cudaq_relay_bp', 'ok': True, 'logical_error_rate': 0.0015, 'std_error': 0.0008653756409791069, 'num_errors': 3, 'shots': 2000, 'decode_seconds': 0.7597, 'wilson_low': 0.0005102635836384819, 'wilson_high': 0.004401032555770693, 'note': ''}], 'best': 'tesseract', 'tied_with_best': ['cudaq_relay_bp'], 'comparison': 'tesseract has the lowest logical error rate; cudaq_relay_bp statistically tied with it (Fisher exact p=1.00; not a significant difference at these shots); pymatching significantly worse (p=8.3e-15).', 'num_detectors': 45, 'num_observables': 1, 'circuit_source': 'chatqec', 'noise_model': '', 'circuit_sha256': '', 'source': '', 'error_message': ''}
 
-[034] 15:22:12.064  tool_loop.tool_result
+[034] 15:39:45.462  tool_loop.tool_result
     name = decoder_compare
-    output = {'ok': True, 'results': [{'decoder': 'pymatching', 'ok': True, 'logical_error_rate': 0.028, 'std_error': 0.0036889022757454555, 'num_errors': 56, 'shots': 2000, 'decode_seconds': 0.2073, 'note': 'error model not graphlike; MWPM approximates hyperedges'}, {'decoder': 'tesseract', 'ok': True, 'logical_error_rate': 0.001, 'std_error': 0.0007067531393633848, 'num_errors': 2, 'shots': 2000, 'decode_seconds': 6.9371, 'note': ''}, {'decoder': 'cudaq_relay_bp', 'ok': True, 'logical_error_rate': 0.0015, 'std_error': 0.0008653756409791069, 'num_errors': 3, 'shots': 2000, 'decode_seconds': 3.3966, 'note': ''}], 'best': 'tesseract', 'num_detectors': 45, 'num_observables': 1, 'circuit_source': 'chatqec', 'noise_model': '', 'circuit_sha256': '', 'source': '', 'error_message': ''}
+    output = {'ok': True, 'results': [{'decoder': 'pymatching', 'ok': True, 'logical_error_rate': 0.028, 'std_error': 0.0036889022757454555, 'num_errors': 56, 'shots': 2000, 'decode_seconds': 0.8187, 'wilson_low': 0.021625209947844046, 'wilson_high': 0.03618448268565872, 'note': 'error model not graphlike; MWPM approximates hyperedges'}, {'decoder': 'tesseract', 'ok': True, 'logical_error_rate': 0.001, 'std_error': 0.0007067531393633848, 'num_errors': 2, 'shots': 2000, 'decode_seconds': 6.9466, 'wilson_low': 0.0002742789176520342, 'wilson_high': 0.003638934269038394, 'note': ''}, {'decoder': 'cudaq_relay_bp', 'ok': True, 'logical_error_rate': 0.0015, 'std_error': 0.0008653756409791069, 'num_errors': 3, 'shots': 2000, 'decode_seconds': 0.7597, 'wilson_low': 0.0005102635836384819, 'wilson_high': 0.004401032555770693, 'note': ''}], 'best': 'tesseract', 'tied_with_best': ['cudaq_relay_bp'], 'comparison': 'tesseract has the lowest logical error rate; cudaq_relay_bp statistically tied with it (Fisher exact p=1.00; not a significant difference at these shots); pymatching significantly worse (p=8.3e-15).', 'num_detectors': 45, 'num_observables': 1, 'circuit_source': 'chatqec', 'noise_model': '', 'circuit_sha256': '', 'source': '', 'error_message': ''}
 
-[035] 15:22:37.594  provider.backend_selected
+[035] 15:40:12.772  provider.backend_selected
     backend = muse-glimmer
     requested_model = muse-glimmer
     model = muse-glimmer
 
-[036] 15:22:37.594  tool_loop.iteration
+[036] 15:40:12.773  tool_loop.iteration
     iteration = 1
     stop_reason = end_turn
 
-[037] 15:22:37.594  tool_loop.final
+[037] 15:40:12.773  tool_loop.final
     iteration = 1
     n_tool_calls = 1
 
-[038] 15:22:37.594  synthesize.result
+[038] 15:40:12.773  synthesize.result
     confidence = medium
     n_citations = 2
     citations = [('canonical:color-code', 'Color Code'), ('canonical:mwpm-decoder', 'MWPM Decoder')]

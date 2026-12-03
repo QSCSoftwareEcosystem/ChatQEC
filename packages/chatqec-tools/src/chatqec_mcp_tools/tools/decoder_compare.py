@@ -43,6 +43,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from chatqec_mcp_tools.tools._cudaq_decoders import CUDAQ_DECODERS, cudaq_predict
 from chatqec_mcp_tools.tools._isolated_decode import OSD_CS_MAX_ERRORS, predict_isolated
+from chatqec_mcp_tools.tools._stats import fisher_two_sided, wilson95
 from chatqec_mcp_tools.tools.threshold_sweep import _FAMILY_MAP, _ODD_ONLY
 
 if TYPE_CHECKING:
@@ -176,6 +177,8 @@ class DecoderResult(BaseModel):
     num_errors: int = 0
     shots: int = 0
     decode_seconds: float = 0.0
+    wilson_low: float = 0.0  # 95% Wilson interval of logical_error_rate
+    wilson_high: float = 0.0
     note: str = ""
 
 
@@ -184,6 +187,10 @@ class DecoderCompareOutput(BaseModel):
     ok: bool
     results: list[DecoderResult] = []
     best: str = ""
+    # Decoders whose error count is not significantly different from best's (two-sided Fisher
+    # exact test, p >= 0.05), and a one-line verdict to repeat rather than re-derive.
+    tied_with_best: list[str] = []
+    comparison: str = ""
     num_detectors: int = 0
     num_observables: int = 0
     circuit_source: str = "chatqec"
@@ -191,6 +198,43 @@ class DecoderCompareOutput(BaseModel):
     circuit_sha256: str = ""
     source: str = ""
     error_message: str = ""
+
+
+_TIE_ALPHA = 0.05
+
+
+def _with_wilson(r: DecoderResult) -> DecoderResult:
+    low, high = wilson95(r.num_errors, r.shots)
+    return r.model_copy(update={"wilson_low": low, "wilson_high": high})
+
+
+def _summarize(
+    results: list[DecoderResult],
+) -> tuple[list[DecoderResult], str, list[str], str]:
+    """Add Wilson intervals, rank, and test every decoder against the best."""
+    results = [_with_wilson(r) if r.ok else r for r in results]
+    ranked = sorted(
+        (r for r in results if r.ok), key=lambda r: (r.logical_error_rate, r.decode_seconds)
+    )
+    if not ranked:
+        return results, "", [], ""
+    best = ranked[0]
+    tied: list[tuple[str, float]] = []
+    worse: list[tuple[str, float]] = []
+    for r in ranked[1:]:
+        p = fisher_two_sided(best.num_errors, best.shots, r.num_errors, r.shots)
+        (tied if p >= _TIE_ALPHA else worse).append((r.decoder, p))
+    parts = [f"{best.decoder} has the lowest logical error rate"]
+    if tied:
+        names = ", ".join(n for n, _ in tied)
+        ps = ", ".join(f"p={p:.2f}" for _, p in tied)
+        parts.append(
+            f"{names} statistically tied with it (Fisher exact {ps}; not a "
+            "significant difference at these shots)"
+        )
+    if worse:
+        parts.append(", ".join(f"{n} significantly worse (p={p:.1e})" for n, p in worse))
+    return results, best.decoder, [n for n, _ in tied], "; ".join(parts) + "."
 
 
 def _pymatching_predict(circuit: stim.Circuit, det: BoolArray) -> tuple[BoolArray, str]:
@@ -336,20 +380,20 @@ def _decoder_bench_compare(inp: DecoderCompareInput) -> DecoderCompareOutput:
                 decode_seconds=r.decode_seconds,
             )
         )
-    ranked = sorted(
-        (r for r in results if r.ok), key=lambda r: (r.logical_error_rate, r.decode_seconds)
-    )
+    results, best, tied, comparison = _summarize(results)
     return DecoderCompareOutput(
-        ok=bool(ranked),
+        ok=bool(best),
         results=results,
-        best=ranked[0].decoder if ranked else "",
+        best=best,
+        tied_with_best=tied,
+        comparison=comparison,
         num_detectors=circuit.num_detectors,
         num_observables=circuit.num_observables,
         circuit_source="decoder_bench",
         noise_model=f"SI1000(p={inp.p})",
         circuit_sha256=dbr.circuit_sha256(circuit),
         source=dbr.SOURCE,
-        error_message="" if ranked else "no decoder succeeded",
+        error_message="" if best else "no decoder succeeded",
     )
 
 
@@ -390,14 +434,14 @@ def _chatqec_compare(inp: DecoderCompareInput) -> DecoderCompareOutput:
     results = [
         _run_one(name, circuit, dem, det, obs, window) for name in dict.fromkeys(inp.decoders)
     ]
-    ranked = sorted(
-        (r for r in results if r.ok), key=lambda r: (r.logical_error_rate, r.decode_seconds)
-    )
+    results, best, tied, comparison = _summarize(results)
     return DecoderCompareOutput(
-        ok=bool(ranked),
+        ok=bool(best),
         results=results,
-        best=ranked[0].decoder if ranked else "",
+        best=best,
+        tied_with_best=tied,
+        comparison=comparison,
         num_detectors=dem.num_detectors,
         num_observables=dem.num_observables,
-        error_message="" if ranked else "no decoder succeeded",
+        error_message="" if best else "no decoder succeeded",
     )

@@ -332,7 +332,11 @@ _TOOLS = [
             "RelayBP, BP+OSD and sliding-window decoding; sliding window takes window_size "
             "and window_step). Pass a Stim circuit, or code_family + distance + p to "
             "generate a memory experiment. Non-MWPM decoders need the `decoders`, `mle` or "
-            "`cudaq` extra; missing ones report ok=False per decoder."
+            "`cudaq` extra; missing ones report ok=False per decoder. Each result carries "
+            "a 95% Wilson interval (wilson_low, wilson_high); tied_with_best lists decoders "
+            "not significantly different from the best (Fisher exact test), and comparison "
+            "states that verdict in one line: repeat it rather than judging significance "
+            "or interval overlap yourself."
         ),
         input_schema=DecoderCompareInput.model_json_schema(),
         handler=_decoder_compare_handler,
