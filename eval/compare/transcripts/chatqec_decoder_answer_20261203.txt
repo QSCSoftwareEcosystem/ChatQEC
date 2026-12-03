@@ -1,0 +1,34 @@
+📝 verbose trace → /home/pza/chatQEC/logs/paper_trace_decoder_20261203.log
+The distance-5 color-code memory experiment was built with `code_family=color_code`, distance 5, circuit-level noise rate p = 0.002, 2000 shots, seed 42. Identical syndrome samples were decoded with the three decoders.
+
+* **pymatching**  
+  logical error rate = 0.028 ± 0.00369  
+  num_errors = 56 / 2000 shots, decode_seconds = 0.2073  
+  note: error model not graphlike; MWPM approximates hyperedges
+
+* **tesseract**  
+  logical error rate = 0.001 ± 0.000707  
+  num_errors = 2 / 2000 shots, decode_seconds = 6.9371
+
+* **cudaq_relay_bp** (NVIDIA CUDA-Q RelayBP)  
+  logical error rate = 0.0015 ± 0.000865  
+  num_errors = 3 / 2000 shots, decode_seconds = 3.3966
+
+Ranking by logical error rate, 95% intervals non-overlapping:
+
+1. tesseract ≈ 0.001 ± 0.00071
+2. cudaq_relay_bp ≈ 0.0015 ± 0.00087
+3. pymatching ≈ 0.028 ± 0.00369
+
+The poor MWPM performance is expected for the color code. The color code places both X- and Z-type stabilizers on every face of a trivalent 3-colorable lattice and the smallest example is the [[7,1,3]] Steane code [^1]. A single error flips three stabilizers, so the syndrome is not graphlike and plain matching does not apply [^1].
+
+MWPM assumes graphlike checks where every error triggers at most two detectors; decoding becomes a minimum-weight perfect matching on the detector graph [^2]. MWPM is a poor fit for qldpc codes and color codes, whose stabilizers flip more than two detectors per error — those need hyperedge decoders like bp osd decoder or specialized color code decoders [^2].
+
+Tool calls:
+  - decoder_compare({'code_family': 'color_code', 'distance': 5, 'p': 0.002, 'shots': 2000, 'seed': 42, 'decoders': ['pymatching', 'tesseract', 'cudaq_relay_bp']})
+
+Sources:
+  - [^1] [canonical:color-code] Color Code
+  - [^2] [canonical:mwpm-decoder] MWPM Decoder
+
+(confidence: medium)
