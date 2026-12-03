@@ -74,7 +74,7 @@ def _mean(rows: list[dict[str, Any]], key: str) -> float | None:
 
 
 def _pct(x: float | None) -> str:
-    return "--" if x is None else f"{100 * x:.0f}"
+    return "--" if x is None else f"{100 * x:.0f}\\%"
 
 
 def bench_table() -> str:
