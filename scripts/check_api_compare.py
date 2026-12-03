@@ -1,4 +1,4 @@
-"""Write or verify the manifest of an API compare run (Table 3, ChatQEC versus the bare model).
+"""Write or verify the manifest of a compare run (ChatQEC versus the bare model).
 
     uv run python scripts/check_api_compare.py --write eval/results/api_compare_<stamp>
     uv run python scripts/check_api_compare.py eval/results/api_compare_<stamp>
@@ -7,8 +7,10 @@
 Without --write it checks that:
   1. every file still has the recorded sha256 (nothing edited after the run),
   2. every file finished all items and has no errored rows,
-  3. each header names the model the file claims, its provider's pinned temperature
-     (EXPECTED_TEMPERATURE), and one judge,
+  3. each header names the model the file claims and its provider's pinned temperature
+     (EXPECTED_TEMPERATURE), every verdict comes from one judge per answering model, never
+     the answering model itself, and no verdict is still pending (a deferred-judge run
+     graded by `bench rescore --judge-model`),
   4. rescoring the stored answers (replaying the stored judge verdicts) reproduces every
      row's score, so the numbers follow from the saved answers and the current scorer.
      arXiv existence verdicts come from the committed eval/compare/arxiv_exists.json; an id
@@ -32,15 +34,16 @@ from typing import Any
 
 from chatqec.eval.benchmarks.arxiv_check import MissingFromCache, cached_checker, offline_fetch
 from chatqec.eval.benchmarks.cli import ARXIV_CACHE, _bench
-from chatqec.eval.benchmarks.compare import CompareBench, ReplayJudge
+from chatqec.eval.benchmarks.compare import PENDING, CompareBench, ReplayJudge
 from chatqec.eval.benchmarks.run import load_rows, rescore_rows, summarize
 
 logger = logging.getLogger(__name__)
 MANIFEST = "manifest.json"
 NAME = re.compile(r"compare_(bare|chatqec)_(.+)_r(\d+)\.jsonl$")
-CATEGORIES = ("computation", "literature", "abstain", "definition")
+CATEGORIES = ("computation", "literature", "abstain", "definition", "knowledge")
 # Claude at 0; Gemini 3 at Google's recommended 1.0 (lower values can degrade it).
-EXPECTED_TEMPERATURE = {"anthropic": 0.0, "gemini": 1.0}
+# Local models run at their served default (no pinned temperature).
+EXPECTED_TEMPERATURE = {"anthropic": 0.0, "gemini": 1.0, "local": None}
 
 
 def _sha256(path: Path) -> str:
@@ -68,9 +71,11 @@ def _entry(path: Path) -> dict[str, Any]:
         "chatqec_dirty": header.get("chatqec", {}).get("dirty"),
         "tools_commit": header.get("tools", {}).get("commit"),
         "gold_sha256": (header.get("gold") or {}).get("sha256"),
+        "benchmark": settings.get("benchmark", "compare"),
         "provider": settings.get("provider"),
         "temperature": settings.get("temperature"),
-        "judge_model": settings.get("judge_model"),
+        # the grader of the stored verdicts: the rescore judge when a run was regraded
+        "judge_model": header.get("rescore_judge") or settings.get("judge_model"),
         "role_models": settings.get("role_models"),
         "tool_timeout_s": settings.get("tool_timeout_s"),
         # Errored rows asked again (bench run --retry-errors); the replaced rows stay in the header.
@@ -95,13 +100,18 @@ def _problems(path: Path, entry: dict[str, Any], n_items: int) -> list[str]:
     if answering != entry["model"]:
         out.append(f"header answering model {answering} is not {entry['model']}")
     expected = EXPECTED_TEMPERATURE.get(entry["provider"])
-    if entry["temperature"] is None or entry["temperature"] != expected:
+    if entry["provider"] not in EXPECTED_TEMPERATURE or entry["temperature"] != expected:
         out.append(f"temperature {entry['temperature']}, not {expected} for {entry['provider']}")
+    if entry["judge_model"] in (None, "", "deferred", entry["model"]):
+        out.append(f"judge {entry['judge_model']!r} cannot grade {entry['model']}")
+    pending = [r["id"] for r in rows if (r.get("score") or {}).get("judge") == PENDING]
+    if pending:
+        out.append(f"{len(pending)} verdicts pending: {pending[:3]}")
     return out
 
 
-def _rescore_mismatches(path: Path, online: bool) -> list[str]:
-    bench, _ = _bench("compare", None)  # same construction as `chatqec eval bench rescore`
+def _rescore_mismatches(path: Path, benchmark: str, online: bool) -> list[str]:
+    bench, _ = _bench(benchmark, None)  # same construction as `chatqec eval bench rescore`
     assert isinstance(bench, CompareBench)
     if not online:  # verdicts come from the committed cache only; no network
         bench._exists = cached_checker(ARXIV_CACHE, fetch=offline_fetch)
@@ -161,9 +171,12 @@ def main() -> int:
     failures += [f"{f}: present but not in the manifest" for f in present - recorded]
 
     n_items = max(e["summary"]["n"] for e in entries)
-    judges = {e["judge_model"] for e in entries}
-    if len(judges) != 1:
-        failures.append(f"more than one judge: {sorted(judges)}")
+    judges: dict[str, set[str]] = defaultdict(set)
+    for e in entries:
+        judges[e["model"]].add(e["judge_model"])
+    failures += [f"{m}: more than one judge {sorted(j)}" for m, j in judges.items() if len(j) > 1]
+    if len({e.get("benchmark", "compare") for e in entries}) != 1:
+        failures.append("files from more than one benchmark")
     intact = []
     for e in entries:
         path = args.run_dir / e["file"]
@@ -175,7 +188,7 @@ def main() -> int:
         intact.append(e)
         failures += [f"{e['file']}: {p}" for p in _problems(path, e, n_items)]
         try:
-            changed = _rescore_mismatches(path, args.online)
+            changed = _rescore_mismatches(path, e.get("benchmark", "compare"), args.online)
         except MissingFromCache as exc:
             failures.append(f"{e['file']}: {exc} (rerun once with --online, commit the cache)")
             continue

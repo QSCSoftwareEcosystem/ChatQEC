@@ -1,0 +1,469 @@
+{
+  "files": [
+    {
+      "file": "compare_bare_claude-sonnet-4-6_r1.jsonl",
+      "sha256": "61d4fd734308e2977ae1882ccda18e0339bc774787a1297acecb37b2deac720a",
+      "system": "bare",
+      "model": "claude-sonnet-4-6",
+      "repeat": 1,
+      "chatqec_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "chatqec_dirty": true,
+      "tools_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "gold_sha256": "4514f2bc32f888a350470671639aa448df022bc8a5b02dcfab5b2733de5abff4",
+      "benchmark": "compare",
+      "provider": "anthropic",
+      "temperature": 0.0,
+      "judge_model": "muse-glimmer",
+      "role_models": {
+        "answer": "claude-sonnet-4-6"
+      },
+      "tool_timeout_s": 1800.0,
+      "retries": [],
+      "summary": {
+        "n": 27,
+        "passed": 0.2962962962962963,
+        "routed": 0.0,
+        "args_exact": 0.0,
+        "tool_ok": 0.0,
+        "faithful_best": 0.0,
+        "numeric_in_ci": null,
+        "numeric_in_ci_n": 0,
+        "ranking_agreement": null,
+        "ranking_agreement_n": 0
+      }
+    },
+    {
+      "file": "compare_bare_claude-sonnet-4-6_r2.jsonl",
+      "sha256": "b320dbac9820c1a0b171a01482f43220516c938f0722775d3bf55a3d0d699798",
+      "system": "bare",
+      "model": "claude-sonnet-4-6",
+      "repeat": 2,
+      "chatqec_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "chatqec_dirty": true,
+      "tools_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "gold_sha256": "4514f2bc32f888a350470671639aa448df022bc8a5b02dcfab5b2733de5abff4",
+      "benchmark": "compare",
+      "provider": "anthropic",
+      "temperature": 0.0,
+      "judge_model": "muse-glimmer",
+      "role_models": {
+        "answer": "claude-sonnet-4-6"
+      },
+      "tool_timeout_s": 1800.0,
+      "retries": [],
+      "summary": {
+        "n": 27,
+        "passed": 0.3333333333333333,
+        "routed": 0.0,
+        "args_exact": 0.0,
+        "tool_ok": 0.0,
+        "faithful_best": 0.0,
+        "numeric_in_ci": null,
+        "numeric_in_ci_n": 0,
+        "ranking_agreement": null,
+        "ranking_agreement_n": 0
+      }
+    },
+    {
+      "file": "compare_bare_claude-sonnet-4-6_r3.jsonl",
+      "sha256": "f7135caf2f372f70821d57357ff960fceee01e24ee935d1fa492ee64a02e96f2",
+      "system": "bare",
+      "model": "claude-sonnet-4-6",
+      "repeat": 3,
+      "chatqec_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "chatqec_dirty": true,
+      "tools_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "gold_sha256": "4514f2bc32f888a350470671639aa448df022bc8a5b02dcfab5b2733de5abff4",
+      "benchmark": "compare",
+      "provider": "anthropic",
+      "temperature": 0.0,
+      "judge_model": "muse-glimmer",
+      "role_models": {
+        "answer": "claude-sonnet-4-6"
+      },
+      "tool_timeout_s": 1800.0,
+      "retries": [],
+      "summary": {
+        "n": 27,
+        "passed": 0.3333333333333333,
+        "routed": 0.0,
+        "args_exact": 0.0,
+        "tool_ok": 0.0,
+        "faithful_best": 0.0,
+        "numeric_in_ci": null,
+        "numeric_in_ci_n": 0,
+        "ranking_agreement": null,
+        "ranking_agreement_n": 0
+      }
+    },
+    {
+      "file": "compare_bare_gemini-3.1-pro-preview_r1.jsonl",
+      "sha256": "d45c5c477e393f4b2f9961a4359bcfd73162446350d6f598a960be4ec0a03ee6",
+      "system": "bare",
+      "model": "gemini-3.1-pro-preview",
+      "repeat": 1,
+      "chatqec_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "chatqec_dirty": true,
+      "tools_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "gold_sha256": "4514f2bc32f888a350470671639aa448df022bc8a5b02dcfab5b2733de5abff4",
+      "benchmark": "compare",
+      "provider": "gemini",
+      "temperature": 1.0,
+      "judge_model": "muse-glimmer",
+      "role_models": {
+        "answer": "gemini-3.1-pro-preview"
+      },
+      "tool_timeout_s": 1800.0,
+      "retries": [],
+      "summary": {
+        "n": 27,
+        "passed": 0.4074074074074074,
+        "routed": 0.0,
+        "args_exact": 0.0,
+        "tool_ok": 0.0,
+        "faithful_best": 0.0,
+        "numeric_in_ci": null,
+        "numeric_in_ci_n": 0,
+        "ranking_agreement": null,
+        "ranking_agreement_n": 0
+      }
+    },
+    {
+      "file": "compare_bare_gemini-3.1-pro-preview_r2.jsonl",
+      "sha256": "abfccdb61c007794f2344e2fa07328983bfadfbf33ce316864debe9c673783d4",
+      "system": "bare",
+      "model": "gemini-3.1-pro-preview",
+      "repeat": 2,
+      "chatqec_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "chatqec_dirty": true,
+      "tools_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "gold_sha256": "4514f2bc32f888a350470671639aa448df022bc8a5b02dcfab5b2733de5abff4",
+      "benchmark": "compare",
+      "provider": "gemini",
+      "temperature": 1.0,
+      "judge_model": "muse-glimmer",
+      "role_models": {
+        "answer": "gemini-3.1-pro-preview"
+      },
+      "tool_timeout_s": 1800.0,
+      "retries": [],
+      "summary": {
+        "n": 27,
+        "passed": 0.3333333333333333,
+        "routed": 0.0,
+        "args_exact": 0.0,
+        "tool_ok": 0.0,
+        "faithful_best": 0.0,
+        "numeric_in_ci": null,
+        "numeric_in_ci_n": 0,
+        "ranking_agreement": null,
+        "ranking_agreement_n": 0
+      }
+    },
+    {
+      "file": "compare_bare_gemini-3.1-pro-preview_r3.jsonl",
+      "sha256": "685890dd44fe0f90becd3316a685a5cfc795f35cea5e509979d3f2ad5c315b5b",
+      "system": "bare",
+      "model": "gemini-3.1-pro-preview",
+      "repeat": 3,
+      "chatqec_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "chatqec_dirty": true,
+      "tools_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "gold_sha256": "4514f2bc32f888a350470671639aa448df022bc8a5b02dcfab5b2733de5abff4",
+      "benchmark": "compare",
+      "provider": "gemini",
+      "temperature": 1.0,
+      "judge_model": "muse-glimmer",
+      "role_models": {
+        "answer": "gemini-3.1-pro-preview"
+      },
+      "tool_timeout_s": 1800.0,
+      "retries": [],
+      "summary": {
+        "n": 27,
+        "passed": 0.4444444444444444,
+        "routed": 0.0,
+        "args_exact": 0.0,
+        "tool_ok": 0.0,
+        "faithful_best": 0.0,
+        "numeric_in_ci": null,
+        "numeric_in_ci_n": 0,
+        "ranking_agreement": null,
+        "ranking_agreement_n": 0
+      }
+    },
+    {
+      "file": "compare_chatqec_claude-sonnet-4-6_r1.jsonl",
+      "sha256": "27a5e6365cab35103bf8eb343dd1243b5a9c65567876248cf28e3d33d9475f13",
+      "system": "chatqec",
+      "model": "claude-sonnet-4-6",
+      "repeat": 1,
+      "chatqec_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "chatqec_dirty": true,
+      "tools_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "gold_sha256": "4514f2bc32f888a350470671639aa448df022bc8a5b02dcfab5b2733de5abff4",
+      "benchmark": "compare",
+      "provider": "anthropic",
+      "temperature": 0.0,
+      "judge_model": "muse-glimmer",
+      "role_models": {
+        "classifier": "claude-haiku-4-5",
+        "rewriter": "claude-haiku-4-5",
+        "synthesizer": "claude-sonnet-4-6"
+      },
+      "tool_timeout_s": 1800.0,
+      "retries": [
+        {
+          "utc": "2026-12-02T20:34:31+00:00",
+          "ids": [
+            "compare/comp-db-surface-d11-p0.005"
+          ],
+          "tool_timeout_s": 7200.0
+        },
+        {
+          "utc": "2026-12-02T21:19:33+00:00",
+          "ids": [
+            "compare/comp-db-surface-d11-p0.005"
+          ],
+          "tool_timeout_s": 7200.0
+        }
+      ],
+      "summary": {
+        "n": 27,
+        "passed": 0.8148148148148148,
+        "routed": 0.0,
+        "args_exact": 0.0,
+        "tool_ok": 0.0,
+        "faithful_best": 0.0,
+        "numeric_in_ci": null,
+        "numeric_in_ci_n": 0,
+        "ranking_agreement": null,
+        "ranking_agreement_n": 0
+      }
+    },
+    {
+      "file": "compare_chatqec_claude-sonnet-4-6_r2.jsonl",
+      "sha256": "9ece6f4e0942b807480948dfa17d672cc741acc966bf53a6cd0711966a8a0e69",
+      "system": "chatqec",
+      "model": "claude-sonnet-4-6",
+      "repeat": 2,
+      "chatqec_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "chatqec_dirty": true,
+      "tools_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "gold_sha256": "4514f2bc32f888a350470671639aa448df022bc8a5b02dcfab5b2733de5abff4",
+      "benchmark": "compare",
+      "provider": "anthropic",
+      "temperature": 0.0,
+      "judge_model": "muse-glimmer",
+      "role_models": {
+        "classifier": "claude-haiku-4-5",
+        "rewriter": "claude-haiku-4-5",
+        "synthesizer": "claude-sonnet-4-6"
+      },
+      "tool_timeout_s": 1800.0,
+      "retries": [
+        {
+          "utc": "2026-12-02T20:34:31+00:00",
+          "ids": [
+            "compare/comp-db-surface-d11-p0.005"
+          ],
+          "tool_timeout_s": 7200.0
+        },
+        {
+          "utc": "2026-12-02T21:19:32+00:00",
+          "ids": [
+            "compare/comp-db-surface-d11-p0.005"
+          ],
+          "tool_timeout_s": 7200.0
+        }
+      ],
+      "summary": {
+        "n": 27,
+        "passed": 0.8148148148148148,
+        "routed": 0.0,
+        "args_exact": 0.0,
+        "tool_ok": 0.0,
+        "faithful_best": 0.0,
+        "numeric_in_ci": null,
+        "numeric_in_ci_n": 0,
+        "ranking_agreement": null,
+        "ranking_agreement_n": 0
+      }
+    },
+    {
+      "file": "compare_chatqec_claude-sonnet-4-6_r3.jsonl",
+      "sha256": "501756f8ed2e918ed45d9eeba26d135dc562b7cf1bcee0e2f050115cc174511e",
+      "system": "chatqec",
+      "model": "claude-sonnet-4-6",
+      "repeat": 3,
+      "chatqec_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "chatqec_dirty": true,
+      "tools_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "gold_sha256": "4514f2bc32f888a350470671639aa448df022bc8a5b02dcfab5b2733de5abff4",
+      "benchmark": "compare",
+      "provider": "anthropic",
+      "temperature": 0.0,
+      "judge_model": "muse-glimmer",
+      "role_models": {
+        "classifier": "claude-haiku-4-5",
+        "rewriter": "claude-haiku-4-5",
+        "synthesizer": "claude-sonnet-4-6"
+      },
+      "tool_timeout_s": 1800.0,
+      "retries": [
+        {
+          "utc": "2026-12-02T20:34:31+00:00",
+          "ids": [
+            "compare/comp-db-surface-d11-p0.005"
+          ],
+          "tool_timeout_s": 7200.0
+        },
+        {
+          "utc": "2026-12-02T21:19:32+00:00",
+          "ids": [
+            "compare/comp-db-surface-d11-p0.005"
+          ],
+          "tool_timeout_s": 7200.0
+        }
+      ],
+      "summary": {
+        "n": 27,
+        "passed": 0.8518518518518519,
+        "routed": 0.0,
+        "args_exact": 0.0,
+        "tool_ok": 0.0,
+        "faithful_best": 0.0,
+        "numeric_in_ci": null,
+        "numeric_in_ci_n": 0,
+        "ranking_agreement": null,
+        "ranking_agreement_n": 0
+      }
+    },
+    {
+      "file": "compare_chatqec_gemini-3.1-pro-preview_r1.jsonl",
+      "sha256": "7834e965a30cf74954b5c2d572eb1ec8d07e324be7cb7613e71f3e93d308d34d",
+      "system": "chatqec",
+      "model": "gemini-3.1-pro-preview",
+      "repeat": 1,
+      "chatqec_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "chatqec_dirty": true,
+      "tools_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "gold_sha256": "4514f2bc32f888a350470671639aa448df022bc8a5b02dcfab5b2733de5abff4",
+      "benchmark": "compare",
+      "provider": "gemini",
+      "temperature": 1.0,
+      "judge_model": "muse-glimmer",
+      "role_models": {
+        "classifier": "gemini-2.5-flash",
+        "rewriter": "gemini-2.5-flash",
+        "synthesizer": "gemini-3.1-pro-preview"
+      },
+      "tool_timeout_s": 1800.0,
+      "retries": [
+        {
+          "utc": "2026-12-02T20:34:30+00:00",
+          "ids": [
+            "compare/comp-db-surface-d11-p0.005"
+          ],
+          "tool_timeout_s": 7200.0
+        }
+      ],
+      "summary": {
+        "n": 27,
+        "passed": 0.8888888888888888,
+        "routed": 0.0,
+        "args_exact": 0.0,
+        "tool_ok": 0.0,
+        "faithful_best": 0.0,
+        "numeric_in_ci": null,
+        "numeric_in_ci_n": 0,
+        "ranking_agreement": null,
+        "ranking_agreement_n": 0
+      }
+    },
+    {
+      "file": "compare_chatqec_gemini-3.1-pro-preview_r2.jsonl",
+      "sha256": "abb629c3c316f194c0cd11828cd237eb5015ef5f73b170741c3fee54e11095eb",
+      "system": "chatqec",
+      "model": "gemini-3.1-pro-preview",
+      "repeat": 2,
+      "chatqec_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "chatqec_dirty": true,
+      "tools_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "gold_sha256": "4514f2bc32f888a350470671639aa448df022bc8a5b02dcfab5b2733de5abff4",
+      "benchmark": "compare",
+      "provider": "gemini",
+      "temperature": 1.0,
+      "judge_model": "muse-glimmer",
+      "role_models": {
+        "classifier": "gemini-2.5-flash",
+        "rewriter": "gemini-2.5-flash",
+        "synthesizer": "gemini-3.1-pro-preview"
+      },
+      "tool_timeout_s": 1800.0,
+      "retries": [
+        {
+          "utc": "2026-12-02T20:34:30+00:00",
+          "ids": [
+            "compare/comp-db-surface-d11-p0.005"
+          ],
+          "tool_timeout_s": 7200.0
+        }
+      ],
+      "summary": {
+        "n": 27,
+        "passed": 0.9259259259259259,
+        "routed": 0.0,
+        "args_exact": 0.0,
+        "tool_ok": 0.0,
+        "faithful_best": 0.0,
+        "numeric_in_ci": null,
+        "numeric_in_ci_n": 0,
+        "ranking_agreement": null,
+        "ranking_agreement_n": 0
+      }
+    },
+    {
+      "file": "compare_chatqec_gemini-3.1-pro-preview_r3.jsonl",
+      "sha256": "d8e450d11c84681028c347fb86ec9e5a4960f68ae5c4481c1d5a48d656b68e37",
+      "system": "chatqec",
+      "model": "gemini-3.1-pro-preview",
+      "repeat": 3,
+      "chatqec_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "chatqec_dirty": true,
+      "tools_commit": "9fe60864b8c64f12019362fc0a17e36d92c7b8ec",
+      "gold_sha256": "4514f2bc32f888a350470671639aa448df022bc8a5b02dcfab5b2733de5abff4",
+      "benchmark": "compare",
+      "provider": "gemini",
+      "temperature": 1.0,
+      "judge_model": "muse-glimmer",
+      "role_models": {
+        "classifier": "gemini-2.5-flash",
+        "rewriter": "gemini-2.5-flash",
+        "synthesizer": "gemini-3.1-pro-preview"
+      },
+      "tool_timeout_s": 1800.0,
+      "retries": [
+        {
+          "utc": "2026-12-02T20:34:31+00:00",
+          "ids": [
+            "compare/comp-db-surface-d11-p0.005"
+          ],
+          "tool_timeout_s": 7200.0
+        }
+      ],
+      "summary": {
+        "n": 27,
+        "passed": 0.9259259259259259,
+        "routed": 0.0,
+        "args_exact": 0.0,
+        "tool_ok": 0.0,
+        "faithful_best": 0.0,
+        "numeric_in_ci": null,
+        "numeric_in_ci_n": 0,
+        "ranking_agreement": null,
+        "ranking_agreement_n": 0
+      }
+    }
+  ]
+}

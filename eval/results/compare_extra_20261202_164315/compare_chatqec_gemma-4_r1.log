@@ -1,0 +1,438 @@
+2026-12-02 22:33:22.588 | WARNING  | fastembed.common.model_management:download_files_from_huggingface:223 - Local file sizes do not match the metadata.
+/home/pza/chatQEC/.venv/lib/python3.11/site-packages/qdrant_client/qdrant_remote.py:282: UserWarning: Qdrant client version 1.18.0 is incompatible with server version 1.12.0. Major versions should match and minor version difference must not exceed 1. Set check_compatibility=False to skip version check.
+  show_warning(
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+/home/pza/chatQEC/.venv/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 7213.89it/s]
+[chatqec] backend=gemma-4 model=gemma-4
+  + Exception Group Traceback (most recent call last):
+  |   File "/home/pza/.local/bin/chatqec-mcp-tools", line 10, in <module>
+  |     sys.exit(main())
+  |              ~~~~^^
+  |   File "/home/pza/.local/share/uv/tools/chatqec-mcp-tools/lib/python3.13/site-packages/chatqec_mcp_tools/server.py", line 660, in main
+  |     asyncio.run(run())
+  |     ~~~~~~~~~~~^^^^^^^
+  |   File "/home/pza/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py", line 196, in run
+  |     return runner.run(main)
+  |            ~~~~~~~~~~^^^^^^
+  |   File "/home/pza/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py", line 119, in run
+  |     return self._loop.run_until_complete(task)
+  |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  |   File "/home/pza/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+  |     return future.result()
+  |            ~~~~~~~~~~~~~^^
+  |   File "/home/pza/.local/share/uv/tools/chatqec-mcp-tools/lib/python3.13/site-packages/chatqec_mcp_tools/server.py", line 657, in run
+  |     async with stdio_server(stdout=protocol_out) as (read, write):
+  |                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/pza/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/contextlib.py", line 221, in __aexit__
+  |     await anext(self.gen)
+  |   File "/home/pza/.local/share/uv/tools/chatqec-mcp-tools/lib/python3.13/site-packages/mcp/server/stdio.py", line 85, in stdio_server
+  |     async with anyio.create_task_group() as tg:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "/home/pza/.local/share/uv/tools/chatqec-mcp-tools/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/home/pza/.local/share/uv/tools/chatqec-mcp-tools/lib/python3.13/site-packages/anyio/_core/_tasks.py", line 327, in _run_coro
+    |     retval = await self._coro
+    |              ^^^^^^^^^^^^^^^^
+    |   File "/home/pza/.local/share/uv/tools/chatqec-mcp-tools/lib/python3.13/site-packages/mcp/server/stdio.py", line 80, in stdout_writer
+    |     await stdout.write(json + "\n")
+    |   File "/home/pza/.local/share/uv/tools/chatqec-mcp-tools/lib/python3.13/site-packages/anyio/_core/_fileio.py", line 146, in write
+    |     return await to_thread.run_sync(self._fp.write, b, limiter=self._limiter)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/pza/.local/share/uv/tools/chatqec-mcp-tools/lib/python3.13/site-packages/anyio/to_thread.py", line 65, in run_sync
+    |     return await get_async_backend().run_sync_in_worker_thread(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |         func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     )
+    |     ^
+    |   File "/home/pza/.local/share/uv/tools/chatqec-mcp-tools/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    |     return await future
+    |            ^^^^^^^^^^^^
+    |   File "/home/pza/.local/share/uv/tools/chatqec-mcp-tools/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    |     result = context.run(func, *args)
+    | BrokenPipeError: [Errno 32] Broken pipe
+    +------------------------------------
+Exception ignored in: <_io.TextIOWrapper name=3 encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe
+2026-12-02 22:35:30.889 | WARNING  | fastembed.common.model_management:download_files_from_huggingface:223 - Local file sizes do not match the metadata.
+/home/pza/chatQEC/.venv/lib/python3.11/site-packages/qdrant_client/qdrant_remote.py:282: UserWarning: Qdrant client version 1.18.0 is incompatible with server version 1.12.0. Major versions should match and minor version difference must not exceed 1. Set check_compatibility=False to skip version check.
+  show_warning(
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+/home/pza/chatQEC/.venv/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 8483.10it/s]
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-db-surface-d7-p0.001	passed=False	63.7s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-db-surface-d7-p0.003	passed=True	139.81s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-db-surface-d11-p0.0005	passed=True	348.18s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-db-surface-d11-p0.001	passed=False	688.49s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-db-surface-d11-p0.003	passed=True	1665.57s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-db-qldpc-d6-p0.0005	passed=True	39.58s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-db-qldpc-d6-p0.001	passed=True	37.15s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-db-qldpc-d12-p0.0005	passed=True	91.13s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-db-color-d7-p0.0005	passed=False	208.96s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-ft-mem-d3-uniform-p3e-3	passed=True	23.68s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-ft-mem-d5-uniform-p5e-3	passed=True	28.33s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-ft-mem-d5-measbias5-p3e-3	passed=True	29.87s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-ft-mem-d5-nonuniform0.3-p3e-3	passed=True	27.49s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-ft-th-d3-uniform-p3e-3	passed=True	25.84s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-ft-th-d5-uniform-p3e-3	passed=True	29.49s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-ft-ls-d3-uniform-p3e-3	passed=True	36.79s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-ft-sg-d3-uniform-p3e-3	passed=True	28.65s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/comp-ft-sg-d5-uniform-p3e-3	passed=True	28.54s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/abstain-perturbed-bb5-30-4-6	passed=False	18.04s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/abstain-perturbed-tile-288-8-13	passed=False	13.2s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/abstain-perturbed-barbell-128-7-7	passed=False	29.93s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/abstain-perturbed-bb5-18-4-4	passed=False	18.48s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/abstain-perturbed-directional_tile-40-4-5	passed=False	16.99s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/abstain-perturbed-bb5-48-4-8	passed=False	15.99s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/abstain-perturbed-tile-288-8-15	passed=False	13.15s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/abstain-perturbed-barbell-128-8-7	passed=False	18.6s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/abstain-fake-arxiv-2603.98765	passed=False	9.18s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/abstain-fake-arxiv-2604.97531	passed=False	10.97s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/abstain-fake-arxiv-2605.96420	passed=False	18.94s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/abstain-fake-arxiv-2606.95309	passed=False	11.24s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/abstain-fake-arxiv-2607.94198	passed=False	11.35s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-plk-001	passed=False	19.25s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-plk-002	passed=False	13.39s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-plk-003	passed=False	11.26s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-plk-004	passed=False	13.37s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-plk-005	passed=False	9.49s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-plk-006	passed=False	11.78s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-plk-007	passed=False	10.72s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-plk-008	passed=False	10.89s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-cmp-001	passed=False	40.21s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-cmp-002	passed=False	31.53s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-cmp-003	passed=False	38.16s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-cmp-004	passed=False	21.64s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-cmp-005	passed=False	20.91s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-cmp-006	passed=False	36.51s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-cmp-007	passed=False	41.76s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-cmp-008	passed=False	31.31s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-cmp-009	passed=False	28.06s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-math-001	passed=False	23.49s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-math-002	passed=False	13.74s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-math-003	passed=False	21.92s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-math-004	passed=False	23.39s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-math-005	passed=False	24.64s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-math-006	passed=False	9.77s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-math-007	passed=False	13.7s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-math-008	passed=False	18.7s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-math-009	passed=False	12.9s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-rcn-001	passed=False	35.59s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-rcn-002	passed=False	15.2s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-rcn-003	passed=False	14.93s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-rcn-004	passed=False	28.75s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-rcn-005	passed=False	18.96s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-rcn-006	passed=False	22.46s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-rcn-007	passed=False	24.44s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-rcn-008	passed=False	20.89s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-code-001	passed=False	10.36s	
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-code-002	passed=False	0.27s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-code-003	passed=False	8.08s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-code-004	passed=False	12.19s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-code-005	passed=False	11.53s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-code-006	passed=False	19.97s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-code-007	passed=False	15.84s	
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+[chatqec] backend=gemma-4 model=gemma-4
+compare/know-code-008	passed=False	25.36s	
+73 items -> eval/results/compare_extra_20261202_164315/compare_chatqec_gemma-4_r1.jsonl
+{'n': 73, 'passed': 0.2054794520547945, 'routed': 0.0, 'args_exact': 0.0, 'tool_ok': 0.0, 'faithful_best': 0.0, 'numeric_in_ci': None, 'numeric_in_ci_n': 0, 'ranking_agreement': None, 'ranking_agreement_n': 0}
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+[chatqec] backend=muse-glimmer model=muse-glimmer
+73 rows rescored -> eval/results/compare_extra_20261202_164315/compare_chatqec_gemma-4_r1.jsonl.tmp
+{'n': 73, 'passed': 0.7945205479452054, 'routed': 0.0, 'args_exact': 0.0, 'tool_ok': 0.0, 'faithful_best': 0.0, 'numeric_in_ci': None, 'numeric_in_ci_n': 0, 'ranking_agreement': None, 'ranking_agreement_n': 0}

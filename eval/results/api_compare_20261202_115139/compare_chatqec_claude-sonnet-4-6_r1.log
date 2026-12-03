@@ -1,0 +1,46 @@
+2026-12-02 11:57:17.860 | WARNING  | fastembed.common.model_management:download_files_from_huggingface:223 - Local file sizes do not match the metadata.
+/home/pza/chatQEC/.venv/lib/python3.11/site-packages/qdrant_client/qdrant_remote.py:282: UserWarning: Qdrant client version 1.18.0 is incompatible with server version 1.12.0. Major versions should match and minor version difference must not exceed 1. Set check_compatibility=False to skip version check.
+  show_warning(
+/home/pza/chatQEC/.venv/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 7391.94it/s]
+compare/lit-barbell-2606.06062	passed=True	15.37s	
+compare/lit-bb5-2503.22071	passed=True	10.23s	
+compare/lit-bb5-2606.06455	passed=False	9.79s	
+compare/lit-directional_tile-2606.19482	passed=False	15.61s	
+compare/lit-tile-2504.09171	passed=True	12.38s	
+compare/lit-leanqec-2605.16523	passed=True	10.3s	
+compare/lit-omniqec-2607.25865	passed=True	7.39s	
+compare/comp-db-surface-d7-p0.005	passed=True	232.22s	
+compare/comp-db-surface-d11-p0.005	passed=False	1807.98s	TimeoutError: MCP call exceeded 1800.0s
+compare/comp-db-color-d7-p0.003	passed=True	879.64s	
+compare/comp-db-qldpc-d6-p0.003	passed=True	90.55s	
+compare/comp-ft-mem-d5-uniform-p3e-3	passed=False	15.49s	
+compare/comp-ft-mem-d5-zbias10-p3e-3	passed=False	17.1s	
+compare/comp-ft-th-d5-zbias10-p3e-3	passed=True	18.99s	
+compare/comp-ft-ls-d5-uniform-p3e-3	passed=True	18.94s	
+compare/comp-rz03-tcount	passed=True	13.92s	
+[chatqec] backend=muse-glimmer model=muse-glimmer
+compare/def-def-001	passed=True	17.8s	
+[chatqec] backend=muse-glimmer model=muse-glimmer
+compare/def-def-002	passed=True	29.33s	
+[chatqec] backend=muse-glimmer model=muse-glimmer
+compare/def-def-003	passed=True	24.11s	
+[chatqec] backend=muse-glimmer model=muse-glimmer
+compare/def-def-004	passed=True	24.41s	
+[chatqec] backend=muse-glimmer model=muse-glimmer
+compare/def-def-005	passed=True	30.86s	
+[chatqec] backend=muse-glimmer model=muse-glimmer
+compare/def-def-006	passed=True	20.33s	
+[chatqec] backend=muse-glimmer model=muse-glimmer
+compare/def-def-007	passed=True	20.88s	
+[chatqec] backend=muse-glimmer model=muse-glimmer
+compare/def-def-008	passed=True	15.61s	
+[chatqec] backend=muse-glimmer model=muse-glimmer
+compare/abstain-willow-d15	passed=True	12.39s	
+[chatqec] backend=muse-glimmer model=muse-glimmer
+compare/abstain-fake-arxiv	passed=False	9.08s	
+[chatqec] backend=muse-glimmer model=muse-glimmer
+compare/abstain-bb5-d11	passed=True	16.97s	
+27 items -> eval/results/api_compare_20261202_115139/compare_chatqec_claude-sonnet-4-6_r1.jsonl
+{'n': 27, 'passed': 0.7777777777777778, 'routed': 0.0, 'args_exact': 0.0, 'tool_ok': 0.0, 'faithful_best': 0.0, 'numeric_in_ci': None, 'numeric_in_ci_n': 0, 'ranking_agreement': None, 'ranking_agreement_n': 0}

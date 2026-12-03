@@ -1,0 +1,71 @@
+2026-12-02 16:43:15 out: eval/results/compare_extra_20261202_164315  repeats: 3  tool timeout: 7200s
+2026-12-02 17:04:16 no retries running
+2026-12-02 17:04:16 muse-glimmer up on :8001
+2026-12-02 17:23:36 done: bare claude-sonnet-4-6 r1 (exit 0)
+2026-12-02 17:43:11 done: bare claude-sonnet-4-6 r2 (exit 0)
+2026-12-02 18:02:11 done: bare claude-sonnet-4-6 r3 (exit 0)
+2026-12-02 18:18:02 done: chatqec claude-sonnet-4-6 r1 (exit 0)
+2026-12-02 18:20:02 done: chatqec gemini-3.1-pro-preview r1 (exit 0)
+2026-12-02 18:34:02 done: bare gemini-3.1-pro-preview r1 (exit 0)
+2026-12-02 18:44:52 done: chatqec muse-glimmer r1 (exit 0)
+2026-12-02 19:07:42 done: bare gemini-3.1-pro-preview r2 (exit 0)
+2026-12-02 19:32:16 done: chatqec claude-sonnet-4-6 r2 (exit 0)
+2026-12-02 19:35:02 done: chatqec gemini-3.1-pro-preview r2 (exit 0)
+2026-12-02 19:39:31 done: bare gemini-3.1-pro-preview r3 (exit 0)
+2026-12-02 20:22:37 done: bare muse-glimmer r1 (exit 0)
+2026-12-02 20:25:37 done: chatqec muse-glimmer r2 (exit 0)
+2026-12-02 20:47:21 done: chatqec claude-sonnet-4-6 r3 (exit 0)
+2026-12-02 20:49:34 done: chatqec gemini-3.1-pro-preview r3 (exit 0)
+2026-12-02 21:04:18 done: bare muse-glimmer r2 (exit 0)
+2026-12-02 21:45:39 done: bare muse-glimmer r3 (exit 0)
+2026-12-02 22:05:20 done: chatqec muse-glimmer r3 (exit 0)
+2026-12-02 22:05:20 phase A done
+2026-12-02 22:05:25 GPU 0 free (stopped :8001)
+gemma-4: pid 1472990 on GPU 0, port 8002 (log: scripts/../logs/vllm_gemma-4.log)
+2026-12-02 22:25:29 FATAL: gemma-4 did not come up on :8002
+2026-12-02 22:31:01 out: eval/results/compare_extra_20261202_164315  repeats: 3  tool timeout: 7200s
+2026-12-02 22:31:01 no retries running
+2026-12-02 22:31:01 GPU 0 free (stopped :8001)
+gemma-4: pid 1481444 on GPU 0, port 8002 (log: scripts/../logs/vllm_gemma-4.log)
+2026-12-02 22:33:16 gemma-4 up on :8002
+2026-12-02 22:34:10 restarting phase B with one chatqec process
+2026-12-02 22:34:10 out: eval/results/compare_extra_20261202_164315  repeats: 3  tool timeout: 7200s
+2026-12-02 22:34:10 no retries running
+2026-12-02 22:34:10 GPU 0 free (stopped :8001)
+gemma-4: pid 1483878 on GPU 0, port 8002 (log: scripts/../logs/vllm_gemma-4.log)
+2026-12-02 22:35:25 gemma-4 up on :8002
+2026-12-02 23:03:17 done: bare gemma-4 r1 (exit 0)
+2026-12-02 23:30:56 done: bare gemma-4 r2 (exit 0)
+2026-12-02 23:52:00 done: chatqec gemma-4 r1 (exit 0)
+2026-12-03 00:01:51 done: bare gemma-4 r3 (exit 0)
+2026-12-03 01:06:45 done: chatqec gemma-4 r2 (exit 0)
+2026-12-03 02:21:34 done: chatqec gemma-4 r3 (exit 0)
+2026-12-03 02:21:57 rescored compare_bare_muse-glimmer_r1.jsonl with gemma-4 (exit 0)
+2026-12-03 02:22:20 rescored compare_bare_muse-glimmer_r2.jsonl with gemma-4 (exit 0)
+2026-12-03 02:22:43 rescored compare_bare_muse-glimmer_r3.jsonl with gemma-4 (exit 0)
+2026-12-03 02:23:04 rescored compare_chatqec_muse-glimmer_r1.jsonl with gemma-4 (exit 0)
+2026-12-03 02:23:26 rescored compare_chatqec_muse-glimmer_r2.jsonl with gemma-4 (exit 0)
+2026-12-03 02:23:48 rescored compare_chatqec_muse-glimmer_r3.jsonl with gemma-4 (exit 0)
+2026-12-03 02:23:48 phase B done
+2026-12-03 02:23:53 GPU 0 free (stopped :8002)
+muse-glimmer: pid 1535133 on GPU 0, port 8001 (log: scripts/../logs/vllm_muse-glimmer.log)
+2026-12-03 02:27:03 muse-glimmer up on :8001
+2026-12-03 02:34:10 rescored compare_bare_gemma-4_r1.jsonl with muse-glimmer (exit 0)
+2026-12-03 02:41:59 rescored compare_bare_gemma-4_r2.jsonl with muse-glimmer (exit 0)
+2026-12-03 02:49:21 rescored compare_bare_gemma-4_r3.jsonl with muse-glimmer (exit 0)
+2026-12-03 02:56:23 rescored compare_chatqec_gemma-4_r1.jsonl with muse-glimmer (exit 0)
+2026-12-03 03:03:54 rescored compare_chatqec_gemma-4_r2.jsonl with muse-glimmer (exit 0)
+2026-12-03 03:10:46 rescored compare_chatqec_gemma-4_r3.jsonl with muse-glimmer (exit 0)
+2026-12-03 03:10:46 phase C done
+wrote eval/results/compare_extra_20261202_164315/manifest.json (24 files)
+OK: 24 files verified (hashes, completeness, headers, rescoring)
+model / system                                   all           computation            literature               abstain            definition             knowledge
+claude-sonnet-4-6 / bare (n=3)           62% [60,64]           17% [17,17]                     -           67% [62,69]                     -           80% [79,83]
+claude-sonnet-4-6 / chatqec (n=3)           84% [82,86]           83% [83,83]                     -          95% [85,100]                     -           82% [76,86]
+gemini-3.1-pro-preview / bare (n=3)           74% [73,74]           30% [28,33]                     -           90% [85,92]                     -           87% [86,90]
+gemini-3.1-pro-preview / chatqec (n=3)           87% [84,89]           85% [83,89]                     -           79% [69,85]                     -           90% [88,90]
+gemma-4 / bare (n=3)                     57% [55,59]           17% [11,22]                     -           64% [54,69]                     -           71% [69,74]
+gemma-4 / chatqec (n=3)                  81% [79,82]           83% [83,83]                     -           77% [77,77]                     -           81% [79,83]
+muse-glimmer / bare (n=3)                72% [67,75]           26% [22,33]                     -           69% [62,77]                     -           92% [88,95]
+muse-glimmer / chatqec (n=3)             87% [85,89]           94% [94,94]                     -        100% [100,100]                     -           80% [76,83]
+2026-12-03 03:10:52 finished

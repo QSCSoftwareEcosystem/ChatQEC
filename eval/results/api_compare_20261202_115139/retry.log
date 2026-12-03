@@ -1,0 +1,17 @@
+2026-12-02 15:34:23 retrying 6 files in parallel (tool timeout 7200s)
+2026-12-02 15:34:39 retried: compare_chatqec_claude-sonnet-4-6_r2.jsonl (exit 0)
+2026-12-02 15:34:40 retried: compare_chatqec_claude-sonnet-4-6_r3.jsonl (exit 0)
+2026-12-02 15:34:40 retried: compare_chatqec_claude-sonnet-4-6_r1.jsonl (exit 0)
+2026-12-02 16:18:13 retried: compare_chatqec_gemini-3.1-pro-preview_r1.jsonl (exit 0)
+2026-12-02 16:18:19 retried: compare_chatqec_gemini-3.1-pro-preview_r2.jsonl (exit 0)
+2026-12-02 16:18:26 retried: compare_chatqec_gemini-3.1-pro-preview_r3.jsonl (exit 0)
+wrote eval/results/api_compare_20261202_115139/manifest.json (12 files)
+FAILED 3 checks:
+  compare_chatqec_claude-sonnet-4-6_r1.jsonl: 1 errored rows: ['compare/comp-db-surface-d11-p0.005']
+  compare_chatqec_claude-sonnet-4-6_r2.jsonl: 1 errored rows: ['compare/comp-db-surface-d11-p0.005']
+  compare_chatqec_claude-sonnet-4-6_r3.jsonl: 1 errored rows: ['compare/comp-db-surface-d11-p0.005']
+model / system                                   all           computation            literature               abstain            definition
+claude-sonnet-4-6 / bare (n=3)           32% [30,33]           11% [11,11]              0% [0,0]           33% [33,33]           83% [75,88]
+claude-sonnet-4-6 / chatqec (n=3)           79% [78,81]           79% [75,88]           71% [71,71]           67% [67,67]        100% [100,100]
+gemini-3.1-pro-preview / bare (n=3)           40% [33,44]            15% [0,33]              0% [0,0]           67% [67,67]          92% [88,100]
+gemini-3.1-pro-preview / chatqec (n=3)           91% [89,93]           85% [78,89]          90% [86,100]          89% [67,100]        100% [100,100]
