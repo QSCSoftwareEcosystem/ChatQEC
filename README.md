@@ -390,7 +390,7 @@ If ChatQEC helps your research, please cite it as:
   author  = {Afrose, Sharmin and Leyton-Ortega, Vicente A. and Seefried, Ethan and
              Stapleton, Nicholas and Deshpande, Sangram and Humble, Travis S. and
              Ghosal, Tirthankar},
-  title   = {ChatQEC: an open-source research assistant for Quantum Error Correction},
+  title   = {{ChatQEC}: An Assistant for Quantum Error Correction with Cited Answers, Simulations, and Hardware Runs},
   version = {0.1.0},
   year    = {2026},
   url     = {https://github.com/QSCSoftwareEcosystem/ChatQEC}
