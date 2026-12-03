@@ -1,0 +1,50 @@
+12/3/26, 10:57 AM                                                 Quantum decoder benchmark comparison - Claude
+
+
+   Quantum decoder benchmark comparison                                                                           Step 1 of 3  Share
+                          Compare PyMatching, Tesseract and CUDA-Q RelayBP on a distance-5 color code at
+                          p=0.002 with 2000 shots and seed 42, and rank them.
+
+
+      Setting up a decoder benchmark run.
+      I’ll check which of these decoders (and a color-code circuit generator) are installed in the
+      workspace, then run the comparison.
+
+      Updated tasks, ran 2 commands
+                                                        
+      I couldn’t run this comparison, so I have no ranking to give. The workspace has none of the
+      required packages, and I won’t make up numbers.
+             Missing packages: stim , pymatching , tesseract_decoder and cudaq / cudaq_qec
+             (which provides RelayBP) are all absent. Only numpy and scipy are installed.
+             No GPU: there is no NVIDIA GPU here, so CUDA-Q’s RelayBP couldn’t run on this
+             machine even with the package.
+             No installs: network access for package installs is turned off for this account, so I didn’t
+             try pip. You can allow it in your network settings. A new chat should pick up the
+             change, but this one may not.
+
+      A real comparison also needs choices you haven’t specified:
+             Circuit-level or code-capacity noise: this decides how the color code is generated.
+             Stim’s built-in color_code:memory_xyz generator is one option, and it can be circuit-
+             level.
+             Decoder setup: PyMatching only handles matching-graph error models, and a color
+             code’s detector error model isn’t graphlike. It needs a restriction decoder or a
+             decomposition into two matching problems, which changes its accuracy. Tesseract and
+             RelayBP take the full detector error model directly.
+             Metrics: logical error rate with a confidence interval, and decode time per shot. At
+             p=0.002 with 2000 shots at distance 5, you’d expect only a handful of logical errors. The
+             interval will be wide, and the ranking among close decoders may not be statistically
+             meaningful.
+
+      If you enable package installs, or tell me you’ll run it on a machine with a GPU, I can write the
+      benchmark script, with seed 42 for the sampler and a fixed rule for the decoder setup. If you
+      need numbers today, pymatching and tesseract_decoder both run on CPU. I could write
+      a script for those two and for RelayBP separately on a GPU machine.
+     
+
+https://claude.ai/chat/8d1bf951-2928-42d6-850a-abf3b4735ead                                                                               1/2
+12/3/26, 10:57 AM                                             Quantum decoder benchmark comparison - Claude
+
+
+
+
+https://claude.ai/chat/8d1bf951-2928-42d6-850a-abf3b4735ead                                                   2/2
