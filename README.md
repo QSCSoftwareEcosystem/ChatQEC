@@ -142,7 +142,7 @@ chatqec embed --all-pending          # embed new sources and mark them active
 chatqec sources list                 # registry view
 chatqec canonical validate           # check the canonical wiki
 chatqec watch refresh --apply        # pull new arXiv/GitHub candidates
-chatqec eval run --output eval/results.json   # retrieval eval (62 questions)
+chatqec eval run --output eval/results.json   # retrieval eval (67 questions)
 ```
 
 ---
@@ -330,7 +330,8 @@ commands, pins, and environment.
   computation, definitions, false premises) answered with and without
   retrieval and tools.
 - **Retrieval** (`chatqec eval run --cases eval/qa_set.jsonl`): recall@K,
-  citation accuracy, and LLM-judged faithfulness over a 62-question set.
+  citation accuracy, and LLM-judged faithfulness over a 67-question set
+  (50 QEC questions and 17 IBM/IQM hardware questions).
 
 Result files in [`eval/results/`](eval/results/) record the commits, benchmark
 pins, model, and tool versions they were produced with.
@@ -352,7 +353,7 @@ pins, model, and tool versions they were produced with.
 **Open:**
 
 - A public corpus snapshot with per-source licences (third-party full text is not redistributed today)
-- Retrieval evaluation numbers on the 62-question set
+- Retrieval evaluation numbers on the 67-question set
 - A hosted demo with bring-your-own-key
 - Video and lecture transcripts in the corpus (the fetcher exists)
 - OS-level isolation for `guppy_run`
