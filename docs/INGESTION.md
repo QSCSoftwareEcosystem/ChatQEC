@@ -18,7 +18,8 @@ Add `--full-text` to ingest the whole paper for depth on *how/why* questions:
 - **Marker PDF fallback.** For the minority of papers arXiv serves as PDF-only,
   the PDF is extracted with [Marker](https://github.com/datalab-to/marker) run
   in an **isolated `uvx` environment** (it pins `transformers` 4.x; the main env
-  keeps 5.x), reconstructing equations to LaTeX. Set `TORCH_DEVICE=cuda` to use
+  keeps 5.x), reconstructing equations to LaTeX. Marker is pinned to 1.10.2:
+  2.x saves no figure images without a Docker-hosted Surya server. Set `TORCH_DEVICE=cuda` to use
   a GPU. Models download on first run.
 - **Abstract (last resort)** if neither path yields usable text.
 
@@ -38,6 +39,22 @@ chatqec ingest --arxiv 2408.13687 --full-text --describe-figures
 Reserve `--full-text` for impactful papers — see
 [`scripts/reingest_arxiv_fulltext.sh`](../scripts/reingest_arxiv_fulltext.sh) for a
 reproducible batch re-ingest of the foundational QEC set.
+
+For an unattended batch of new sources, list them in a queue file (one `arxiv`,
+`url`, `github`, or `pdf` line each; see
+[`sources/ingest_queue_20261203.tsv`](../sources/ingest_queue_20261203.tsv)) and run
+it in tmux. Sources already in the registry are skipped, one failure never stops
+the run, and at the end it embeds everything and regenerates
+[`sources/INGESTED.md`](../sources/INGESTED.md). Stop any model server on GPU 0
+first so figures are described; don't commit while it runs.
+
+```bash
+tmux new -s ingest 'bash scripts/overnight_ingest.sh sources/ingest_queue_20261203.tsv'
+```
+
+After any ingest, refresh the snapshot that `chatqec bootstrap --snapshot` restores:
+`curl -X POST "localhost:6333/collections/chatqec_chunks/snapshots?wait=true"`
+(the file lands in `qdrant_data/snapshots/chatqec_chunks/`).
 
 ## PDF ingestion with figures (`chatqec ingest --pdf`)
 

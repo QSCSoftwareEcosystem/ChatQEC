@@ -96,8 +96,9 @@ on `PATH` (`setup.sh` downloads it), or run `docker compose up -d`. Set
 
 **Corpus.** `chatqec bootstrap` indexes the 60 canonical pages shipped in this
 repository, so definitional questions get cited answers and every tool works.
-The full corpus (135 sources: arXiv papers, vendor pages, and textbook
-chapters) is not redistributed here; if you have a Qdrant snapshot of it, load
+The full corpus (222 sources, 7,535 chunks: arXiv papers, blog, vendor, and
+documentation pages, and textbook chapters; listed in
+[`sources/INGESTED.md`](sources/INGESTED.md)) is not redistributed here; if you have a Qdrant snapshot of it, load
 it with `uv run chatqec bootstrap --force --snapshot <file-or-url>` (or set
 `CHATQEC_INDEX_SNAPSHOT` before the Codespace is created). To add sources
 yourself, see [`docs/INGESTION.md`](docs/INGESTION.md).
@@ -269,7 +270,7 @@ corpus.
 | Layer | Module | Notes |
 |---|---|---|
 | Canonical wiki | [`knowledge/canonical/`](knowledge/canonical/) | 60 hand-reviewed pages with required frontmatter |
-| Source registry | [`sources/registry.jsonl`](sources/registry.jsonl) | Typed JSONL with lifecycle states; 135 sources, 3,266 chunks in the full corpus |
+| Source registry | [`sources/registry.jsonl`](sources/registry.jsonl) | Typed JSONL with lifecycle states; 222 sources, 7,535 chunks in the full corpus ([`INGESTED.md`](sources/INGESTED.md)) |
 | Watchlist | [`sources/watchlist.yaml`](sources/watchlist.yaml) | arXiv categories and GitHub repos to check for new sources |
 | Ingestion | [`src/chatqec/ingestion/`](src/chatqec/ingestion/) | arXiv (abstract or full LaTeX), PDF via Marker, GitHub at a pinned commit, URLs; figure descriptions |
 | Embedding | [`src/chatqec/embedding/`](src/chatqec/embedding/) | `gemini-embedding-001` (default) or local Nomic; BM25 via fastembed |
