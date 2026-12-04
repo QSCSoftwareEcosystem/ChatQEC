@@ -168,6 +168,9 @@ data/cache/
 data/downloads/
 data/chunks/
 data/figures/
+# Your own book/lecture PDFs and the rebuild working registry (never redistribute)
+data/pdfs/
+data/rebuild/
 sources/raw/
 sources/cache/
 sources/downloads/

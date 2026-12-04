@@ -98,10 +98,47 @@ on `PATH` (`setup.sh` downloads it), or run `docker compose up -d`. Set
 repository, so definitional questions get cited answers and every tool works.
 The full corpus (222 sources, 7,535 chunks: arXiv papers, blog, vendor, and
 documentation pages, and textbook chapters; listed in
-[`sources/INGESTED.md`](sources/INGESTED.md)) is not redistributed here; if you have a Qdrant snapshot of it, load
-it with `uv run chatqec bootstrap --force --snapshot <file-or-url>` (or set
+[`sources/INGESTED.md`](sources/INGESTED.md)) is not redistributed here, but
+you can rebuild it yourself from the public registry (see
+[Rebuilding the full corpus](#rebuilding-the-full-corpus) below). If you have a
+Qdrant snapshot of it, load it with
+`uv run chatqec bootstrap --force --snapshot <file-or-url>` (or set
 `CHATQEC_INDEX_SNAPSHOT` before the Codespace is created). To add sources
 yourself, see [`docs/INGESTION.md`](docs/INGESTION.md).
+
+#### Rebuilding the full corpus
+
+[`sources/registry.jsonl`](sources/registry.jsonl) records every source's arXiv
+id, URL, or pinned GitHub commit, so
+[`scripts/rebuild_corpus.py`](scripts/rebuild_corpus.py) can fetch each one from
+its origin and index it locally: the 105 arXiv papers (full LaTeX), the 45 blog,
+vendor, and documentation pages, the 5 GitHub documentation sets, and Preskill's
+lecture notes are downloaded automatically. The six book chapters are ingested
+from your own copies:
+
+| Put in `data/pdfs/` | Chapters indexed |
+|---|---|
+| Nielsen & Chuang, *Quantum Computation and Quantum Information* (10th anniv. ed.) | Ch. 10, PDF pages 459-533 |
+| Lidar & Brun (eds.), *Quantum Error Correction*: `07.2_pp_46_77_Introduction_to_quantum_error_correction.pdf` | Introduction to Quantum Error Correction |
+| Lidar & Brun: `07.5_pp_126_160_Introduction_to_quantum_fault_tolerance.pdf` | Introduction to Quantum Fault Tolerance |
+| Lidar & Brun: `08.1_pp_163_180_Operator_quantum_error_correction.pdf` | Operator Quantum Error Correction |
+| Lidar & Brun: `08.2_pp_181_200_Entanglement-assisted_quantum_error-correcting_codes.pdf` | Entanglement-Assisted QECCs |
+| Kissinger & van de Wetering, *Picturing Quantum Software* | Ch. 12, PDF pages 566-660 |
+
+Files are matched by SHA-256 first, then by name; a different edition or scan is
+still ingested, under its own id. Missing PDFs are skipped and reported, and
+everything else is built. `--list-pdfs` prints the expected files and hashes.
+
+```bash
+uv run chatqec bootstrap                          # Qdrant + canonical wiki
+uv run python scripts/rebuild_corpus.py --list-pdfs
+uv run python scripts/rebuild_corpus.py           # full corpus (resumable)
+```
+
+Embedding the full corpus with Gemini costs well under $1. Figure descriptions
+use the local vision model when GPU 0 has about 24 GB free (`--figures on|off`
+to force); with figures, expect a few hours. Rerunning skips what is done, and
+`--only <source-id>` rebuilds a single source.
 
 ---
 
