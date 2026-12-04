@@ -66,7 +66,8 @@ def test_build_marker_command_runs_isolated_with_pdf_and_outdir(tmp_path):
 
     # Isolated invocation (uvx) of marker's single-file CLI.
     assert "uvx" in cmd
-    assert "marker-pdf" in cmd
+    assert "marker-pdf==1.10.2" in cmd  # 2.x saves no figure images
+    assert cmd[cmd.index("--with") + 1] == "six"
     assert "marker_single" in cmd
     # Inputs are passed through.
     assert str(pdf) in cmd

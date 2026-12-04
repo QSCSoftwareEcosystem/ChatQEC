@@ -28,7 +28,10 @@ _IMG_REF_RE = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
 
 # Marker's single-file CLI, run in an ephemeral uvx environment so its
 # transformers 4.x never touches the main environment.
-_MARKER_PACKAGE = "marker-pdf"
+# Pinned: marker-pdf 2.x saves no figure images without a Docker-hosted Surya server, which
+# silently empties figure harvesting. 1.10.2 still extracts them; it imports `six` unlisted.
+_MARKER_PACKAGE = "marker-pdf==1.10.2"
+_MARKER_EXTRA_DEPS = ("six",)
 _MARKER_ENTRYPOINT = "marker_single"
 
 
@@ -49,6 +52,7 @@ def build_marker_command(
         "uvx",
         "--from",
         _MARKER_PACKAGE,
+        *[arg for dep in _MARKER_EXTRA_DEPS for arg in ("--with", dep)],
         _MARKER_ENTRYPOINT,
         str(pdf_path),
         "--output_dir",

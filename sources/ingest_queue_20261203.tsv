@@ -1,0 +1,110 @@
+# Overnight ingest queue (2026-12-03). One source per line, tab-separated:
+#   arxiv   <id>
+#   url     <url>
+#   github  <org/repo>  <commit-sha>  <doc-path>
+#   pdf     <download-url>  <title>  <author>
+# Lines starting with # are skipped. Every arXiv id and URL was checked on 2026-12-03.
+# Rationale per item: sources/ingest_candidates_20261203.md
+
+# --- Tier 1: QA-set gaps ---
+arxiv	2009.07851
+arxiv	1904.09474
+# --- Tier 2: foundational ---
+arxiv	quant-ph/9807006
+arxiv	quant-ph/0410199
+arxiv	quant-ph/0610082
+arxiv	quant-ph/0703143
+arxiv	0810.1983
+arxiv	0811.4262
+arxiv	0903.0566
+arxiv	0909.5200
+arxiv	1009.3686
+arxiv	1111.4022
+arxiv	1404.5504
+arxiv	1705.02329
+arxiv	1708.02246
+arxiv	1708.08474
+# --- Tier 3: decoders and simulators behind the tools ---
+arxiv	1307.1740
+arxiv	1709.06218
+arxiv	1904.02703
+arxiv	2005.07016
+arxiv	2103.02202
+arxiv	2105.13082
+arxiv	2303.15933
+arxiv	2310.05900
+arxiv	2503.10988
+arxiv	2506.01779
+# --- Tier 4: codes and architectures ---
+arxiv	1312.2017
+arxiv	1612.07330
+arxiv	1709.02318
+arxiv	1905.09749
+arxiv	2012.04108
+arxiv	2103.06309
+arxiv	2108.10457
+arxiv	2202.13641
+arxiv	2211.07629
+arxiv	2308.08648
+arxiv	2312.04522
+arxiv	2505.15917
+# --- Tier 5: landmark experiments ---
+arxiv	2102.06132
+arxiv	2404.02280
+arxiv	2409.13025
+arxiv	2412.14256
+arxiv	2412.14360
+arxiv	2506.20661
+arxiv	2409.04628
+# --- Tier 6: more decoders, codes, threshold proofs ---
+arxiv	0904.2557
+arxiv	quant-ph/9705031
+arxiv	quant-ph/9605011
+arxiv	quant-ph/0504218
+arxiv	quant-ph/0506023
+arxiv	1405.4883
+arxiv	1808.06709
+arxiv	1905.07393
+arxiv	2010.09626
+arxiv	2108.11395
+arxiv	2109.02746
+arxiv	2209.08552
+arxiv	2209.09219
+arxiv	2302.07395
+arxiv	2305.08307
+arxiv	2309.05558
+arxiv	2406.18655
+arxiv	2411.10343
+arxiv	2610.24077
+
+# --- Blogs: tutorials (Arthur Pesah) ---
+url	https://arthurpesah.me/blog/2022-01-25-intro-qec-1/
+url	https://arthurpesah.me/blog/2022-05-21-classical-error-correction/
+url	https://arthurpesah.me/blog/2023-01-31-stabilizer-formalism-1/
+url	https://arthurpesah.me/blog/2023-03-16-stabilizer-formalism-2/
+url	https://arthurpesah.me/blog/2023-03-28-stabilizer-formalism-3/
+url	https://arthurpesah.me/blog/2023-05-13-surface-code/
+url	https://arthurpesah.me/blog/2023-12-25-transversal-gates/
+url	https://arthurpesah.me/blog/2026-05-04-topological-qec/
+url	https://arthurpesah.me/blog/2026-06-15-topological-qec-2/
+url	https://arthurpesah.me/blog/2026-07-23-topological-qec-3/
+# --- Blogs: vendor and lab announcements ---
+url	https://blog.google/technology/research/google-willow-quantum-chip/
+url	https://blog.google/technology/google-deepmind/alphaqubit-quantum-error-correction/
+url	https://research.google/blog/suppressing-quantum-errors-by-scaling-a-surface-code-logical-qubit/
+url	https://www.ibm.com/quantum/blog/large-scale-ftqc
+url	https://www.ibm.com/quantum/blog/nature-qldpc-error-correction
+url	https://azure.microsoft.com/en-us/blog/quantum/2025/06/19/microsoft-advances-quantum-error-correction-with-a-family-of-novel-four-dimensional-codes/
+url	https://www.aboutamazon.com/news/aws/quantum-computing-aws-ocelot-chip
+# --- Decoder and simulator documentation ---
+url	https://pymatching.readthedocs.io/en/latest/
+url	https://software.roffe.eu/ldpc/
+github	quantumlib/Stim	ffe0d043598ed5df0851a3e6b4920359a23fafbd	doc
+github	quantumlib/tesseract-decoder	e93559ae8cd6d1679acc9812805ab4f8ed564a9b	docs
+github	oscarhiggott/PyMatching	6f63b2b9474ba0fa7e511fe52bffdce858a06984	docs
+github	quantumgizmos/ldpc	d3429964cd4ffe1abfc041c6ec8b8425cb174f40	docs
+# --- Lecture notes ---
+pdf	https://www.preskill.caltech.edu/ph229/notes/chap7.pdf	Preskill: Ph229 Lecture Notes Ch.7: Quantum Error Correction	John Preskill
+
+# Error Correction Zoo pages are NOT queued: QAppsWiki already serves ~700 Zoo pages over MCP,
+# so corpus copies would duplicate them in the rerank pool.
