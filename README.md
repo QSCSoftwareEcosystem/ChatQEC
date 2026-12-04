@@ -5,7 +5,7 @@
 An open-source research assistant for **Quantum Error Correction**.
 
 Ask QEC questions and get answers that are either cited from a curated corpus
-(papers, textbook chapters, vendor and lab pages, and a hand-reviewed canonical
+(papers, textbook chapters, vendor and lab pages, and a canonical
 wiki), computed by a real tool, or an honest refusal. The model can run 28 QEC
 tools: [Stim](https://github.com/quantumlib/Stim) simulation, a dozen decoders,
 fault-tolerant compilation, FTPrimitiveBench and decoder-bench circuits, QuEra's
@@ -29,7 +29,7 @@ General chat assistants are unreliable on QEC: they confuse code distances,
 misquote thresholds, invent paper titles, and cannot run the circuit they
 describe. ChatQEC is built for QEC, with:
 
-- **A canonical wiki** of hand-reviewed pages (surface code, stabilizer
+- **A canonical wiki** of curated pages (surface code, stabilizer
   formalism, CSS codes, threshold theorem, magic state distillation, and more)
   injected into retrieval for definitional questions, so "what is the surface
   code?" always gets the canonical page.
@@ -306,7 +306,7 @@ corpus.
 
 | Layer | Module | Notes |
 |---|---|---|
-| Canonical wiki | [`knowledge/canonical/`](knowledge/canonical/) | 60 hand-reviewed pages with required frontmatter |
+| Canonical wiki | [`knowledge/canonical/`](knowledge/canonical/) | 60 curated pages with required frontmatter |
 | Source registry | [`sources/registry.jsonl`](sources/registry.jsonl) | Typed JSONL with lifecycle states; 222 sources, 7,535 chunks in the full corpus ([`INGESTED.md`](sources/INGESTED.md)) |
 | Watchlist | [`sources/watchlist.yaml`](sources/watchlist.yaml) | arXiv categories and GitHub repos to check for new sources |
 | Ingestion | [`src/chatqec/ingestion/`](src/chatqec/ingestion/) | arXiv (abstract or full LaTeX), PDF via Marker, GitHub at a pinned commit, URLs; figure descriptions |
