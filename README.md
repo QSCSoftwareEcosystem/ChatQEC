@@ -19,6 +19,10 @@ Streamlit web app.
 
 **Try it:** [run the web app](#run-the-web-app-as-in-the-demo-video) in four commands.
 
+
+https://github.com/user-attachments/assets/17f321a0-1a74-4ace-9c06-bf96e6e41bd2
+
+
 <p align="center">
   <img src="docs/images/chatqec_pipeline.png" alt="ChatQEC pipeline: a QEC question is screened and rewritten, then retrieved from the curated corpus, the canonical wiki, QAppsWiki, and a web-search fallback; candidates are scored and reranked in one pool and passed to an LLM, which answers from the evidence with citations or runs QEC tools (simulation, visualization, decoding, compilation and FT primitives, IBM Quantum and IQM hardware) before returning a cited answer." width="520">
 </p>
