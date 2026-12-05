@@ -17,6 +17,8 @@ Streamlit web app.
 > script (see [Install](#install)). The release indexes the 60-page canonical wiki;
 > the full corpus can be rebuilt from the public source registry.
 
+**Try it:** [run the web app](#run-the-web-app-as-in-the-demo-video) in four commands.
+
 <p align="center">
   <img src="docs/images/chatqec_pipeline.png" alt="ChatQEC pipeline: a QEC question is screened and rewritten, then retrieved from the curated corpus, the canonical wiki, QAppsWiki, and a web-search fallback; candidates are scored and reranked in one pool and passed to an LLM, which answers from the evidence with citations or runs QEC tools (simulation, visualization, decoding, compilation and FT primitives, IBM Quantum and IQM hardware) before returning a cited answer." width="520">
 </p>
@@ -45,15 +47,27 @@ describe. ChatQEC is built for QEC, with:
 
 Needs Linux x86_64 with `git` and `curl`; `setup.sh` installs uv, Python 3.11, Qdrant, and everything else.
 
+### Run the web app (as in the demo video)
+
 ```bash
 git clone https://github.com/QSCSoftwareEcosystem/ChatQEC && cd ChatQEC
-echo "GEMINI_API_KEY=..." >> .env  # required; add other keys from the table below
-bash .devcontainer/setup.sh        # uv, Qdrant, the app, the CPU QEC tools, the index
-bash .devcontainer/start.sh        # web app on http://localhost:8501
+echo "GEMINI_API_KEY=..." >> .env   # required; other keys in the table below
+bash .devcontainer/setup.sh         # one-time install (a few minutes)
+bash .devcontainer/start.sh         # starts the app
+```
+
+Open **http://localhost:8501** in your browser. It has the Chat page from the video
+(citation cards, tool inputs and results), plus Sources, Watchlist, and About.
+On a remote server, forward the port first: `ssh -L 8501:localhost:8501 you@server`.
+Stop the app with `pkill -f "streamlit run chatqec_app"`.
+
+### Or use the command line
+
+```bash
 uv run chatqec ask --mcp-server chatqec-tools "What is the surface code?"
 ```
 
-The same steps by hand:
+To install by hand instead of `setup.sh`:
 
 ```bash
 uv sync                                   # the app (add --extra dev for tests)
