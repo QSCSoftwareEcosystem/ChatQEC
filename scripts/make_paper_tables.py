@@ -91,7 +91,7 @@ def bench_table() -> str:
     specs = [
         ("Routed", "routed", db, ft),
         ("Args exact", "args_exact", db, ft),
-        ("Numeric (published)", "numeric_in_ci", db, ft),
+        ("Numeric (reference)", "numeric_in_ci", db, ft),
         ("Numeric (re-run)", "numeric_in_ci", dba, None),
         ("Ranking", "ranking_agreement", db, None),
         ("Passed", "passed", dba, ft),

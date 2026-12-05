@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# One-time Codespace setup: uv, Qdrant, the app, the CPU tools, and the corpus index.
-# Also usable on any Linux x86_64 machine from the repository root.
+# One-time setup on Linux x86_64: uv, Qdrant, the app, the CPU tools, and the corpus index.
+# Run from a clone:  bash .devcontainer/setup.sh
 set -euo pipefail
 
 QDRANT_VERSION="1.12.0"   # same as docker-compose.yml
@@ -9,6 +9,8 @@ QDRANT_VERSION="1.12.0"   # same as docker-compose.yml
 TOOL_EXTRAS="lightstim,tsim,ibm,decoders,paulice,ft,deltakit,decoderbench,ftprimitive"
 
 cd "$(dirname "$0")/.."
+# Keys may live in .env (as the README suggests); load them for this script too.
+if [ -f .env ]; then set -a; . ./.env; set +a; fi
 mkdir -p "$HOME/.local/bin"
 export PATH="$HOME/.local/bin:$PATH"
 
@@ -43,8 +45,8 @@ if [ -n "${CHATQEC_INDEX_SNAPSHOT:-}" ]; then
 elif [ -n "${GEMINI_API_KEY:-}${GOOGLE_API_KEY:-}" ]; then
   uv run chatqec bootstrap
 else
-  echo "No GEMINI_API_KEY set, so the index was not built. Add it as a Codespaces"
-  echo "secret (or export it) and run:  uv run chatqec bootstrap"
+  echo "No GEMINI_API_KEY set, so the index was not built. Put it in .env (or export it)"
+  echo "and run:  uv run chatqec bootstrap"
 fi
 
 echo "==> done. Start the app with:  bash .devcontainer/start.sh"

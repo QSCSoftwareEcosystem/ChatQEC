@@ -26,9 +26,9 @@ models:
   # fallback takes over if the primary is down or returns 5xx.
   local:
     primary_url: "http://localhost:8001/v1"
-    primary_model: "muse-glimmer"      # /home/pza/local_models/Muse-Glimmer-30B
+    primary_model: "muse-glimmer"      # served name of your vLLM model (e.g. Muse-Glimmer-30B)
     fallback_url: "http://localhost:8002/v1"
-    fallback_model: "gemma-4"          # /home/pza/local_models/gemma-4-31B-it
+    fallback_model: "gemma-4"          # e.g. gemma-4-31B-it
     reasoning_strength: "low"          # Muse: low | medium | high | xhigh (template default: high)
     reasoning_headroom_tokens: 2048    # added to every max_tokens so thinking can't starve the answer
   # Per-role overrides when provider="gemini" (needs GEMINI_API_KEY or GOOGLE_API_KEY).

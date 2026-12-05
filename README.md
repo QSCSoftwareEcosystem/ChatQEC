@@ -13,9 +13,9 @@ Tsim, Gemini Studio, and QEC Studio, and IBM Quantum and IQM hardware tools
 (calibration, mapping, preview, submit). Use it as a Python library, a CLI, or a
 Streamlit web app.
 
-> **Status: research prototype (v0.1.0), Apache-2.0.** Installs with one script
-> or opens in GitHub Codespaces (see [Install](#install)). The public release
-> indexes the 60-page canonical wiki; the full corpus is loaded from a snapshot.
+> **Status: research prototype (v0.1.0), Apache-2.0.** Clone and install with one
+> script (see [Install](#install)). The release indexes the 60-page canonical wiki;
+> the full corpus can be rebuilt from the public source registry.
 
 <p align="center">
   <img src="docs/images/chatqec_pipeline.png" alt="ChatQEC pipeline: a QEC question is screened and rewritten, then retrieved from the curated corpus, the canonical wiki, QAppsWiki, and a web-search fallback; candidates are scored and reranked in one pool and passed to an LLM, which answers from the evidence with citations or runs QEC tools (simulation, visualization, decoding, compilation and FT primitives, IBM Quantum and IQM hardware) before returning a cited answer." width="520">
@@ -43,35 +43,11 @@ describe. ChatQEC is built for QEC, with:
 
 ## Install
 
-### In the browser: GitHub Codespaces
-
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/QSCSoftwareEcosystem/ChatQEC?quickstart=1)
-
-Add [Codespaces secrets](https://github.com/settings/codespaces) for this
-repository first, then open it. The Codespace installs everything, indexes the
-canonical wiki, and opens the app on port 8501; setup takes a few minutes the
-first time.
-
-| Secret | Needed for |
-|---|---|
-| `GEMINI_API_KEY` | **Required.** Retrieval embeds every question with it; Gemini also answers when there is no Anthropic key |
-| `ANTHROPIC_API_KEY` | Optional. Claude answers instead of Gemini |
-| `QISKIT_IBM_TOKEN` | IBM Quantum tools. An IBM Cloud API key from [quantum.cloud.ibm.com](https://quantum.cloud.ibm.com/); the account needs an IBM Quantum instance (the free Open Plan works) |
-| `QISKIT_IBM_INSTANCE` | Only if that account has more than one instance (its CRN or name) |
-| `IQM_TOKEN`, `IQM_SERVER_URL` | IQM tools. Your IQM server's URL and an API token for it; the server must be reachable from the Codespace. With `IQM_TOKEN` set, setup also builds the separate IQM Python environment |
-| `IQM_QUANTUM_COMPUTER` | Only if the IQM server hosts more than one quantum computer |
-
-Listing backends, calibration, mapping, and preview are free; submitting a job
-uses the account's own allocation. Secrets added after the Codespace exists need
-a rebuild (Command Palette → "Codespaces: Rebuild Container"). Without a Gemini
-key the Codespace still installs; add the key, run `uv run chatqec bootstrap`,
-then `bash .devcontainer/start.sh`.
-
-### On your machine (Linux x86_64)
+Needs Linux x86_64 with `git` and `curl`; `setup.sh` installs uv, Python 3.11, Qdrant, and everything else.
 
 ```bash
 git clone https://github.com/QSCSoftwareEcosystem/ChatQEC && cd ChatQEC
-export GEMINI_API_KEY=...          # or put it in .env; ANTHROPIC_API_KEY is optional
+echo "GEMINI_API_KEY=..." >> .env  # required; add other keys from the table below
 bash .devcontainer/setup.sh        # uv, Qdrant, the app, the CPU QEC tools, the index
 bash .devcontainer/start.sh        # web app on http://localhost:8501
 uv run chatqec ask --mcp-server chatqec-tools "What is the surface code?"
@@ -85,10 +61,21 @@ uv tool install ./packages/chatqec-tools  # the QEC tools (add extras, see below
 uv run chatqec bootstrap                  # starts Qdrant if needed, indexes the canonical wiki
 ```
 
-**Keys.** A Gemini key is the one requirement: retrieval embeds every question
-with `gemini-embedding-001`, and Gemini also answers when no Anthropic key is set.
-With `ANTHROPIC_API_KEY`, Claude answers instead. To run on your own models, set
-`models.provider: local` in `conf/config.yaml` (any OpenAI-compatible server).
+**Keys.** Put them in `.env` in the repository root (never commit it) or export them.
+
+| Key | Needed for |
+|---|---|
+| `GEMINI_API_KEY` | **Required.** Retrieval embeds every question with `gemini-embedding-001`; Gemini also answers when there is no Anthropic key |
+| `ANTHROPIC_API_KEY` | Optional. Claude answers instead of Gemini |
+| `QISKIT_IBM_TOKEN` | IBM Quantum tools. An IBM Cloud API key from [quantum.cloud.ibm.com](https://quantum.cloud.ibm.com/); the account needs an IBM Quantum instance (the free Open Plan works) |
+| `QISKIT_IBM_INSTANCE` | Only if that account has more than one instance (its CRN or name) |
+| `IQM_TOKEN`, `IQM_SERVER_URL` | IQM tools. Your IQM server's URL and an API token for it |
+| `IQM_QUANTUM_COMPUTER` | Only if the IQM server hosts more than one quantum computer |
+
+To answer with your own models instead, set `models.provider: local` in
+`conf/config.yaml` (any OpenAI-compatible server); the Gemini key is still needed
+for retrieval. Listing backends, calibration, mapping, and preview are free;
+submitting a job uses the account's own allocation.
 
 **Qdrant.** `bootstrap` and the web app start a local `qdrant` binary if one is
 on `PATH` (`setup.sh` downloads it), or run `docker compose up -d`. Set
@@ -103,7 +90,7 @@ you can rebuild it yourself from the public registry (see
 [Rebuilding the full corpus](#rebuilding-the-full-corpus) below). If you have a
 Qdrant snapshot of it, load it with
 `uv run chatqec bootstrap --force --snapshot <file-or-url>` (or set
-`CHATQEC_INDEX_SNAPSHOT` before the Codespace is created). To add sources
+`CHATQEC_INDEX_SNAPSHOT` before running `setup.sh`). To add sources
 yourself, see [`docs/INGESTION.md`](docs/INGESTION.md).
 
 #### Rebuilding the full corpus
@@ -354,25 +341,10 @@ costs about $0.01–$0.03 with Claude; the daily budget guard defaults to $5.
 
 ## Eval
 
-Three evaluations ship with the repository;
-[`docs/benchmarks/REPRODUCE.md`](docs/benchmarks/REPRODUCE.md) gives the exact
-commands, pins, and environment.
-
-- **Tool use on external benchmarks** (`chatqec eval bench`): 40 decoder
-  comparisons from [decoder-bench](https://github.com/satvikmaurya/decoder-bench)
-  and 17 items from [FTPrimitiveBench](https://github.com/ShuwenKan/FTPrimitiveBench),
-  scored for tool routing, exact arguments, numeric agreement with the
-  benchmark's ground truth, and decoder ranking, plus an audit that re-runs
-  decoder-bench's own pipeline where its published values disagree.
-- **ChatQEC versus the bare model** (`eval/compare/`): 27 items (literature,
-  computation, definitions, false premises) answered with and without
-  retrieval and tools.
-- **Retrieval** (`chatqec eval run --cases eval/qa_set.jsonl`): recall@K,
-  citation accuracy, and LLM-judged faithfulness over a 67-question set
-  (50 QEC questions and 17 IBM/IQM hardware questions).
-
-Result files in [`eval/results/`](eval/results/) record the commits, benchmark
-pins, model, and tool versions they were produced with.
+The paper's evaluations (tool use on decoder-bench and FTPrimitiveBench, ChatQEC
+versus the bare model on 98 items, and retrieval on 67 questions) can be re-run
+with `chatqec eval`; [`docs/benchmarks/REPRODUCE.md`](docs/benchmarks/REPRODUCE.md)
+gives the commands, benchmark versions, and environment.
 
 ---
 
@@ -386,7 +358,7 @@ pins, model, and tool versions they were produced with.
 - Decoder comparison across twelve decoders, FTPrimitiveBench and decoder-bench circuits, QuEra QEC Studio
 - IBM Quantum and IQM hardware tools: calibration, mapping, preview, submission
 - Benchmark evaluation with provenance-stamped results; web app with rate limit, budget, hCaptcha
-- One-script install, `chatqec bootstrap`, and GitHub Codespaces
+- One-script install and `chatqec bootstrap`
 
 **Open:**
 

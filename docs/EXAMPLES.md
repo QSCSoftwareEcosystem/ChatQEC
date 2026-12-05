@@ -9,14 +9,14 @@ each feature. Regenerate the stats with the snippet at the bottom.
 >
 > ```bash
 > QDRANT__STORAGE__STORAGE_PATH="$(pwd)/qdrant_data/storage" \
->   /home/pza/.local/bin/qdrant &        # start it (REST on :6333)
+>   ~/.local/bin/qdrant &        # start it (REST on :6333)
 > curl -s http://localhost:6333/collections   # confirm it's up
 > ```
 >
 > Every example below assumes you first ran, from the repo root:
 >
 > ```bash
-> cd /home/pza/chatQEC
+> cd ChatQEC                          # your clone
 > set -a; [ -f .env ] && . ./.env; set +a
 > ```
 
@@ -839,7 +839,7 @@ PY
 ## Regenerate these statistics
 
 ```bash
-cd /home/pza/chatQEC
+cd ChatQEC   # your clone
 # per-page chunk counts + min/max/avg
 for f in data/chunks/canonical_*.jsonl; do echo "$(grep -c . "$f") $(basename "$f" .jsonl)"; done \
   | sort -n | awk '{s+=$1;n++; if(NR==1)mn=$0} END{print "pages="n" chunks="s" avg="s/n; print "min: "mn}'
