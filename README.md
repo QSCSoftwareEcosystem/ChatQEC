@@ -277,30 +277,28 @@ and `wiki.k` in `conf/config.yaml` control it. Details are in
 ## How it works
 
 ```
-                       ┌──────────────┐
-question  ──▶ Haiku ──▶│  off-topic?  │── no ──▶ refuse politely
-                       └──────┬───────┘
-                              │ yes
-                       ┌──────▼───────┐
-                       │   Haiku      │  resolves pronouns,
-                       │   rewriter   │  emits 2–3 search variants
-                       └──────┬───────┘
-                              │
-        ┌─────────────────────▼──────────────────────┐
-        │      Hybrid retriever (Qdrant + BM25)      │
-        │ → weighted scoring → reranker → top-K      │
-        │     ▲                                       │
-        │     │  canonical wiki force-inject          │
-        └─────┼───────────────────────────────────────┘
-              │
-       ┌──────▼─────────┐         ┌──────────────────────────┐
-       │ Sonnet         │  tools  │  chatqec-tools (28)      │
-       │ synthesizer    │ ◀────▶ │  one process per call:   │
-       │ (cited answer) │         │  Stim, decoders, FT      │
-       └────────────────┘         │  compile, QEC Studio,    │
-                                   │  IBM Quantum, IQM        │
-                                   └──────────────────────────┘
+question
+   |
+   v
+[classifier]  off-topic? --yes--> polite refusal
+   | no
+   v
+[rewriter]    resolves pronouns, writes 2-3 search variants
+   |
+   v
+[retrieval]   curated corpus (dense + BM25) + canonical wiki pages
+              + QAppsWiki sections (+ web, only if retrieval is weak)
+              -> weighted score -> cross-encoder rerank -> top 8
+   |
+   v
+[synthesizer] <--tools--> chatqec-tools (28, one process per call):
+   |                      Stim, decoders, FT compile, QEC Studio, IBM, IQM
+   v
+cited answer, tool-computed answer, or refusal (no evidence)
 ```
+
+Default models: Claude Haiku (classifier, rewriter) and Sonnet (synthesizer);
+Gemini or a local model can take any of these roles.
 
 Each chunk is scored as `0.5·dense + 0.3·BM25 + 0.15·tier + 0.05·recency`, and
 `mxbai-rerank-base-v1` reranks the top candidates. When the best rerank score is
