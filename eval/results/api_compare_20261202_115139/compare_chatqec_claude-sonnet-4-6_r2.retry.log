@@ -1,9 +1,0 @@
-2026-12-02 16:19:31.495 | WARNING  | fastembed.common.model_management:download_files_from_huggingface:223 - Local file sizes do not match the metadata.
-/home/pza/chatQEC/.venv/lib/python3.11/site-packages/qdrant_client/qdrant_remote.py:282: UserWarning: Qdrant client version 1.18.0 is incompatible with server version 1.12.0. Major versions should match and minor version difference must not exceed 1. Set check_compatibility=False to skip version check.
-  show_warning(
-/home/pza/chatQEC/.venv/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
-  warnings.warn(
-Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 9543.14it/s]
-compare/comp-db-surface-d11-p0.005	passed=True	2591.83s	
-1 errored items retried -> eval/results/api_compare_20261202_115139/compare_chatqec_claude-sonnet-4-6_r2.jsonl
-{'n': 27, 'passed': 0.8148148148148148, 'routed': 0.0, 'args_exact': 0.0, 'tool_ok': 0.0, 'faithful_best': 0.0, 'numeric_in_ci': None, 'numeric_in_ci_n': 0, 'ranking_agreement': None, 'ranking_agreement_n': 0}
