@@ -1,8 +1,6 @@
 # Design Choices
 
 Quick rationale for the model lineup and architectural picks in ChatQEC v0.1.
-For exhaustive context see
-[`docs/planning/specs/2026-05-29-chatqec-design.md`](planning/specs/2026-05-29-chatqec-design.md).
 
 ---
 

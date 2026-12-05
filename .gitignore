@@ -36,7 +36,7 @@ scratch/
 # -----------------------------------------------------------------------------
 # Private/unreviewed planning docs (not for shared repo history yet)
 # -----------------------------------------------------------------------------
-docs/planning/plans/private/
+docs/planning/
 
 # Private meeting-prep notes (personal reference, not for shared repo history)
 docs/meeting-prep/
