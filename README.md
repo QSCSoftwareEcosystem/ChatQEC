@@ -13,9 +13,8 @@ Tsim, Gemini Studio, and QEC Studio, and IBM Quantum and IQM hardware tools
 (calibration, mapping, preview, submit). Use it as a Python library, a CLI, or a
 Streamlit web app.
 
-> **Status: research prototype (v0.1.0), Apache-2.0.** Clone and install with one
-> script (see [Install](#install)). The release indexes the 60-page canonical wiki;
-> the full corpus can be rebuilt from the public source registry.
+> **Status: research prototype (v0.1.0), Apache-2.0.** The release indexes the
+> 60-page canonical wiki; the full corpus can be rebuilt from the public source registry.
 
 **Try it:** [run the web app](#run-the-web-app-as-in-the-demo-video) in four commands.
 
@@ -65,13 +64,9 @@ Open **http://localhost:8501** in your browser. It has the Chat page from the vi
 On a remote server, forward the port first: `ssh -L 8501:localhost:8501 you@server`.
 Stop the app with `pkill -f "streamlit run chatqec_app"`.
 
-### Or use the command line
+### Install by hand
 
-```bash
-uv run chatqec ask --mcp-server chatqec-tools "What is the surface code?"
-```
-
-To install by hand instead of `setup.sh`:
+Instead of `setup.sh`:
 
 ```bash
 uv sync                                   # the app (add --extra dev for tests)
@@ -92,8 +87,7 @@ uv run chatqec bootstrap                  # starts Qdrant if needed, indexes the
 
 To answer with your own models instead, set `models.provider: local` in
 `conf/config.yaml` (any OpenAI-compatible server); the Gemini key is still needed
-for retrieval. Listing backends, calibration, mapping, and preview are free;
-submitting a job uses the account's own allocation.
+for retrieval.
 
 **Qdrant.** `bootstrap` and the web app start a local `qdrant` binary if one is
 on `PATH` (`setup.sh` downloads it), or run `docker compose up -d`. Set
@@ -161,12 +155,9 @@ uv run chatqec ask --mcp-server chatqec-tools \
 uv run chatqec chat
 ```
 
-The web app (`bash .devcontainer/start.sh`, or
-`CHATQEC_MCP_SERVER=chatqec-tools uv run streamlit run chatqec_app/streamlit_app.py`)
-has four pages: **Chat** (streamed answers with citation cards, tool inputs and
-results), **Sources** (the registry), **Watchlist**, and **About**. Set
-`CHATQEC_MCP_SERVER` *before* launching: the app builds the assistant once, and
-without it the Chat page has no tools.
+To launch the web app without `start.sh`, run
+`CHATQEC_MCP_SERVER=chatqec-tools uv run streamlit run chatqec_app/streamlit_app.py`;
+without `CHATQEC_MCP_SERVER` the Chat page has no tools.
 
 For a guided tour with real outputs, open
 [`notebooks/getting_started.ipynb`](notebooks/getting_started.ipynb) (every tool
@@ -222,7 +213,7 @@ uv tool install --force "./packages/chatqec-tools[lightstim,tsim,ibm,decoders,ml
 |---|---|---|
 | `lightstim` | `qec_circuit_build`: toric, BB, PQRM, and 6.6.6 color-code circuits Stim does not ship | |
 | `tsim` | `tsim_simulate`: Stim circuits with non-Clifford gates (`T`, `R_X`, ...) | |
-| `decoders`, `mle`, `cudaq` | `decoder_compare`: PyMatching, Tesseract, BP+OSD/LSD, BP+union-find, MWPF, MLE, lookup table, CUDA-Q Relay-BP, BP+OSD, and sliding window | `mle` uses Gurobi (the pip licence is size-limited, non-production); `cudaq` needs a GPU |
+| `decoders`, `mle`, `cudaq` | `decoder_compare`: PyMatching, Tesseract, BP+OSD/LSD, BP+union-find, MWPF, MLE, lookup table, IBM Relay-BP, and CUDA-Q Relay-BP, BP+OSD, and sliding window | `mle` uses Gurobi (the pip licence is size-limited, non-production); `cudaq` needs a GPU |
 | `decoderbench`, `ftprimitive` | decoder-bench and FTPrimitiveBench circuits | |
 | `paulice` | `ibm_add_pauli_checks`: spacetime Pauli checks with their overhead | |
 | `ft` | `ibm_ft_compile`: Clifford+T or Pauli-based compilation | Qiskit 2.5 or newer |
@@ -340,15 +331,13 @@ ChatQEC uses Hydra + OmegaConf; the root config is
 Tool use works with every provider except `huggingface`. A typical question
 costs about $0.01–$0.03 with Claude; the daily budget guard defaults to $5.
 
+API keys and hardware tokens are in the [Keys](#install) table. Other variables:
+
 | Variable | Purpose |
 |---|---|
-| `GEMINI_API_KEY` | Required for retrieval (`gemini-embedding-001` embeds every question); also answers when no Anthropic key is set |
-| `ANTHROPIC_API_KEY` | Optional. Claude Haiku (classifier, rewriter) and Sonnet (synthesizer); used first under `auto` |
 | `HF_TOKEN` | Optional. HuggingFace Inference backend |
 | `CHATQEC_PROVIDER` | Optional. Overrides `models.provider` (e.g. `local`) |
 | `CHATQEC_MCP_SERVER` | Optional. Tool commands for the web app, e.g. `chatqec-tools` (comma-separate to add QAppsWiki) |
-| `QISKIT_IBM_TOKEN`, `QISKIT_IBM_INSTANCE` | Optional. IBM Quantum tools |
-| `IQM_TOKEN`, `IQM_SERVER_URL` | Optional. IQM tools |
 | `TAVILY_API_KEY`, `CHATQEC_WEB_FALLBACK` | Optional. Web-search fallback |
 | `CHATQEC_DAILY_BUDGET_USD`, `HCAPTCHA_SECRET` | Optional. Budget guard and captcha for public deploys |
 | `CHATQEC_DAILY_QUESTION_LIMIT` | Optional. Questions per client IP per day in the web app (default 20; everyone on the host machine counts as one client) |
